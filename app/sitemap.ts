@@ -2,6 +2,8 @@ export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
 import { POSTS } from "./blog/posts";
+import { FEATURES } from "./features/data";
+import { USE_CASES } from "./use-cases/data";
 
 const BASE_URL = "https://artechnohub.com.np";
 
@@ -19,6 +21,9 @@ const LAST_TOUCHED: Record<string, string> = {
   "/inventory-management-software/": "2026-12-10",
   "/payroll-software-nepal/": "2026-12-10",
   "/ird-approved-billing-software-nepal/": "2026-12-10",
+  "/features/": "2026-12-10",
+  "/use-cases/": "2026-12-10",
+  "/faq/": "2026-12-10",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,6 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products/spa/",
     "/products/banquet/",
     "/products/hr-payroll/",
+    "/features/",
+    ...FEATURES.map((f) => "/features/" + f.slug + "/"),
+    "/use-cases/",
+    ...USE_CASES.map((u) => "/use-cases/" + u.slug + "/"),
+    "/faq/",
     "/hardware/",
     "/hardware/pc/",
     "/hardware/thermal-printer/",
@@ -60,6 +70,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isPost = route.startsWith("/blog/") && route !== "/blog/";
     const post = isPost ? POSTS.find((p) => "/blog/" + p.slug + "/" === route) : undefined;
 
+    const isHub = route === "/features/" || route === "/use-cases/";
+    const isDetail = route.startsWith("/features/") || route.startsWith("/use-cases/");
+    const isFaq = route === "/faq/";
+
     const entry: MetadataRoute.Sitemap[number] = {
       url: BASE_URL + route,
       changeFrequency: route === "" || route === "/mpos/" ? "weekly" : "monthly",
@@ -70,12 +84,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ? 0.95
             : route === "/ird-approved-billing-software-nepal/"
               ? 0.85
-              : route.startsWith("/products/")
-                ? 0.9
-                : 0.7,
+              : isHub || isFaq
+                ? 0.8
+                : isDetail
+                  ? 0.75
+                  : route.startsWith("/products/")
+                    ? 0.9
+                    : 0.7,
     };
 
-    // Blog entries carry their own publication/revision date.
+    // Blog entries carry their own publication/revision date; everything else
+    // reports the date its content was last substantively revised.
     const lastModified = post ? post.updated ?? post.date : LAST_TOUCHED[route];
     if (lastModified) entry.lastModified = new Date(lastModified);
 

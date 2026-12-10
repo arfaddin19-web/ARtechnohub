@@ -38,6 +38,28 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [Thermal paper rolls](https://artechnohub.com.np/hardware/thermal-rolls/)
 - [POS peripherals: scanners, drawers, displays](https://artechnohub.com.np/hardware/peripherals/)
 
+## Features
+
+- [All MPOS features](https://artechnohub.com.np/features/)
+- [Order and table management](https://artechnohub.com.np/features/order-management/)
+- [KOT and kitchen display](https://artechnohub.com.np/features/kot-kitchen/)
+- [Billing, payments and cash control](https://artechnohub.com.np/features/billing-payments/)
+- [Inventory, purchasing and stock](https://artechnohub.com.np/features/inventory-stock/)
+- [VAT, accounts and IRD reporting](https://artechnohub.com.np/features/vat-compliance/)
+- [Sales reports and analytics](https://artechnohub.com.np/features/sales-reports/)
+- [Attendance, leave and payroll](https://artechnohub.com.np/features/hr-payroll/)
+- [Customers, members and offers](https://artechnohub.com.np/features/customers-loyalty/)
+
+## By Business Type
+
+- [All use cases](https://artechnohub.com.np/use-cases/)
+- [Restaurants and cafés](https://artechnohub.com.np/use-cases/restaurants-cafes/)
+- [Hotels and resorts](https://artechnohub.com.np/use-cases/hotels/)
+- [Spas, salons and parlours](https://artechnohub.com.np/use-cases/spas-salons/)
+- [Banquets and event venues](https://artechnohub.com.np/use-cases/banquets-events/)
+- [Retail and general stores](https://artechnohub.com.np/use-cases/retail-stores/)
+- [Bakeries, juice and sweet shops](https://artechnohub.com.np/use-cases/bakeries-juiceries/)
+
 ## Guides
 
 - [Blog](https://artechnohub.com.np/blog/)
@@ -49,6 +71,7 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 
 ## Company
 
+- [Frequently asked questions](https://artechnohub.com.np/faq/)
 - [About AR Technohub](https://artechnohub.com.np/about/)
 - [Pricing](https://artechnohub.com.np/pricing/)
 - [Contact and demo requests](https://artechnohub.com.np/contact/)

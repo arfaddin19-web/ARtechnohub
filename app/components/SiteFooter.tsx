@@ -14,6 +14,16 @@ const HARDWARE = [
   ['/hardware/peripherals/', 'POS Peripherals'],
 ];
 
+/* Internal-link targets that do not belong to Products or Hardware but should
+   be reachable from every page, so the feature and use-case hubs are not
+   orphan routes only the sitemap knows about. */
+const SOLUTIONS = [
+  ['/features/', 'All Features'],
+  ['/use-cases/', 'By Business Type'],
+  ['/faq/', 'FAQ'],
+  ['/ird-approved-billing-software-nepal/', 'IRD Billing Guide'],
+];
+
 /* Query by business name, not coordinates. Google resolves "AR Technohub" to
    the real listing (Indramarga-10, Pokhara — place id 0x39959581d2e8415d:
    0xc45a43c6c3f0f80d), so the pin, the embed's "Open in Maps" control and every
@@ -57,6 +67,12 @@ export default function SiteFooter() {
         <div>
           <b>Hardware</b>
           {HARDWARE.map(([href, label]) => (
+            <Link key={href} href={href}>{label}</Link>
+          ))}
+        </div>
+        <div>
+          <b>Solutions</b>
+          {SOLUTIONS.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
         </div>
