@@ -21,5 +21,5 @@ const links = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." url="https://artechnohub.com.np/inventory-management-software/" sections={sections} links={links} />;
 }

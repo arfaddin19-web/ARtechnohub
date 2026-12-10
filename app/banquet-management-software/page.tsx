@@ -21,5 +21,5 @@ const links = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." url="https://artechnohub.com.np/banquet-management-software/" sections={sections} links={links} />;
 }

@@ -1,0 +1,62 @@
+# AR Technohub (MPOS)
+
+> AR Technohub is a Pokhara-based software and hardware company in Nepal. It builds MPOS, a business management software suite for restaurants, hotels, spas, salons, banquets and payroll, and supplies the computers, thermal printers and POS hardware that run it. Support is provided in English and Nepali from Indramarga-10, Pokhara, Gandaki Province.
+
+MPOS covers restaurant POS and KOT, table and order management, hotel front office and folios, spa and salon appointments, banquet bookings, HR and payroll, inventory, and sales reporting. AR Technohub also develops Noor, an Islamic lifestyle app.
+
+## Products
+
+- [MPOS Suite](https://artechnohub.com.np/mpos/): the connected business management platform
+- [MPOS Restaurant](https://artechnohub.com.np/products/masterpos/): orders, tables, KOT, BOT, billing and inventory
+- [MPOS Hotel](https://artechnohub.com.np/products/hotel/): reservations, front office, rooms and guest folios
+- [MPOS Spa](https://artechnohub.com.np/products/spa/): appointments, therapists, services and packages
+- [MPOS Banquet](https://artechnohub.com.np/products/banquet/): enquiries, bookings, packages and event billing
+- [MPOS HR & Payroll](https://artechnohub.com.np/products/hr-payroll/): attendance, leave, salary components and payslips
+- [Noor App](https://artechnohub.com.np/products/noor/): prayer times, mosque schedules, Qibla, halal food and the Quran
+- [All products](https://artechnohub.com.np/products/)
+
+## Solutions
+
+- [POS Software in Nepal](https://artechnohub.com.np/pos-software-nepal/)
+- [Billing Software in Nepal](https://artechnohub.com.np/billing-software-nepal/)
+- [IRD Approved Billing Software in Nepal](https://artechnohub.com.np/ird-approved-billing-software-nepal/)
+- [Restaurant POS Software](https://artechnohub.com.np/restaurant-pos-software/)
+- [Restaurant Management Software in Pokhara](https://artechnohub.com.np/restaurant-management-software-pokhara/)
+- [Hotel Management Software](https://artechnohub.com.np/hotel-management-software/)
+- [Hotel POS Software](https://artechnohub.com.np/hotel-pos-software/)
+- [Spa & Salon Software](https://artechnohub.com.np/spa-salon-software/)
+- [Banquet Management Software](https://artechnohub.com.np/banquet-management-software/)
+- [Inventory Management Software](https://artechnohub.com.np/inventory-management-software/)
+- [Payroll Software in Nepal](https://artechnohub.com.np/payroll-software-nepal/)
+- [Restaurant Software in Gandaki](https://artechnohub.com.np/restaurant-software-gandaki/)
+
+## Business Hardware
+
+- [Hardware overview](https://artechnohub.com.np/hardware/)
+- [PCs and POS terminals](https://artechnohub.com.np/hardware/pc/)
+- [Thermal receipt and kitchen printers](https://artechnohub.com.np/hardware/thermal-printer/)
+- [Thermal paper rolls](https://artechnohub.com.np/hardware/thermal-rolls/)
+- [POS peripherals: scanners, drawers, displays](https://artechnohub.com.np/hardware/peripherals/)
+
+## Guides
+
+- [Blog](https://artechnohub.com.np/blog/)
+- [How to choose the best POS software in Nepal](https://artechnohub.com.np/blog/best-pos-software-nepal/)
+- [Restaurant billing software price in Nepal](https://artechnohub.com.np/blog/restaurant-billing-software-price-nepal/)
+- [What is KOT (Kitchen Order Ticket)?](https://artechnohub.com.np/blog/what-is-kot-restaurant/)
+- [VAT and bill numbering for restaurants in Nepal](https://artechnohub.com.np/blog/vat-billing-nepal-restaurants/)
+- [POS vs manual billing for Nepali businesses](https://artechnohub.com.np/blog/pos-vs-manual-billing/)
+
+## Company
+
+- [About AR Technohub](https://artechnohub.com.np/about/)
+- [Pricing](https://artechnohub.com.np/pricing/)
+- [Contact and demo requests](https://artechnohub.com.np/contact/)
+- Address: Indramarga-10, Pokhara 33700, Gandaki Province, Nepal
+- Phone: +977 9869093168
+- Email: sales@artechnohub.com.np
+
+## Optional
+
+- [Sitemap](https://artechnohub.com.np/sitemap.xml)
+- [Robots](https://artechnohub.com.np/robots.txt)

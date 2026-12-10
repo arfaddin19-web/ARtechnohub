@@ -21,5 +21,5 @@ const links = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="PAYROLL SOFTWARE NEPAL" h1="Payroll Software for Businesses in Nepal" intro="MPOS payroll helps businesses manage employee attendance, leave, salary components, deductions, advances, payslips and payroll reporting." sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="PAYROLL SOFTWARE NEPAL" h1="Payroll Software for Businesses in Nepal" intro="MPOS payroll helps businesses manage employee attendance, leave, salary components, deductions, advances, payslips and payroll reporting." url="https://artechnohub.com.np/payroll-software-nepal/" sections={sections} links={links} />;
 }

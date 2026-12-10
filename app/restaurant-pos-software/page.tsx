@@ -23,5 +23,5 @@ const links = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="RESTAURANT POS SOFTWARE IN NEPAL" h1="Restaurant POS & Management Software" intro="MPOS is restaurant POS software for Nepal, connecting table management, waiter orders, KOT, BOT, billing, inventory and reporting in one system." sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="RESTAURANT POS SOFTWARE IN NEPAL" h1="Restaurant POS & Management Software" intro="MPOS is restaurant POS software for Nepal, connecting table management, waiter orders, KOT, BOT, billing, inventory and reporting in one system." url="https://artechnohub.com.np/restaurant-pos-software/" sections={sections} links={links} />;
 }

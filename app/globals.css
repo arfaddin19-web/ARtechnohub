@@ -473,3 +473,18 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 @media(prefers-reduced-motion:reduce){
   .gold-btn:hover,.text-btn:hover,.company-product-card:hover .company-product-media img{transform:none}
 }
+
+
+/* Comparison table on SEO landing pages. Kept as a real <table> so search
+   engines can read it as structured data, with the caption carried by the
+   section heading above it. */
+.seo-table-section{padding-top:0}
+.seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.seo-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;min-width:560px}
+.seo-table th,.seo-table td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+.seo-table thead th{background:var(--cream);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink);white-space:nowrap}
+.seo-table tbody th{font-weight:700;color:var(--ink);width:26%}
+.seo-table tbody td{color:var(--muted)}
+.seo-table tbody tr:last-child th,.seo-table tbody tr:last-child td{border-bottom:0}
+.seo-table tbody tr:hover{background:#fdfbf6}
+@media(max-width:560px){.seo-table th,.seo-table td{padding:12px 13px;font-size:12px}}
