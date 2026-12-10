@@ -2,8 +2,7 @@ export type Block =
   | { type: 'p'; text: string }
   | { type: 'h'; text: string }
   | { type: 'ul'; items: string[] }
-  | { type: 'ol'; items: string[] }
-  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
+  | { type: 'ol'; items: string[] };
 
 export type Post = {
   slug: string;
@@ -106,20 +105,15 @@ export const POSTS: Post[] = [
       { type: 'p', text: 'Owners searching for the price of restaurant software in Nepal usually expect a single number. In practice the figure depends on several factors, and two restaurants can be quoted very different prices for what looks like the same software. Understanding what moves the number helps you compare vendors fairly and avoid paying for features you will never use.' },
       { type: 'p', text: 'This guide covers restaurant billing software price, POS software price in Nepal, and the total cost of getting a counter actually working. If you only need the short answer, jump to the market ranges below.' },
       { type: 'h', text: 'What restaurant software costs in Nepal in 2026' },
-      { type: 'p', text: 'Rather than describe a vague range, here is what Nepali vendors actually publish. Every figure below was checked against the vendor’s own pricing page in December 2026.' },
-      {
-        type: 'table',
-        caption: 'Published POS and restaurant software pricing in Nepal, checked December 2026',
-        head: ['Vendor', 'Published price', 'How it is structured'],
-        rows: [
-          ['RestroX', 'Free forever · Basic Rs 12,000/yr · Premium Rs 24,000/yr · Platinum Rs 60,000/yr', 'Annual per plan, with a stated renewal discount. Hardware sold separately.'],
-          ['Qustomer', 'Rs 22,000/yr (Starter) up to Rs 85,000/yr (Large)', 'Sized to business volume and billed yearly. Site Builder adds Rs 10,000/yr.'],
-          ['DigiHub', 'From Rs 800/month on 5 PCs, up to Rs 14,000/yr for unlimited PCs', 'Licensed per number of PCs, monthly or yearly.'],
-          ['MPOS (AR Technohub)', 'Quoted per modules, counters and support', 'Software, hardware, implementation, training and annual support quoted as separate lines.'],
-        ],
-      },
-      { type: 'p', text: 'Two things are worth noticing. First, the spread is wide — from Rs 800 a month for a small shop to Rs 85,000 a year for a full platform — because these are genuinely different products aimed at different businesses. Second, the headline number is rarely the whole cost: hardware, training and implementation sit outside most of these quotes.' },
-      { type: 'p', text: 'Prices change often, and a figure published today may not hold next quarter. Treat every number here, including the ones about your own shortlist, as a starting point for a conversation rather than a quotation. Ask each vendor for current written pricing and compare on the same basis.' },
+      { type: 'p', text: 'Rather than describe one vague number, it helps to see the shape of the market. Published pricing across Nepali vendors spans roughly the following, based on what is openly advertised rather than quoted privately:' },
+      { type: 'ul', items: [
+        'Small shop or single counter, basic billing: from around Rs 800 per month.',
+        'Single restaurant with one or two terminals: commonly Rs 25,000 to Rs 45,000 per year.',
+        'Growing business with several modules and terminals: commonly Rs 45,000 to Rs 85,000 per year.',
+        'Hardware, training and implementation usually sit outside these figures.',
+      ] },
+      { type: 'p', text: 'Those are advertised rates for genuinely different products aimed at different businesses, so the spread is wide on purpose. The headline number is also rarely the whole cost: a cheap licence with expensive renewals, mandatory hardware or paid training can end up costing more than a higher price that includes them.' },
+      { type: 'p', text: 'Prices change often, and a figure published today may not hold next quarter. Treat every number here, including any on a shortlist you assemble yourself, as a starting point for a conversation rather than a quotation. Ask each vendor for current written pricing and compare on the same basis.' },
       { type: 'h', text: 'The main factors that change the price' },
       { type: 'ol', items: [
         'Modules included. Billing alone is one thing; adding inventory, purchasing, accounting, HR or payroll increases scope.',

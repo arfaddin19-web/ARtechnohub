@@ -23,3 +23,8 @@ Thumbs.db
 
 # Logs
 npm-debug.log*
+# Internal competitor research. Not for the public repo -- this names rival
+# vendors and their strategies. Keep local only.
+SEO_COMPETITOR_GAP_ANALYSIS.md
+# Internal planning docs. Untracked so a plain `git add .` cannot publish them.
+AR_Technohub_Restaurant_Software_Pokhara_SEO_Plan.docx
