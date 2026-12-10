@@ -151,7 +151,7 @@ export const POSTS: Post[] = [
       { href: '/pricing', label: 'MPOS Pricing' },
     ],
     faq: [
-      { q: 'How much does restaurant billing software cost in Nepal?', a: 'Published pricing in Nepal ranges from around Rs 800 per month for basic cloud POS to roughly Rs 70,000 per year for a full restaurant suite. Hardware, training and implementation are often charged separately, so ask for a written quotation that separates each of these.' },
+      { q: 'How much does restaurant billing software cost in Nepal?', a: 'Published pricing in Nepal ranges from around Rs 800 per month for basic single-counter billing up to roughly Rs 85,000 per year for a full multi-terminal platform. Hardware, training and implementation are often charged separately, so ask for a written quotation that separates each of these.' },
       { q: 'How much does POS software price in Nepal for one counter?', a: 'A single counter with one terminal is the cheapest configuration. Expect to pay for the licence or subscription, a printer and rolls, item entry and training on top. Compare the total first-year cost rather than the monthly rate alone.' },
       { q: 'Is it a one-time cost or a subscription?', a: 'Both models exist in Nepal. Many systems are a one-time licence plus yearly support, while cloud products may charge per user or terminal each month. Convert every quote to a total cost over two or three years before comparing.' },
       { q: 'Does IRD approved billing software cost more?', a: 'Compliance features are a requirement rather than an upgrade, so they should not be the reason a quote is higher. What usually drives price up is the number of terminals, extra modules, hardware and the level of local support included.' },
