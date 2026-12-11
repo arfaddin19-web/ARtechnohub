@@ -63,6 +63,10 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 ## Guides
 
 - [Blog](https://artechnohub.com.np/blog/)
+- [Thermal printer price in Nepal](https://artechnohub.com.np/blog/thermal-printer-price-nepal/)
+- [Café POS software in Nepal](https://artechnohub.com.np/blog/cafe-pos-software-nepal/)
+- [Food cost percentage for restaurants](https://artechnohub.com.np/blog/food-cost-percentage-restaurant/)
+- [CBMS billing in Nepal](https://artechnohub.com.np/blog/cbms-billing-nepal/)
 - [How to choose the best POS software in Nepal](https://artechnohub.com.np/blog/best-pos-software-nepal/)
 - [Restaurant billing software price in Nepal](https://artechnohub.com.np/blog/restaurant-billing-software-price-nepal/)
 - [What is KOT (Kitchen Order Ticket)?](https://artechnohub.com.np/blog/what-is-kot-restaurant/)
