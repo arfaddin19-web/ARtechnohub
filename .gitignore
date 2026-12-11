@@ -30,3 +30,5 @@ SEO_COMPETITOR_GAP_ANALYSIS.md
 AR_Technohub_Restaurant_Software_Pokhara_SEO_Plan.docx
 # SERP hostnames name competitor domains. Local analysis only.
 seo/serp-detail.json
+# Browser-collected SERP snapshot. Same reason as serp-detail.json.
+seo/serp-collected.json

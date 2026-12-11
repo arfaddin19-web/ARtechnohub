@@ -37,6 +37,170 @@
       },
       "recorded": 0,
       "limited": 2
+    },
+    {
+      "date": "2026-12-11",
+      "positions": {
+        "restaurant pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "stale": true
+        },
+        "pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "stale": true
+        },
+        "billing software nepal": {
+          "intent": "commercial",
+          "position": null
+        }
+      },
+      "recorded": 0,
+      "limited": 2
+    },
+    {
+      "date": "2026-12-11",
+      "positions": {
+        "restaurant pos software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "pos software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "billing software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "ird approved billing software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "ird approved billing software list": {
+          "intent": "commercial",
+          "position": null
+        },
+        "restaurant software price nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "pos software price in nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "cafe pos software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "restaurant billing software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "best pos software nepal": {
+          "intent": "commercial",
+          "position": 4
+        },
+        "retail pos software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "grocery billing software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "hotel management software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "hotel pos software nepal": {
+          "intent": "commercial",
+          "position": 5
+        },
+        "spa salon software nepal": {
+          "intent": "commercial",
+          "position": 3
+        },
+        "salon software nepal": {
+          "intent": "commercial",
+          "position": 7
+        },
+        "payroll software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "inventory management software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "banquet management software nepal": {
+          "intent": "commercial",
+          "position": 1
+        },
+        "loyalty program software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "qr menu software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "cafe management software nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "thermal printer price nepal": {
+          "intent": "commercial",
+          "position": null
+        },
+        "restaurant management software pokhara": {
+          "intent": "local",
+          "position": 1
+        },
+        "vat billing nepal restaurant": {
+          "intent": "compliance",
+          "position": 2
+        },
+        "cbms billing nepal": {
+          "intent": "compliance",
+          "position": null
+        },
+        "what is kot in restaurant": {
+          "intent": "informational",
+          "position": null
+        },
+        "kot billing software": {
+          "intent": "informational",
+          "position": null
+        },
+        "pos vs manual billing": {
+          "intent": "informational",
+          "position": null
+        },
+        "food cost percentage restaurant": {
+          "intent": "informational",
+          "position": null
+        },
+        "menu engineering restaurant profitability": {
+          "intent": "informational",
+          "position": null
+        },
+        "how to start restaurant business in nepal": {
+          "intent": "informational",
+          "position": null
+        },
+        "how to reduce food waste in restaurant": {
+          "intent": "informational",
+          "position": null
+        },
+        "whatsapp marketing for restaurants": {
+          "intent": "informational",
+          "position": null
+        }
+      },
+      "recorded": 34,
+      "limited": 0
     }
   ]
 }

@@ -42,6 +42,12 @@ function argValue(flag) {
 // slice so repeated smaller runs stay under the threshold.
 const LIMIT = Number(argValue('--limit') ?? 0);
 
+// Collection can also be done outside this script and fed in. Node's fetch
+// gets bot-flagged by DuckDuckGo while a real browser does not, so
+// `--input <file>` skips fetching entirely and merges pre-collected results
+// through the same history and reporting logic. See scripts/seo/README.md.
+const INPUT = argValue('--input');
+
 const queries = await readJson(`${SEO_DIR}/queries.json`, null);
 const history = await readJson(`${SEO_DIR}/serp-history.json`, { runs: [] });
 const detail = await readJson(`${SEO_DIR}/serp-detail.json`, { runs: [] });
@@ -62,50 +68,72 @@ let consecutiveLimited = 0;
 console.log(header(`SERP TRACKING · ${date}`));
 console.log(`Target: ${queries.target}  ·  ${wanted.length} of ${queries.queries.length} queries`);
 
-for (const entry of wanted) {
-  const { q, intent } = entry;
-  const { results, limited } = await serp(q, { market: queries.market });
-
-  if (limited) {
-    limitedCount++;
-    consecutiveLimited++;
-    // Never record a gap we did not actually observe.
-    const last = previous?.positions?.[q];
-    if (last) {
-      positions[q] = { ...last, stale: true };
-      process.stdout.write(`  ~ ${q}  (rate limited, kept last known)\n`);
-    } else {
-      process.stdout.write(`  ~ ${q}  (rate limited, no prior data — skipped)\n`);
-    }
-    // Two blocked queries in a row means the IP is banned, not unlucky.
-    // Stop rather than burn another ten minutes earning a longer ban.
-    if (consecutiveLimited >= 2) {
-      process.stdout.write(
-        '  \x1b[31m✗ Two blocked in a row — stopping this run. ' +
-          'Wait a while, or use --limit to run a smaller slice.\x1b[0m\n',
-      );
-      break;
-    }
-    await sleep(30000);
-    continue;
+if (INPUT) {
+  const provided = await readJson(INPUT, null);
+  if (!provided) {
+    console.error(`Could not read ${INPUT}`);
+    process.exit(1);
   }
+  let missing = 0;
+  for (const entry of wanted) {
+    const v = provided[entry.q];
+    if (!v) {
+      missing++;
+      continue;
+    }
+    recorded++;
+    positions[entry.q] = { intent: entry.intent, position: v.position ?? null, top: v.top ?? [], limited: false };
+    const pos = v.position == null ? 'not top 10' : `#${v.position}`;
+    const mark = v.position == null ? '\x1b[31m' : v.position < 3 ? '\x1b[32m' : '\x1b[33m';
+    process.stdout.write(`  ${mark}${pos.padEnd(11)}\x1b[0m ${entry.q}\n`);
+  }
+  if (missing) console.log(`  (${missing} queries absent from the input file — skipped)`);
+} else {
+  for (const entry of wanted) {
+    const { q, intent } = entry;
+    const { results, limited } = await serp(q, { market: queries.market });
 
-  consecutiveLimited = 0;
-  recorded++;
-  const idx = results.findIndex((r) => r.host.includes(queries.target));
-  positions[q] = {
-    intent,
-    position: idx === -1 ? null : idx + 1,
-    top: results.slice(0, 10).map((r) => r.host),
-    limited: false,
-  };
+    if (limited) {
+      limitedCount++;
+      consecutiveLimited++;
+      // Never record a gap we did not actually observe.
+      const last = previous?.positions?.[q];
+      if (last) {
+        positions[q] = { ...last, stale: true };
+        process.stdout.write(`  ~ ${q}  (rate limited, kept last known)\n`);
+      } else {
+        process.stdout.write(`  ~ ${q}  (rate limited, no prior data — skipped)\n`);
+      }
+      // Two blocked queries in a row means the IP is banned, not unlucky.
+      // Stop rather than burn another ten minutes earning a longer ban.
+      if (consecutiveLimited >= 2) {
+        process.stdout.write(
+          '  \x1b[31m✗ Two blocked in a row — stopping this run. ' +
+            'Wait a while, or use --limit to run a smaller slice.\x1b[0m\n',
+        );
+        break;
+      }
+      await sleep(30000);
+      continue;
+    }
 
-  const pos = idx === -1 ? 'not top 10' : `#${idx + 1}`;
-  const mark = idx === -1 ? '\x1b[31m' : idx < 3 ? '\x1b[32m' : '\x1b[33m';
-  process.stdout.write(`  ${mark}${pos.padEnd(11)}\x1b[0m ${q}\n`);
+    consecutiveLimited = 0;
+    recorded++;
+    const idx = results.findIndex((r) => r.host.includes(queries.target));
+    positions[q] = {
+      intent,
+      position: idx === -1 ? null : idx + 1,
+      top: results.slice(0, 10).map((r) => r.host),
+      limited: false,
+    };
 
-  // Polite gap between requests. DuckDuckGo bans faster than you would expect.
-  await sleep(3500 + Math.random() * 2500);
+    const pos = idx === -1 ? 'not top 10' : `#${idx + 1}`;
+    const mark = idx === -1 ? '\x1b[31m' : idx < 3 ? '\x1b[32m' : '\x1b[33m';
+    process.stdout.write(`  ${mark}${pos.padEnd(11)}\x1b[0m ${q}\n`);
+
+    // Polite gap between requests. DuckDuckGo bans faster than you would expect.
+    await sleep(3500 + Math.random() * 2500);
+  }
 }
 
 // Merge into the previous baseline so a rate-limited sweep enriches the history
