@@ -71,6 +71,7 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 
 ## Company
 
+- [Businesses that run on MPOS](https://artechnohub.com.np/customers/)
 - [Frequently asked questions](https://artechnohub.com.np/faq/)
 - [About AR Technohub](https://artechnohub.com.np/about/)
 - [Pricing](https://artechnohub.com.np/pricing/)

@@ -23,7 +23,8 @@ const LAST_TOUCHED: Record<string, string> = {
   "/ird-approved-billing-software-nepal/": "2026-12-10",
   "/features/": "2026-12-10",
   "/use-cases/": "2026-12-10",
-  "/faq/": "2026-12-10",
+  "/faq/": "2026-12-11",
+  "/customers/": "2026-12-11",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -56,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/use-cases/",
     ...USE_CASES.map((u) => "/use-cases/" + u.slug + "/"),
     "/faq/",
+    "/customers/",
     "/hardware/",
     "/hardware/pc/",
     "/hardware/thermal-printer/",
