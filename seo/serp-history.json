@@ -1,0 +1,116 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-11",
+      "positions": {
+        "restaurant pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "himalayanos.com",
+            "nrestro.com",
+            "restrohub.com.np",
+            "sathipos.com",
+            "restronp.com",
+            "restropos.net",
+            "bhojanx.com",
+            "meromenu.com",
+            "posnepal.com",
+            "deltatechnepal.com"
+          ],
+          "limited": false
+        },
+        "pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "softwaresuggest.com",
+            "posnepal.com",
+            "technologycounter.com",
+            "bidhee.com",
+            "imssoftware.com.np",
+            "smartpossoftware.com",
+            "namyloo.com",
+            "nepastra.com",
+            "hitechnepal.com.np",
+            "getpasalpro.com"
+          ],
+          "limited": false
+        },
+        "billing software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "nepalebilling.com",
+            "billtize.com",
+            "ebillingnepal.com",
+            "nepalirdbilling.com",
+            "softwaresuggest.com",
+            "purja.app",
+            "imssoftware.com.np",
+            "hitechnepal.com.np"
+          ],
+          "limited": false
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "positions": {
+        "restaurant pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "himalayanos.com",
+            "nrestro.com",
+            "restrohub.com.np",
+            "sathipos.com",
+            "restronp.com",
+            "restropos.net",
+            "bhojanx.com",
+            "meromenu.com",
+            "posnepal.com",
+            "deltatechnepal.com"
+          ],
+          "limited": false,
+          "stale": true
+        },
+        "pos software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "softwaresuggest.com",
+            "posnepal.com",
+            "technologycounter.com",
+            "bidhee.com",
+            "imssoftware.com.np",
+            "smartpossoftware.com",
+            "namyloo.com",
+            "nepastra.com",
+            "hitechnepal.com.np",
+            "getpasalpro.com"
+          ],
+          "limited": false,
+          "stale": true
+        },
+        "billing software nepal": {
+          "intent": "commercial",
+          "position": null,
+          "top": [
+            "nepalebilling.com",
+            "billtize.com",
+            "ebillingnepal.com",
+            "nepalirdbilling.com",
+            "softwaresuggest.com",
+            "purja.app",
+            "imssoftware.com.np",
+            "hitechnepal.com.np"
+          ],
+          "limited": false
+        }
+      },
+      "recorded": 0,
+      "limited": 2
+    }
+  ]
+}
