@@ -38,9 +38,15 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | --- | --- | --- |
 | `seo/queries.json` | yes | The tracked query set. Edit freely. |
 | `seo/seeds.json` | yes | Autocomplete seeds. |
-| `seo/serp-history.json` | **yes** | Position history. The value is week-over-week movement — commit it. |
+| `seo/serp-history.json` | **yes** | Position history — **positions only**. The value is week-over-week movement. |
+| `seo/serp-detail.json` | **no, gitignored** | Same runs plus the top-10 hostnames. Competitor domains must not reach the public repo, so this stays local. The tracker reads both: movement and gaps come from the sanitized file, the "who owns the top 3" report from this one. |
 | `seo/keywords-seen.json` | **yes** | Every autocomplete term already seen. Without it the discovery script repeats itself every run. |
 | `seo/briefs/*.md` | optional | Generated briefs. |
+
+> **Why two history files.** This repository is public and deploys to
+> `artechnohub.com.np`. Recording which domains hold the top 3 is useful
+> analysis and useless — and actively harmful — as published data. The split
+> keeps the analysis working locally without leaking it.
 
 ## Rate limiting — read this before the first run
 

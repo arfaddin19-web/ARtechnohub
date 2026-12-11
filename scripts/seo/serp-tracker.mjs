@@ -13,6 +13,25 @@
 
 import { SEO_DIR, readJson, writeJson, serp, sleep, today, header } from './lib.mjs';
 
+// Two history files, on purpose.
+//
+//   serp-history.json  committed. Positions only -- safe to publish.
+//   serp-detail.json   local only (gitignored). Adds the top-10 hostnames,
+//                      which name competitor domains and must not reach the
+//                      public repository.
+//
+// The tracker reads both: movement and gap reporting come from the sanitized
+// file, and the "who owns the top 3" report comes from the detail file when
+// it exists.
+function stripHosts(positions) {
+  const out = {};
+  for (const [q, v] of Object.entries(positions)) {
+    const { intent, position, stale, limited } = v;
+    out[q] = { intent, position, ...(stale ? { stale: true } : {}), ...(limited === false ? {} : {}) };
+  }
+  return out;
+}
+
 const DRY = process.argv.includes('--dry-run');
 
 function argValue(flag) {
@@ -25,6 +44,7 @@ const LIMIT = Number(argValue('--limit') ?? 0);
 
 const queries = await readJson(`${SEO_DIR}/queries.json`, null);
 const history = await readJson(`${SEO_DIR}/serp-history.json`, { runs: [] });
+const detail = await readJson(`${SEO_DIR}/serp-detail.json`, { runs: [] });
 
 if (!queries?.queries?.length) {
   console.error('seo/queries.json is missing or empty.');
@@ -93,13 +113,21 @@ for (const entry of wanted) {
 const baseline = { ...(previous?.positions ?? {}) };
 for (const [q, v] of Object.entries(positions)) baseline[q] = v;
 
-const run = { date, positions: baseline, recorded, limited: limitedCount };
+// Hostnames are kept only in the local detail file, never in the committed one.
+const detailBaseline = { ...(detail.runs.at(-1)?.positions ?? {}) };
+for (const [q, v] of Object.entries(positions)) detailBaseline[q] = v;
+
+const run = { date, positions: stripHosts(baseline), recorded, limited: limitedCount };
+const runDetail = { date, positions: baseline, recorded, limited: limitedCount };
 
 if (!DRY) {
   history.runs.push(run);
-  // Keep a year of history; the file stays small and diffable.
+  detail.runs.push(runDetail);
+  // Keep a year of history; both files stay small and diffable.
   if (history.runs.length > 56) history.runs = history.runs.slice(-56);
+  if (detail.runs.length > 56) detail.runs = detail.runs.slice(-56);
   await writeJson(`${SEO_DIR}/serp-history.json`, history);
+  await writeJson(`${SEO_DIR}/serp-detail.json`, detail);
 }
 
 // ── Diff against the previous run ──────────────────────────────────────────
@@ -139,12 +167,15 @@ if (unmeasured.length) {
 
 console.log(header('TOP 3 HOLDERS (who owns the money terms)'));
 const owners = new Map();
-for (const [, v] of Object.entries(baseline)) {
+for (const [, v] of Object.entries(detailBaseline)) {
   if (v.stale) continue;
   for (const host of (v.top ?? []).slice(0, 3)) {
     if (host.includes(queries.target)) continue;
     owners.set(host, (owners.get(host) ?? 0) + 1);
   }
+}
+if (!owners.size) {
+  console.log('  No host data yet — it lives in the local seo/serp-detail.json.');
 }
 [...owners.entries()]
   .sort((a, b) => b[1] - a[1])

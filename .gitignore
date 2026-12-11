@@ -28,3 +28,5 @@ npm-debug.log*
 SEO_COMPETITOR_GAP_ANALYSIS.md
 # Internal planning docs. Untracked so a plain `git add .` cannot publish them.
 AR_Technohub_Restaurant_Software_Pokhara_SEO_Plan.docx
+# SERP hostnames name competitor domains. Local analysis only.
+seo/serp-detail.json
