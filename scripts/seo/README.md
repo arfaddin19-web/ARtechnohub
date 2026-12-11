@@ -4,6 +4,45 @@ Four scripts that run the weekly SEO loop. No paid API is required — they use
 Google Autocomplete and DuckDuckGo HTML only, which keeps them free but means
 they are rate-limited and approximate.
 
+## Google Search Console — do this first
+
+GSC is the highest-value thing in this whole setup and it is free. It is the
+only source that shows the queries you are **almost** ranking for, which no
+paid tool can see. Everything else here is a proxy for data you can get
+directly from Google.
+
+**One-time setup:**
+
+1. Go to <https://search.google.com/search-console> → *Add property* →
+   *URL prefix* → `https://artechnohub.com.np/`
+2. Choose **HTML tag** verification and copy the `content` value.
+3. Paste it into `app/layout.tsx` inside `<head>`:
+   ```tsx
+   <meta name="google-site-verification" content="PASTE_VALUE_HERE" />
+   ```
+   Alternatively choose **HTML file** verification, download the file, and drop
+   it unchanged into `public/` — Next.js copies `public/` into `out/`, so it
+   serves at `https://artechnohub.com.np/<file>.html` with no code change.
+4. Push. Verification only passes once the file or tag is live.
+5. In GSC, submit `https://artechnohub.com.np/sitemap.xml` under
+   *Sitemaps*.
+
+**Every week:**
+
+1. GSC → *Performance* → *Search results*.
+2. Set date range to the last 28 days, filter to **Web**, and export CSV.
+   (Add `Page` as a dimension only if you want per-page detail.)
+3. `npm run seo:gsc -- <downloaded-file.csv>`
+4. Work the **near miss** list first — position 11 to 20. Those queries are
+   already relevant to Google; they just need depth, internal links or a
+   better title. One push moves them to page 1, which is far cheaper than
+   starting from position 60.
+5. Then the **page 1 with zero clicks** list. Ranking and nobody clicking
+   means the title or snippet is wrong, not the content.
+
+Filter with `--min-impressions 20` once volume grows, so noise does not crowd
+out real opportunities.
+
 ## The weekly loop
 
 ```bash
@@ -30,6 +69,7 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | `serp-tracker.mjs` | Records your position for every query in `seo/queries.json`, diffs against the previous run, and lists who owns the top 3. |
 | `keyword-discovery.mjs` | Pulls Google Autocomplete for each seed, reports suggestions never seen before, and separates covered from uncovered demand. |
 | `content-brief.mjs` | Generates a brief: coverage check, title options with character counts, meta, H2 outline, subtopics, FAQ seeds, internal links. |
+| `gsc-import.mjs` | Turns a Google Search Console CSV export into a prioritised opportunity list, leading with the queries sitting on page 2. |
 | `publish.mjs` | Inserts a TODO template into `app/blog/posts.ts`, typechecks it, and restores the file byte-for-byte if the check fails. |
 
 ## Data files
@@ -41,6 +81,7 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | `seo/serp-history.json` | **yes** | Position history — **positions only**. The value is week-over-week movement. |
 | `seo/serp-detail.json` | **no, gitignored** | Same runs plus the top-10 hostnames. Competitor domains must not reach the public repo, so this stays local. The tracker reads both: movement and gaps come from the sanitized file, the "who owns the top 3" report from this one. |
 | `seo/keywords-seen.json` | **yes** | Every autocomplete term already seen. Without it the discovery script repeats itself every run. |
+| `seo/gsc-queries.json` | **yes** | Latest GSC import. Positions and impression counts only — no competitor data. |
 | `seo/briefs/*.md` | optional | Generated briefs. |
 
 > **Why two history files.** This repository is public and deploys to

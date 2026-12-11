@@ -23,6 +23,12 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   formatDetection: { telephone: true, email: true, address: false },
+  // Google Search Console verification. In GSC: Settings → Ownership
+  // verification → HTML tag, copy the content value, uncomment the line below
+  // and paste it in. Left commented out it emits nothing at all, so there is
+  // no empty tag to clean up later. See scripts/seo/README.md for the full
+  // setup, including the sitemap submission step.
+  // verification: { google: "PASTE_VALUE_HERE" },
   openGraph: {
     type: "website",
     locale: "en_US",
