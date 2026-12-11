@@ -2,7 +2,8 @@ export type Block =
   | { type: 'p'; text: string }
   | { type: 'h'; text: string }
   | { type: 'ul'; items: string[] }
-  | { type: 'ol'; items: string[] };
+  | { type: 'ol'; items: string[] }
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
 
 export type Post = {
   slug: string;
@@ -506,8 +507,9 @@ export const POSTS: Post[] = [
     description:
       'What food cost percentage is, the formula to calculate it, what target to aim for, ideal versus actual food cost, and how to price a dish from its ingredients.',
     date: '2026-12-11',
+    updated: '2026-12-11',
     tag: 'Restaurant Operations',
-    readingTime: '9 min read',
+    readingTime: '12 min read',
     excerpt:
       'Food cost percentage is the one number that tells you whether a dish makes money. Here is the formula, a worked example, realistic targets, and what to do when yours is too high.',
     blocks: [
@@ -529,6 +531,21 @@ export const POSTS: Post[] = [
         'The remaining 70 percent has to cover labour, rent, utilities, packaging, waste and profit.',
       ] },
       { type: 'p', text: 'If you had priced that dish at Rs 450 instead, the food cost percentage would be 43 percent, and almost nothing would be left for everything else. The dish did not change. The price did.' },
+      { type: 'h', text: 'The same formula across a real menu' },
+      { type: 'p', text: 'One dish tells you nothing. What matters is the pattern across your menu, because a single well-priced dish will not save you from three badly priced ones.' },
+      {
+        type: 'table',
+        caption: 'Food cost percentage worked across four sample dishes',
+        head: ['Dish', 'Ingredient cost', 'Selling price', 'Food cost %', 'Verdict'],
+        rows: [
+          ['Chicken momo (10 pcs)', 'Rs 145', 'Rs 320', '45%', 'Too high — re-price or re-portion'],
+          ['Buff sekuwa plate', 'Rs 190', 'Rs 550', '35%', 'Borderline — watch portion drift'],
+          ['Veg thali', 'Rs 165', 'Rs 520', '32%', 'Healthy — leave it'],
+          ['Cold coffee', 'Rs 55', 'Rs 240', '23%', 'Strong — protect it on the menu'],
+        ],
+      },
+      { type: 'p', text: 'Read down the last column rather than the numbers. Two dishes in the red will drag the whole menu even if the average looks acceptable, and the cold coffee at 23 percent is doing quiet work that a blanket price rise would throw away.' },
+      { type: 'p', text: 'Notice also that the two cheapest dishes are the two worst. Low-priced items carry the same portion discipline as expensive ones but have far less room to absorb a few extra grams. This is the most common pattern we see in cafés and small restaurants.' },
       { type: 'h', text: 'What target should you aim for?' },
       { type: 'p', text: 'There is no universal number, because the answer depends on your format, your rent and your labour cost. As a general guide used across the industry:' },
       { type: 'ul', items: [
@@ -556,6 +573,17 @@ export const POSTS: Post[] = [
         'Divide by the number of servings the batch produces.',
         'Compare against the selling price to get the percentage.',
       ] },
+      { type: 'h', text: 'Calculating actual food cost for a whole period' },
+      { type: 'p', text: 'The per-dish calculation tells you what a recipe should cost. The period calculation tells you what your business actually spent, and the two rarely match.' },
+      { type: 'ol', items: [
+        'Opening stock at the start of the period.',
+        'Add purchases made during the period.',
+        'Subtract closing stock at the end.',
+        'The result is what you consumed: opening plus purchases minus closing.',
+        'Divide consumed cost by food sales for the same period, then multiply by 100.',
+      ] },
+      { type: 'p', text: 'For example: opening stock Rs 180,000, purchases Rs 620,000, closing stock Rs 210,000. Consumed comes to Rs 590,000. If food sales for the same period were Rs 1,750,000, actual food cost is (590,000 divided by 1,750,000) times 100, which is 33.7 percent.' },
+      { type: 'p', text: 'Compare that against the ideal you built from your recipes. If your ideal is 30 percent and your actual is 33.7 percent, the 3.7 point gap is money leaving the building through portioning, waste, unrecorded usage or theft rather than through pricing.' },
       { type: 'h', text: 'What to do when food cost is too high' },
       { type: 'ul', items: [
         'Re-price the dish if the demand supports it. A small increase across a full menu is usually invisible to a customer and visible immediately to your margin.',
@@ -564,6 +592,41 @@ export const POSTS: Post[] = [
         'Re-engineer the plate. Swap an expensive component, adjust the garnish, or change the default side.',
         'Move it off the menu. Not every dish deserves to survive, and the ones that lose money quietly take the best customers with them when you remove them.',
       ] },
+      { type: 'h', text: 'Menu engineering: price against popularity' },
+      { type: 'p', text: 'Food cost on its own only tells half the story. A dish with an excellent food cost that nobody orders is not helping you, and a dish with a mediocre food cost that everyone orders is carrying the business. Putting the two together is what menu engineering actually means.' },
+      { type: 'p', text: 'Plot every dish on two axes — profitability and popularity — and you get four quadrants:' },
+      {
+        type: 'table',
+        caption: 'Menu engineering matrix: what to do with each type of dish',
+        head: ['Quadrant', 'Profile', 'What to do'],
+        rows: [
+          ['Stars', 'High profit, high popularity', 'Protect them. Give them space on the menu and never discount them.'],
+          ['Plows horses', 'Low profit, high popularity', 'Re-cost and re-price carefully. Small increases here move real money because volume is high.'],
+          ['Puzzles', 'High profit, low popularity', 'Reposition. Better description, a sample, a staff recommendation, a prominent menu slot.'],
+          ['Dogs', 'Low profit, low popularity', 'Remove. They consume kitchen attention and menu space for nothing.'],
+        ],
+      },
+      { type: 'p', text: 'Popularity comes straight from item-wise sales, and profitability comes from the recipe cost you already worked out. Neither requires guesswork — it requires both numbers to exist in the same place.' },
+      { type: 'h', text: 'What is different about calculating food cost in Nepal' },
+      { type: 'ul', items: [
+        'Ingredient prices move frequently and unevenly. Imported items shift with exchange rates and duty, while local produce moves with season. A menu price set eight months ago may no longer reflect what you paid last week.',
+        'Seasonal swings are large. The same dish can cost materially different amounts in different months, so an annual average hides more than it reveals.',
+        'Many businesses buy at retail from a bazaar rather than wholesale, which makes the price per unit less stable and harder to benchmark.',
+        'Mixed tax treatment matters. Some inputs carry VAT you may be able to claim and some do not, which changes the true landed cost.',
+        'Portion drift tends to be higher where measuring is informal. A scoop instead of a scale is the single most common cause of a gap between ideal and actual.',
+      ] },
+      { type: 'p', text: 'None of these change the formula. They change how often you have to re-run it.' },
+      { type: 'h', text: 'A monthly routine that actually gets done' },
+      { type: 'ol', items: [
+        'Cost your top ten selling dishes first. They represent most of your sales, so errors there matter far more than errors on the tail.',
+        'Pull item-wise sales for the month and rank by quantity sold.',
+        'Recalculate actual food cost for the period using opening stock, purchases and closing stock.',
+        'Compare actual against ideal and write down the gap in rupees, not just percentage points.',
+        'Check supplier prices for anything that moved more than a few percent.',
+        'Re-price or re-portion the two worst dishes. Two changes a month beats a list of twenty you never implement.',
+        'Move one puzzle dish into a better position on the menu, and remove one dog.',
+      ] },
+      { type: 'p', text: 'Forty-five minutes a month, done the same way each time, will change your margin more than any single dramatic decision.' },
       { type: 'h', text: 'Where software helps' },
       { type: 'p', text: 'Calculating food cost by hand across a full menu is possible and miserable. The system does it continuously if recipes are defined properly.' },
       { type: 'ul', items: [
@@ -588,6 +651,10 @@ export const POSTS: Post[] = [
       { q: 'How often should I recalculate food cost?', a: 'Whenever ingredient prices move meaningfully or the menu changes. In practice, reviewing the highest-volume dishes monthly and the full menu each season keeps the numbers current without becoming a full-time job.' },
       { q: 'Why is my food cost percentage higher than it should be?', a: 'The usual causes are over-portioning, waste that is not recorded, supplier price increases not passed into the menu price, and dishes priced before ingredient costs rose. Compare ideal against actual to see whether the problem is pricing or execution.' },
       { q: 'Can MPOS calculate food cost automatically?', a: 'MPOS carries bill-of-materials recipe lines so selling a dish consumes its ingredients, with consumption and item-wise sales reports. That gives actual food cost from stock movement rather than an estimate. AR Technohub can cost a real menu during a demo.' },
+      { q: 'How do I calculate actual food cost for a whole month?', a: 'Take opening stock, add purchases during the month, subtract closing stock — that gives what you consumed. Divide it by food sales for the same period and multiply by 100. Compare the result against the ideal built from your recipes; the difference is leakage.' },
+      { q: 'What is menu engineering?', a: 'Plotting every dish on profitability against popularity. Stars are high on both and should be protected. Plows horses sell well but earn little, so re-cost them. Puzzles earn well but barely sell, so reposition them. Dogs are low on both and should come off the menu.' },
+      { q: 'Why do ingredient prices change so often in Nepal?', a: 'Imported items move with exchange rates and duty while local produce moves with season, so a menu price set months ago may no longer reflect what you paid last week. That is why the calculation needs re-running monthly rather than annually.' },
+      { q: 'What causes the gap between ideal and actual food cost?', a: 'Over-portioning is the usual culprit, followed by unrecorded waste, staff meals that are never entered, supplier price rises not reflected in the menu, and theft. Compare ideal against actual to see whether the problem is pricing or execution.' },
     ],
   },
   {
@@ -597,8 +664,9 @@ export const POSTS: Post[] = [
     description:
       'What CBMS is in Nepal, which businesses are in scope for electronic billing, what your billing software must do, and what to check before the rules reach your business.',
     date: '2026-12-11',
+    updated: '2026-12-11',
     tag: 'Compliance',
-    readingTime: '8 min read',
+    readingTime: '12 min read',
     excerpt:
       'CBMS is how the Inland Revenue Department receives invoices from billing software. Here is what it is, who it applies to, and what to check before it reaches your business.',
     blocks: [
@@ -615,6 +683,17 @@ export const POSTS: Post[] = [
       { type: 'h', text: 'Who is in scope' },
       { type: 'p', text: 'The requirement has been introduced in phases rather than all at once, and the scope has been defined by turnover and by sector, with thresholds set through the IRD and the Finance Act. Large taxpayers and prescribed sectors — including hotels, construction, alcohol and tobacco — have been among the earlier groups brought in.' },
       { type: 'p', text: 'Turnover thresholds reported for the phased rollout include a Rs 20 crore line and a separate Rs 10 crore provision in the budget, alongside penalties referenced in the Finance Act 2083. Figures like these are reported by practitioners and do change, so do not plan around a number you read online, including here. Check the current position for your own registration directly.' },
+      { type: 'h', text: 'How to find out where your business actually stands' },
+      { type: 'p', text: 'Most businesses do not know whether they are in scope, and the honest answer is that guessing is expensive. Work through this in order:' },
+      { type: 'ol', items: [
+        'Find your PAN and confirm your current VAT registration status with your accountant.',
+        'Ask a direct question: am I required to issue electronic bills through CBMS, and from when? Get the answer in writing.',
+        'Ask what the turnover test uses — annual turnover, a different measure, or a prescribed sector list.',
+        'If you are in scope, ask for the deadline rather than assuming it has passed or is far away.',
+        'If you are not in scope, ask what would change that, so you know what growth triggers the requirement.',
+        'Record the date, the person you spoke to and what they said. If the position is later questioned, that note is worth having.',
+      ] },
+      { type: 'p', text: 'This is genuinely worth doing even if the answer is that you are out of scope for now. The businesses that get caught out are the ones that assumed a small operation would never be included, then were.' },
       { type: 'h', text: 'What your billing software must be able to do' },
       { type: 'ul', items: [
         'Be an application listed for the purpose by the IRD. Enlistment attaches to the specific application rather than to the company that sells it.',
@@ -633,6 +712,22 @@ export const POSTS: Post[] = [
         'A bill number issued in a consistent sequence.',
         'Date of issue.',
       ] },
+      { type: 'p', text: 'A useful test is to print one bill and hand it to someone who has never seen your business. If they cannot tell what was sold, at what rate, with how much tax, and under which bill number, the bill is not ready.' },
+      { type: 'h', text: 'Questions to put to your software vendor' },
+      { type: 'p', text: 'Vendors use the phrase IRD approved loosely. These questions separate a listed application from a sales claim, and you should ask for written answers rather than a verbal assurance.' },
+      {
+        type: 'table',
+        caption: 'What to ask any billing software vendor about CBMS',
+        head: ['Question', 'Why it matters', 'Acceptable answer'],
+        rows: [
+          ['Is the application on the IRD register?', 'Enlistment is per application, not per company.', 'A reference number you can verify yourself.'],
+          ['Does it submit to CBMS?', 'Storing invoices locally is not the same as reporting them.', 'A live demonstration, not a screenshot.'],
+          ['How is bill numbering enforced?', 'Gaps and duplicates are a standard audit finding.', 'Automatic sequence with void or cancel, never deletion.'],
+          ['What happens offline?', 'Billing must continue when the connection drops.', 'A described reconciliation path after reconnection.'],
+          ['Which reports are included?', 'Your accountant will ask for specific reports.', 'VAT sales, purchase, returns and summary.'],
+          ['Who supports it locally?', 'A failed counter cannot wait for an email ticket.', 'A named team with a stated response time.'],
+        ],
+      },
       { type: 'h', text: 'What happens if you are not ready' },
       { type: 'p', text: 'The reported position is that penalties apply under the Finance Act 2083 for businesses required to comply that do not. Penalty provisions are not something to test. If your business is likely to come into scope, the work is worth doing before the notice arrives rather than after.' },
       { type: 'h', text: 'What to do now' },
@@ -643,6 +738,24 @@ export const POSTS: Post[] = [
         'Check that bill numbering is continuous and that corrections leave a record.',
         'Check how your bills would reach CBMS, and test it rather than trusting a description.',
         'Keep a record of the conversation, so you can show you acted on advice.',
+      ] },
+      { type: 'h', text: 'A monthly routine once you are reporting' },
+      { type: 'p', text: 'Compliance fails through drift far more often than through a single dramatic mistake. A short fixed routine catches it early.' },
+      { type: 'ol', items: [
+        'Confirm the bill sequence for the month is complete, with no unexplained gaps and no duplicates.',
+        'Reconcile reported invoices against your own sales records. Any difference needs an explanation now, not at filing time.',
+        'Check that every bill carries the required fields, by sampling a few rather than assuming the template still holds.',
+        'Verify the software actually transmitted the data — sent is not the same as accepted.',
+        'Confirm totals agree between your billing reports and what your accountant is working from.',
+        'Flag anything unusual while it is still recent enough to remember clearly.',
+      ] },
+      { type: 'h', text: 'Mistakes that cause avoidable trouble' },
+      { type: 'ul', items: [
+        'Assuming the software handles it because the vendor said it did. Test a transmission rather than trusting a description.',
+        'Running two billing systems at one counter, which splits the sequence and makes both sets of records hard to defend.',
+        'Correcting a bill by overwriting it instead of issuing a void or credit, so the original disappears.',
+        'Keeping the sequence per printer rather than per series, creating parallel numbering that does not reconcile.',
+        'Finding out you are in scope only after a notice arrives, which removes the time you would have used to prepare.',
       ] },
       { type: 'h', text: 'How MPOS handles it' },
       { type: 'p', text: 'MPOS produces VAT sales, purchase, return and summary reports in the format the IRD expects, applies the PAN and VAT bill rules automatically, and keeps sequential numbering with void and cancel used instead of deletion. Because accounting runs underneath the billing, the reported figures come from the same transactions you billed from.' },
@@ -662,6 +775,10 @@ export const POSTS: Post[] = [
       { q: 'Does my billing software need IRD approval for CBMS?', a: 'The application has to be listed for the purpose by the IRD. Enlistment attaches to the specific application rather than the company selling it, so ask for the reference and confirm it against the register.' },
       { q: 'What fields must a Nepali VAT invoice show?', a: 'Business name, address and PAN or VAT number, buyer details where required, description of goods or services, taxable value, VAT rate and VAT amount, a sequential bill number and the date of issue.' },
       { q: 'How does MPOS handle CBMS billing?', a: 'MPOS produces VAT sales, purchase, return and summary reports in IRD format, applies the PAN and VAT bill rules automatically and keeps sequential numbering with void or cancel instead of deletion. Confirm the current enlistment position for the exact configuration before purchase.' },
+      { q: 'How do I find out if my business is in CBMS scope?', a: 'Ask your accountant or the IRD directly and get the answer in writing, including what the turnover test uses and from what date. Record who you spoke to and when. Guessing is expensive, and the businesses caught out are the ones that assumed a small operation would never be included.' },
+      { q: 'What is the difference between storing invoices and reporting them?', a: 'Keeping bills on your own computer is not compliance. CBMS requires invoice data to be transmitted to the IRD by software enlisted for that purpose. Ask for a live transmission during a demonstration rather than a screenshot.' },
+      { q: 'How often should CBMS compliance be checked?', a: 'Monthly. Confirm the bill sequence is complete, reconcile reported invoices against your own sales records, sample bills for required fields, and verify the software actually transmitted the data — sent is not the same as accepted.' },
+      { q: 'What is the most common compliance mistake?', a: 'Trusting a vendor description instead of testing it. The second most common is correcting a bill by overwriting it rather than issuing a void or credit, which makes the original record disappear and the sequence hard to defend.' },
     ],
   },
 ];

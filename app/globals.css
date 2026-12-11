@@ -491,3 +491,11 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 
 /* Blog table styling lives with the landing-page .seo-table rules above; the
    blog itself does not render tables. */
+
+
+/* Blog tables. Prose caps at 720px, but a table needs the extra width to
+   stay readable instead of scrolling sideways on a phone. */
+.post-body .seo-table-wrap{max-width:940px;margin:26px 0 34px;overflow-x:auto}
+/* The caption is carried by the visible heading above the table, so the
+   <caption> is kept for screen readers without duplicating it on screen. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

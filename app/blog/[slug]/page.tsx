@@ -40,7 +40,25 @@ function Body({ blocks }: { blocks: Block[] }) {
         if (b.type === 'h') return <h2 key={i}>{b.text}</h2>;
         if (b.type === 'p') return <p key={i}>{b.text}</p>;
         if (b.type === 'ul') return <ul key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ul>;
-        return <ol key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ol>;
+        if (b.type === 'ol') return <ol key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ol>;
+        return (
+          <div className="seo-table-wrap" key={i}>
+            <table className="seo-table">
+              <caption className="visually-hidden">{b.caption}</caption>
+              <thead>
+                <tr>{b.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {b.rows.map((row) => (
+                  <tr key={row[0]}>
+                    <th scope="row">{row[0]}</th>
+                    {row.slice(1).map((cell, c) => <td key={c}>{cell}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
       })}
     </div>
   );
