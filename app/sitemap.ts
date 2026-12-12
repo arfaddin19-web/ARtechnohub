@@ -20,12 +20,34 @@ const LAST_TOUCHED: Record<string, string> = {
   "/hotel-management-software/": "2026-12-10",
   "/inventory-management-software/": "2026-12-10",
   "/payroll-software-nepal/": "2026-12-10",
-  "/ird-approved-billing-software-nepal/": "2026-12-10",
+  "/ird-approved-billing-software-nepal/": "2026-12-12",
+  "/loyalty-program-software-nepal/": "2026-12-12",
   "/features/": "2026-12-10",
   "/use-cases/": "2026-12-10",
   "/faq/": "2026-12-11",
   "/customers/": "2026-12-11",
 };
+
+/** Routes whose priority differs from the default. A lookup rather than the
+ *  nested ternary this replaced, which was already four deep and had to be
+ *  reopened every time a commercial landing page was added. */
+const PRIORITY_OVERRIDES: Record<string, number> = {
+  "": 1,
+  "/mpos/": 0.95,
+  "/ird-approved-billing-software-nepal/": 0.85,
+  "/loyalty-program-software-nepal/": 0.85,
+};
+
+function priorityFor(
+  route: string,
+  flags: { isHub: boolean; isDetail: boolean; isFaq: boolean },
+): number {
+  if (route in PRIORITY_OVERRIDES) return PRIORITY_OVERRIDES[route];
+  if (flags.isHub || flags.isFaq) return 0.8;
+  if (flags.isDetail) return 0.75;
+  if (route.startsWith("/products/")) return 0.9;
+  return 0.7;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -36,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products/",
     "/products/noor/",
     "/ird-approved-billing-software-nepal/",
+    "/loyalty-program-software-nepal/",
     "/inventory-management-software/",
     "/payroll-software-nepal/",
     "/spa-salon-software/",
@@ -79,20 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const entry: MetadataRoute.Sitemap[number] = {
       url: BASE_URL + route,
       changeFrequency: route === "" || route === "/mpos/" ? "weekly" : "monthly",
-      priority:
-        route === ""
-          ? 1
-          : route === "/mpos/"
-            ? 0.95
-            : route === "/ird-approved-billing-software-nepal/"
-              ? 0.85
-              : isHub || isFaq
-                ? 0.8
-                : isDetail
-                  ? 0.75
-                  : route.startsWith("/products/")
-                    ? 0.9
-                    : 0.7,
+      priority: priorityFor(route, { isHub, isDetail, isFaq }),
     };
 
     // Blog entries carry their own publication/revision date; everything else

@@ -20,6 +20,15 @@ const links = [
   { href: "/contact/", label: "Request a Demo" },
 ];
 
+const faq = [
+  { q: "What is inventory management software?", a: "It records what comes in, what goes out and what is left, covering purchases, suppliers, transfers between locations, stock adjustments and valuation, so stock figures come from transactions rather than a count at month end." },
+  { q: "Can MPOS track stock across more than one location?", a: "Yes. Warehouses are supported with confirmed warehouse-to-warehouse transfers, so stock is held against a location rather than in a single unnamed total." },
+  { q: "Can MPOS cost a dish from its recipe?", a: "Yes. Products carry bill-of-materials recipe lines, so selling a dish consumes its ingredients, and the recipe sourcing report shows how a dish is built from stock." },
+  { q: "How do I correct a stock count?", a: "Stock adjustment is raised against a count sheet and posted. It is a numbered document with its own audit trail rather than an edit to a figure, so the correction remains explainable." },
+  { q: "Can I see when an item needs reordering?", a: "A reorder report lists items against their configured levels, alongside stock summary, stock valuation and the movement ledger." },
+  { q: "Does inventory connect to the accounting?", a: "Yes. Double-entry accounting runs underneath the system with automatic ledgers for parties, customers and payment modes. Stock adjustment posting to accounts is opt-in rather than automatic, so you control when it happens." },
+];
+
 export default function Page() {
-  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." url="https://artechnohub.com.np/inventory-management-software/" sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." url="https://artechnohub.com.np/inventory-management-software/" sections={sections} links={links} faq={faq} />;
 }

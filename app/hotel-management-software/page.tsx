@@ -20,6 +20,15 @@ const links = [
   { href: "/contact/", label: "Request a Demo" },
 ];
 
+const faq = [
+  { q: "What is hotel management software?", a: "It connects reservations, front-office check-in and check-out, room status, housekeeping, guest folios and reporting so the desk and the property work from one record rather than several." },
+  { q: "Does MPOS handle reservations and availability?", a: "Reservations cover room types, rates, availability, deposits and cancellations, and the front-desk workflow moves a guest through check-in and check-out against a folio." },
+  { q: "Is housekeeping included?", a: "Yes. Room cleaning, inspection and status changes are tracked, so front office and housekeeping work from the same room list rather than a separate sheet that has to be reconciled." },
+  { q: "Can a hotel run its restaurant and front desk on the same system?", a: "Yes. That is the main advantage of an integrated setup — outlet sales, room charges and property reports come from one record instead of two systems that must be matched up." },
+  { q: "Does MPOS report occupancy and revenue?", a: "Occupancy and revenue reports sit alongside outlet sales, payment summaries and the full accounts set including trial balance, profit and loss and balance sheet." },
+  { q: "Can charges from more than one outlet go to one guest folio?", a: "Yes. Outlet charges can be posted to the guest folio so the front desk settles everything at check-out, with cash sales kept separate from account sales." },
+];
+
 export default function Page() {
-  return <SeoLandingPage eyebrow="HOTEL MANAGEMENT SOFTWARE" h1="Hotel Management Software for Nepal" intro="MPOS by AR Technohub helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system." url="https://artechnohub.com.np/hotel-management-software/" sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="HOTEL MANAGEMENT SOFTWARE" h1="Hotel Management Software for Nepal" intro="MPOS by AR Technohub helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system." url="https://artechnohub.com.np/hotel-management-software/" sections={sections} links={links} faq={faq} />;
 }

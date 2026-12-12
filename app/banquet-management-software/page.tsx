@@ -20,6 +20,15 @@ const links = [
   { href: "/contact/", label: "Request a Demo" },
 ];
 
+const faq = [
+  { q: "What is banquet management software?", a: "It tracks an event venue from the first enquiry through hall availability, booking, packages, deposits, event-day changes and final settlement, instead of keeping the pipeline in a notebook or spreadsheet." },
+  { q: "Can MPOS check hall availability before confirming a booking?", a: "Yes. Halls and event spaces carry availability and booking status, so an enquiry can be checked against existing bookings before it is confirmed and a deposit is taken." },
+  { q: "How are banquet payments handled?", a: "The flow moves from quotation to advance or deposit, then final billing after the event, with outstanding balances tracked until settlement. Sales returns are available where an item is reversed." },
+  { q: "Can I build reusable event packages and menus?", a: "Yes. Packages combine food, beverages, services and optional extras as reusable templates that can then be adjusted for a specific event, which makes quoting fast and consistent." },
+  { q: "Does banquet billing connect to restaurant service during an event?", a: "Yes. Banquet and restaurant share the MPOS platform, so service during the event runs through the same order and KOT flow rather than a separate sheet that has to be reconciled afterwards." },
+  { q: "Can I see which events were actually profitable?", a: "Event and revenue reporting sit alongside sales profitability and ranking, so performance can be reviewed by event rather than only by period." },
+];
+
 export default function Page() {
-  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." url="https://artechnohub.com.np/banquet-management-software/" sections={sections} links={links} />;
+  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." url="https://artechnohub.com.np/banquet-management-software/" sections={sections} links={links} faq={faq} />;
 }
