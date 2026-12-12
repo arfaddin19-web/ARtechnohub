@@ -118,6 +118,8 @@ export default function RootLayout({children}:{children:React.ReactNode}){
             telephone: "+977-9869093168",
             email: "sales@artechnohub.com.np",
             priceRange: "Contact for pricing",
+            // Confirmed from the Google Business Profile: 8am-10pm daily.
+            openingHours: "Mo-Su 08:00-22:00",
             address: {
               "@type": "PostalAddress",
               streetAddress: "Indramarga-10",
@@ -143,11 +145,11 @@ export default function RootLayout({children}:{children:React.ReactNode}){
               "Inventory management",
               "Thermal printers",
             ],
-            // Deliberately omitted: openingHours, geo and aggregateRating.
-            // Hours have not been confirmed, coordinates could not be verified
-            // as the exact premises rather than a map viewport centre, and
-            // there are no reviews to aggregate. Publishing an unverified
-            // value in structured data is worse than leaving the field out.
+            // Deliberately omitted: geo and aggregateRating. The only
+            // coordinates available came from a Maps viewport centre and could
+            // not be verified as the premises rather than the middle of the
+            // visible area, and there are no reviews to aggregate. An
+            // unverified value in structured data is worse than an absent one.
           })}
         </script>
         <script type="application/ld+json" suppressHydrationWarning>
