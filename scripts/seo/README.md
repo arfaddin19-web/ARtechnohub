@@ -37,11 +37,39 @@ directly from Google.
    already relevant to Google; they just need depth, internal links or a
    better title. One push moves them to page 1, which is far cheaper than
    starting from position 60.
-5. Then the **page 1 with zero clicks** list. Ranking and nobody clicking
-   means the title or snippet is wrong, not the content.
+5. Then the **snippets losing clicks** list. Ranking and not being clicked is
+   a title or meta description problem, not a content problem — rewrite the
+   snippet rather than writing another article.
+6. Then **page 1 with zero clicks**, which is the same diagnosis more extreme.
 
 Filter with `--min-impressions 20` once volume grows, so noise does not crowd
-out real opportunities.
+out real opportunities. Use `--dry-run` to preview without recording history.
+
+### How the CTR check works
+
+GSC is the only source that can answer *"you are ranking, but is the snippet
+earning its impressions?"* The script compares actual clicks against an
+expected figure derived from position:
+
+```
+position 5 · 500 impressions · expected ≈ 19 clicks · got 3  →  flagged
+```
+
+The expected curve is **deliberately more conservative than Google's own
+published chart**, which shows ~27% at position 1. That figure predates AI
+overview, featured snippets and the paid slots stacked above organic results,
+all of which push real-world CTR well below it. Using the optimistic curve
+flags every query as underperforming, which makes the report useless — the
+aim is to isolate genuine outliers.
+
+A ratio below 0.5 means the snippet earned less than half of what its position
+should produce. Note that positions 1–3 compete directly with ads and AI
+results, so a ratio near 0.5 there is not unusual; treat a very low ratio at
+position 4–20 as the clearer signal.
+
+`seo/gsc-history.json` accumulates runs so week-over-week impression and
+click movement is visible. It contains only your own query data — no
+competitor information — so it is safe to commit.
 
 ## The weekly loop
 
@@ -82,7 +110,8 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | `seo/serp-detail.json` | **no, gitignored** | Same runs plus the top-10 hostnames. Competitor domains must not reach the public repo, so this stays local. The tracker reads both: movement and gaps come from the sanitized file, the "who owns the top 3" report from this one. |
 | `seo/serp-collected.json` | **no, gitignored** | A pre-collected snapshot fed in with `--input`. Also holds hostnames. |
 | `seo/keywords-seen.json` | **yes** | Every autocomplete term already seen. Without it the discovery script repeats itself every run. |
-| `seo/gsc-queries.json` | **yes** | Latest GSC import. Positions and impression counts only — no competitor data. |
+| `seo/gsc-queries.json` | **yes** | Latest GSC import. Positions, impressions, clicks and CTR ratio only — no competitor data. |
+| `seo/gsc-history.json` | **yes** | Week-over-week GSC runs, so impression and click movement is visible over time. Your own query data only. |
 | `seo/briefs/*.md` | optional | Generated briefs. |
 
 > **Why two history files.** This repository is public and deploys to

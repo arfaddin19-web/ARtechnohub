@@ -29,6 +29,7 @@ function flagValue(name, fallback) {
   return i > -1 ? Number(process.argv[i + 1]) : fallback;
 }
 const MIN_IMPRESSIONS = flagValue('--min-impressions', 5);
+const DRY_GSC = process.argv.includes('--dry-run');
 
 /** Minimal RFC-4180 CSV parser: quoted fields, embedded commas and newlines. */
 function parseCsv(text) {
@@ -96,6 +97,32 @@ function zone(position) {
   return 'long-tail';
 }
 
+/**
+ * Expected click-through rate by position.
+ *
+ * Deliberately more conservative than Google's own published chart (which
+ * shows ~27% at position 1). That figure predates AI overviews, featured
+ * snippets and the paid slots now stacked above organic results, all of which
+ * push real-world CTR well below it. Using the optimistic curve flags every
+ * query as underperforming, which makes the report useless — the point is to
+ * isolate genuine outliers, not to mark everything red.
+ *
+ * Used to answer the question GSC is uniquely good at: you are ranking, but
+ * is the snippet earning its impressions? A query at position 5 with 500
+ * impressions should produce roughly 19 clicks. If it produced 3, the content
+ * is fine and the title is not.
+ */
+function expectedCtr(position) {
+  const CHART = {
+    1: 0.18, 2: 0.1, 3: 0.07, 4: 0.05, 5: 0.038,
+    6: 0.028, 7: 0.022, 8: 0.018, 9: 0.015, 10: 0.012,
+  };
+  if (position <= 10) return CHART[Math.max(1, Math.round(position))] ?? 0.012;
+  if (position <= 20) return 0.005;
+  if (position <= 30) return 0.003;
+  return 0.0015;
+}
+
 const entries = [];
 for (const r of rows.slice(1)) {
   const q = (r[qi] ?? '').trim();
@@ -104,7 +131,22 @@ for (const r of rows.slice(1)) {
   const impressions = ii > -1 ? Number.parseInt(r[ii] ?? '0', 10) || 0 : 0;
   const clicks = ci > -1 ? Number.parseInt(r[ci] ?? '0', 10) || 0 : 0;
   if (impressions < MIN_IMPRESSIONS) continue;
-  entries.push({ q, position: Math.round(position * 10) / 10, impressions, clicks, zone: zone(position) });
+  const expected = Math.round(impressions * expectedCtr(position));
+  const actualCtr = impressions > 0 ? clicks / impressions : 0;
+  const expCtr = expectedCtr(position);
+  entries.push({
+    q,
+    position: Math.round(position * 10) / 10,
+    impressions,
+    clicks,
+    zone: zone(position),
+    // How much of its due the snippet earned. Below 0.5 means the title or
+    // description is losing clicks the ranking has already earned.
+    ctrRatio: expected > 0 ? Math.round((clicks / expected) * 100) / 100 : null,
+    actualCtr: Math.round(actualCtr * 1000) / 1000,
+    expectedCtr: Math.round(expCtr * 1000) / 1000,
+    expectedClicks: expected,
+  });
 }
 
 if (!entries.length) {
@@ -146,6 +188,80 @@ if (!nearMiss.length) {
     );
   });
   if (nearMiss.length > 20) console.log(`  …and ${nearMiss.length - 20} more.`);
+}
+
+// ── CTR: is the snippet earning the ranking it already has? ───────────────
+// GSC is the only source that can answer this. Impression count proves the
+// ranking is real; the gap against expected clicks says whether the title and
+// description are throwing it away.
+const MIN_CTR_IMPRESSIONS = 20;
+const underperforming = entries
+  .filter(
+    (e) =>
+      e.impressions >= MIN_CTR_IMPRESSIONS &&
+      e.position <= 20 &&
+      e.ctrRatio !== null &&
+      e.ctrRatio < 0.5,
+  )
+  .sort((a, b) => a.ctrRatio - b.ctrRatio);
+
+console.log(header(`SNIPPETS LOSING CLICKS — actual under half of expected (${underperforming.length})`));
+if (!underperforming.length) {
+  console.log(`  None above ${MIN_CTR_IMPRESSIONS} impressions. Titles and descriptions are pulling their weight.`);
+} else {
+  underperforming.slice(0, 15).forEach((e) => {
+    const gap = e.expectedClicks - e.clicks;
+    console.log(
+      `  pos ${String(e.position).padStart(5)}  ${String(e.impressions).padStart(5)} impr  ` +
+        `${String(e.clicks).padStart(3)} clk (due ${String(e.expectedClicks).padStart(3)})  ` +
+        `−${String(gap).padStart(3)}  ${e.q}`,
+    );
+  });
+  console.log('\n  Each row is a title or meta description problem, not a content problem.');
+  console.log('  Rewrite the snippet for these before writing anything new.');
+}
+
+// ── Week-over-week movement ───────────────────────────────────────────────
+const gscHistory = await readJson(`${SEO_DIR}/gsc-history.json`, { runs: [] });
+const lastRun = gscHistory.runs.at(-1) ?? null;
+
+console.log(header('MOVEMENT SINCE LAST IMPORT'));
+if (!lastRun) {
+  console.log('  First import recorded. Movement appears from the next one.');
+} else {
+  let up = 0;
+  let down = 0;
+  const notable = [];
+  for (const e of entries) {
+    const before = lastRun.queries[e.q];
+    if (!before) continue;
+    const di = e.impressions - before.impressions;
+    const dc = e.clicks - before.clicks;
+    if (di > 0) up++;
+    if (di < 0) down++;
+    if (Math.abs(di) >= 50 || Math.abs(dc) >= 5) {
+      notable.push({ q: e.q, di, dc, position: e.position, beforePos: before.position });
+    }
+  }
+  notable.sort((a, b) => Math.abs(b.di) - Math.abs(a.di));
+  if (!notable.length) {
+    console.log('  No query moved by 50+ impressions or 5+ clicks.');
+  } else {
+    notable.slice(0, 12).forEach((n) => {
+      const arrow = n.di > 0 ? '\x1b[32m▲\x1b[0m' : '\x1b[31m▼\x1b[0m';
+      const moved = n.position !== n.beforePos ? `  pos ${n.beforePos}→${n.position}` : '';
+      console.log(
+        `  ${arrow} ${n.di > 0 ? '+' : ''}${n.di} impr  ${n.dc > 0 ? '+' : ''}${n.dc} clk${moved}  ${n.q}`,
+      );
+    });
+  }
+  console.log(`  impressions up on ${up}, down on ${down}`);
+}
+
+if (!DRY_GSC) {
+  gscHistory.runs.push({ date: today(), queries: Object.fromEntries(entries.map((e) => [e.q, e])) });
+  if (gscHistory.runs.length > 56) gscHistory.runs = gscHistory.runs.slice(-56);
+  await writeJson(`${SEO_DIR}/gsc-history.json`, gscHistory);
 }
 
 const lowPage1 = entries.filter((e) => e.zone === 'page1-low' && e.clicks === 0);
