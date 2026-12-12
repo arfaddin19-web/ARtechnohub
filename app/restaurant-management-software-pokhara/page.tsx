@@ -90,27 +90,7 @@ const FAQ_LD = {
   })),
 };
 
-const LOCAL_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'AR Technohub',
-  alternateName: 'MPOS',
-  description: 'Pokhara-based software company providing MPOS restaurant management software, POS billing, KOT, inventory and reporting for restaurants in Pokhara and Nepal.',
-  url: 'https://artechnohub.com.np',
-  image: 'https://artechnohub.com.np/logo-ar-square.png',
-  telephone: '+977-9869093168',
-  email: 'sales@artechnohub.com.np',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Indramarga-10',
-    addressLocality: 'Pokhara',
-    addressRegion: 'Gandaki',
-    postalCode: '33700',
-    addressCountry: 'NP',
-  },
-  areaServed: ['Pokhara', 'Syangja', 'Waling', 'Galyang', 'Dulegauda', 'Bhimad', 'Damauli', 'Besisahar', 'Baglung', 'Kushma', 'Gandaki Province', 'Nepal'],
-  knowsAbout: ['Restaurant management software', 'Restaurant POS', 'KOT software', 'Restaurant billing', 'Inventory management'],
-};
+
 
 const CRUMB_LD = {
   '@context': 'https://schema.org',
@@ -218,7 +198,7 @@ export default function RestaurantSoftwarePokhara() {
   return (
     <>
       <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(FAQ_LD)}</script>
-      <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(LOCAL_LD)}</script>
+      
       <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(CRUMB_LD)}</script>
       <SiteHeader />
       <main>

@@ -86,7 +86,15 @@ export default function RootLayout({children}:{children:React.ReactNode}){
               postalCode: "33700",
               addressCountry: "NP",
             },
-            areaServed: ["Nepal", "Worldwide"],
+            // Scoped to where the business actually operates. "Worldwide" was
+            // here before and diluted the local signal: Google reads this to
+            // decide which searches you are relevant for, and a Pokhara
+            // software company claiming worldwide relevance answers nothing.
+            areaServed: [
+              { "@type": "City", name: "Pokhara" },
+              { "@type": "State", name: "Gandaki Province" },
+              { "@type": "Country", name: "Nepal" },
+            ],
             knowsAbout: ["Business management software", "Restaurant management", "Point of sale", "Hotel management", "Spa management", "Banquet management", "HR payroll", "Inventory management", "Business computers", "Thermal printers", "Thermal paper rolls", "POS peripherals"],
             contactPoint: {
               "@type": "ContactPoint",
@@ -95,6 +103,51 @@ export default function RootLayout({children}:{children:React.ReactNode}){
               contactType: "Customer Service",
               availableLanguage: ["en", "ne"],
             },
+          })}
+        </script>
+        <script type="application/ld+json" suppressHydrationWarning>
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "AR Technohub",
+            alternateName: ["MPOS", "AR Technohub Nepal"],
+            description:
+              "Pokhara-based software and hardware company building MPOS business management software and supplying POS terminals, thermal printers and peripherals across Nepal.",
+            url: "https://artechnohub.com.np",
+            image: "https://artechnohub.com.np/logo-ar-square.png",
+            telephone: "+977-9869093168",
+            email: "sales@artechnohub.com.np",
+            priceRange: "Contact for pricing",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Indramarga-10",
+              addressLocality: "Pokhara",
+              addressRegion: "Gandaki",
+              postalCode: "33700",
+              addressCountry: "NP",
+            },
+            areaServed: [
+              { "@type": "City", name: "Pokhara" },
+              { "@type": "State", name: "Gandaki Province" },
+              { "@type": "Country", name: "Nepal" },
+            ],
+            knowsAbout: [
+              "Business management software",
+              "Restaurant management",
+              "Point of sale",
+              "Billing software",
+              "Hotel management",
+              "Spa and salon management",
+              "Banquet management",
+              "HR payroll",
+              "Inventory management",
+              "Thermal printers",
+            ],
+            // Deliberately omitted: openingHours, geo and aggregateRating.
+            // Hours have not been confirmed, coordinates could not be verified
+            // as the exact premises rather than a map viewport centre, and
+            // there are no reviews to aggregate. Publishing an unverified
+            // value in structured data is worse than leaving the field out.
           })}
         </script>
         <script type="application/ld+json" suppressHydrationWarning>
