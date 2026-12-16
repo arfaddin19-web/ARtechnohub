@@ -2,19 +2,19 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://artechnohub.com.np"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mpossoftware.com.np"),
   title: {
-    default: "AR Technohub – Business Software & Hardware in Nepal",
+    default: "MPOS Software – Business Software & Hardware in Nepal",
     // No %s template: every page sets its own absolute <title>, and a template
     // would append the site name to pages that already end in it.
     template: "%s",
   },
-  description: "AR Technohub builds MPOS business management software for restaurants, hotels, banquets, spas, salons and growing businesses in Nepal — and supplies the PCs, thermal printers and POS hardware that run it.",
-  applicationName: "AR Technohub",
-  keywords: ["AR Technohub", "business management software Nepal", "restaurant management software", "restaurant POS system Nepal", "hotel management software", "spa salon software", "banquet event management software", "HR payroll software", "inventory management software", "billing software", "KOT software", "thermal printer supplier Nepal", "thermal rolls Nepal"],
-  authors: [{ name: "AR Technohub", url: "https://artechnohub.com.np" }],
-  creator: "AR Technohub",
-  publisher: "AR Technohub",
+  description: "MPOS Software builds MPOS business management software for restaurants, hotels, banquets, spas, salons and growing businesses in Nepal — and supplies the PCs, thermal printers and POS hardware that run it.",
+  applicationName: "MPOS Software",
+  keywords: ["MPOS Software", "business management software Nepal", "restaurant management software", "restaurant POS system Nepal", "hotel management software", "spa salon software", "banquet event management software", "HR payroll software", "inventory management software", "billing software", "KOT software", "thermal printer supplier Nepal", "thermal rolls Nepal"],
+  authors: [{ name: "MPOS Software", url: "https://mpossoftware.com.np" }],
+  creator: "MPOS Software",
+  publisher: "MPOS Software",
   category: "business",
   alternates: { canonical: "/" },
   robots: {
@@ -32,26 +32,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://artechnohub.com.np",
-    siteName: "AR Technohub",
-    title: "AR Technohub – Business Software & Hardware in Nepal",
-    description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by AR Technohub in Nepal.",
+    url: "https://mpossoftware.com.np",
+    siteName: "MPOS Software",
+    title: "MPOS Software – Business Software & Hardware in Nepal",
+    description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by MPOS Software in Nepal.",
     images: [
-      { url: "https://artechnohub.com.np/og-image.png", width: 1200, height: 630, alt: "AR Technohub business software and hardware" },
+      { url: "https://mpossoftware.com.np/og-image.png", width: 1200, height: 630, alt: "MPOS Software business software and hardware" },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AR Technohub – Business Software & Hardware in Nepal",
-    description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by AR Technohub in Nepal.",
-    images: ["https://artechnohub.com.np/og-image.png"],
+    title: "MPOS Software – Business Software & Hardware in Nepal",
+    description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by MPOS Software in Nepal.",
+    images: ["https://mpossoftware.com.np/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#c99635",
+  themeColor: "#c8a848",
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
@@ -70,14 +70,14 @@ export default function RootLayout({children}:{children:React.ReactNode}){
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "AR Technohub",
-            alternateName: ["AR Technohub", "AR Technohub Nepal"],
-            legalName: "AR Technohub",
-            description: "AR Technohub develops the MPOS business management software suite and supplies business hardware including PCs, thermal printers, thermal rolls and POS peripherals.",
+            name: "MPOS Software",
+            alternateName: ["MPOS Software", "MPOS Software Nepal"],
+            legalName: "MPOS Software",
+            description: "MPOS Software develops the MPOS business management software suite and supplies business hardware including PCs, thermal printers, thermal rolls and POS peripherals.",
             slogan: "Software and hardware for better business.",
-            url: "https://artechnohub.com.np",
-            logo: "https://artechnohub.com.np/logo-ar-square.png",
-            image: "https://artechnohub.com.np/og-image.png",
+            url: "https://mpossoftware.com.np",
+            logo: "https://mpossoftware.com.np/logo-mpos-square.png",
+            image: "https://mpossoftware.com.np/og-image.png",
             address: {
               "@type": "PostalAddress",
               streetAddress: "Indramarga-10",
@@ -99,7 +99,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
             contactPoint: {
               "@type": "ContactPoint",
               telephone: "+977-9869093168",
-              email: "sales@artechnohub.com.np",
+              email: "sales@mpossoftware.com.np",
               contactType: "Customer Service",
               availableLanguage: ["en", "ne"],
             },
@@ -109,14 +109,14 @@ export default function RootLayout({children}:{children:React.ReactNode}){
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            name: "AR Technohub",
-            alternateName: ["MPOS", "AR Technohub Nepal"],
+            name: "MPOS Software",
+            alternateName: ["MPOS", "MPOS Software Nepal"],
             description:
               "Pokhara-based software and hardware company building MPOS business management software and supplying POS terminals, thermal printers and peripherals across Nepal.",
-            url: "https://artechnohub.com.np",
-            image: "https://artechnohub.com.np/logo-ar-square.png",
+            url: "https://mpossoftware.com.np",
+            image: "https://mpossoftware.com.np/logo-mpos-square.png",
             telephone: "+977-9869093168",
-            email: "sales@artechnohub.com.np",
+            email: "sales@mpossoftware.com.np",
             priceRange: "Contact for pricing",
             // Confirmed from the Google Business Profile: 8am-10pm daily.
             openingHours: "Mo-Su 08:00-22:00",
@@ -156,11 +156,11 @@ export default function RootLayout({children}:{children:React.ReactNode}){
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "AR Technohub",
-            alternateName: "AR Technohub Nepal",
-            url: "https://artechnohub.com.np/",
-            description: "AR Technohub develops MPOS billing, POS and business management software for businesses in Nepal.",
-            publisher: { "@type": "Organization", name: "AR Technohub", url: "https://artechnohub.com.np/" },
+            name: "MPOS Software",
+            alternateName: "MPOS Software Nepal",
+            url: "https://mpossoftware.com.np/",
+            description: "MPOS Software develops MPOS billing, POS and business management software for businesses in Nepal.",
+            publisher: { "@type": "Organization", name: "MPOS Software", url: "https://mpossoftware.com.np/" },
           })}
         </script>
         <script type="application/ld+json" suppressHydrationWarning>
@@ -169,10 +169,10 @@ export default function RootLayout({children}:{children:React.ReactNode}){
             "@type": "Brand",
             name: "MPOS",
             alternateName: "MPOS Business Management Software",
-            description: "The business management software brand of AR Technohub.",
-            url: "https://artechnohub.com.np",
-            logo: "https://artechnohub.com.np/logo.png",
-            parentOrganization: { "@type": "Organization", name: "AR Technohub", url: "https://artechnohub.com.np" },
+            description: "The business management software brand of MPOS Software.",
+            url: "https://mpossoftware.com.np",
+            logo: "https://mpossoftware.com.np/logo-mpos-square.png",
+            parentOrganization: { "@type": "Organization", name: "MPOS Software", url: "https://mpossoftware.com.np" },
           })}
         </script>
       </head>

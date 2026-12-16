@@ -104,7 +104,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         q: 'Does MPOS work if the internet goes down?',
-        a: 'MPOS is deployed on-site with SQL Server Express and is offline-capable, syncing to a central database. Confirm the exact deployment for your setup with AR Technohub.',
+        a: 'MPOS is deployed on-site with SQL Server Express and is offline-capable, syncing to a central database. Confirm the exact deployment for your setup with MPOS Software.',
       },
       {
         q: 'Can I run more than one branch?',
@@ -112,7 +112,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         q: 'How do I get MPOS for my restaurant in Pokhara?',
-        a: 'AR Technohub is based in Indramarga-10, Pokhara and provides setup, printer configuration and staff training. Request a demo and we will walk through your own service flow.',
+        a: 'MPOS Software is based in Indramarga-10, Pokhara and provides setup, printer configuration and staff training. Request a demo and we will walk through your own service flow.',
       },
     ],
     links: [

@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import ContactForm from './ContactForm';
 
-const EMAIL = 'sales@artechnohub.com.np';
+const EMAIL = 'sales@mpossoftware.com.np';
 const TITLE = 'Contact — Request an MPOS Demo';
 const DESC =
   'Request a free MPOS demo for your restaurant, hotel, spa, salon, banquet or HR operation. WhatsApp +977 9869093168. We reply within one business day.';
@@ -35,12 +35,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact/' },
   openGraph: {
     type: 'website',
-    url: 'https://artechnohub.com.np/contact/',
+    url: 'https://mpossoftware.com.np/contact/',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: TITLE }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: TITLE }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 const CONTACT_LD = {
@@ -48,13 +48,13 @@ const CONTACT_LD = {
   '@type': 'ContactPage',
   name: TITLE,
   description: DESC,
-  url: 'https://artechnohub.com.np/contact/',
+  url: 'https://mpossoftware.com.np/contact/',
   mainEntity: {
     '@type': 'Organization',
-    name: 'AR Technohub',
+    name: 'MPOS Software',
     alternateName: 'MPOS',
-    legalName: 'AR Technohub',
-    url: 'https://artechnohub.com.np',
+    legalName: 'MPOS Software',
+    url: 'https://mpossoftware.com.np',
     telephone: '+977-9869093168',
     email: EMAIL,
     address: {

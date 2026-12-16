@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     'billing software features nepal',
     'pos system capabilities',
   ],
-  alternates: { canonical: 'https://artechnohub.com.np/features/' },
+  alternates: { canonical: 'https://mpossoftware.com.np/features/' },
 };
 
-const BASE = 'https://artechnohub.com.np/features/';
+const BASE = 'https://mpossoftware.com.np/features/';
 
 const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'AR Technohub', item: 'https://artechnohub.com.np/' },
+    { '@type': 'ListItem', position: 1, name: 'MPOS Software', item: 'https://mpossoftware.com.np/' },
     { '@type': 'ListItem', position: 2, name: 'Features', item: BASE },
   ],
 };
@@ -69,7 +69,7 @@ export default function FeaturesIndex() {
                 <h3>{f.h1}</h3>
                 <p>{f.intro}</p>
                 <p>
-                  <Link href={`/features/${f.slug}/`} style={{ fontWeight: 700, color: '#ae7818' }}>
+                  <Link href={`/features/${f.slug}/`} style={{ fontWeight: 700, color: '#ae8918' }}>
                     Read more →
                   </Link>
                 </p>
@@ -97,7 +97,7 @@ export default function FeaturesIndex() {
 
         <section className="cta">
           <div>
-            <span className="tag">AR TECHNOHUB · MPOS</span>
+            <span className="tag">MPOS SOFTWARE</span>
             <h2>See it on your own data.</h2>
             <p>Tell us how you run today and we will show the relevant MPOS workflow.</p>
           </div>

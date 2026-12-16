@@ -1,6 +1,6 @@
 {
-  "$comment": "Queries tracked weekly by scripts/seo/serp-tracker.mjs. Positions are recorded against artechnohub.com.np; anything not in the top 10 is recorded as a gap. Add or remove freely -- the tracker diffs against seo/serp-history.json rather than assuming this list is stable.",
-  "target": "artechnohub.com.np",
+  "$comment": "Queries tracked weekly by scripts/seo/serp-tracker.mjs. Positions are recorded against mpossoftware.com.np; anything not in the top 10 is recorded as a gap. Add or remove freely -- the tracker diffs against seo/serp-history.json rather than assuming this list is stable.",
+  "target": "mpossoftware.com.np",
   "market": "Nepal",
   "queries": [
     { "q": "restaurant pos software nepal", "intent": "commercial" },

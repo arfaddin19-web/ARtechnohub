@@ -14,21 +14,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const h = bySlug(slug);
   if (!h) return {};
-  const title = `${h.name} — Supplied by AR Technohub | MPOS`;
-  const description = h.seoDescription ?? `${h.short} Supplied, installed and tested alongside MPOS by AR Technohub. Request a quote.`;
+  const title = `${h.name} — Supplied by MPOS Software | MPOS`;
+  const description = h.seoDescription ?? `${h.short} Supplied, installed and tested alongside MPOS Software. Request a quote.`;
   return {
     title,
     description,
-    keywords: [h.name, `${h.name} Nepal`, 'AR Technohub', 'business hardware supplier', 'MPOS hardware'],
+    keywords: [h.name, `${h.name} Nepal`, 'MPOS Software', 'business hardware supplier', 'MPOS hardware'],
     alternates: { canonical: `/hardware/${slug}/` },
     openGraph: {
       type: 'website',
-      url: `https://artechnohub.com.np/hardware/${slug}/`,
+      url: `https://mpossoftware.com.np/hardware/${slug}/`,
       title,
       description,
-      images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: h.name }],
+      images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: h.name }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['https://artechnohub.com.np/og-image.png'] },
+    twitter: { card: 'summary_large_image', title, description, images: ['https://mpossoftware.com.np/og-image.png'] },
   };
 }
 
@@ -37,7 +37,7 @@ export default async function HardwareCategory({ params }: Props) {
   const h = bySlug(slug);
   if (!h) return null;
 
-  const url = `https://artechnohub.com.np/hardware/${slug}/`;
+  const url = `https://mpossoftware.com.np/hardware/${slug}/`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -45,7 +45,7 @@ export default async function HardwareCategory({ params }: Props) {
     description: h.intro,
     url,
     category: h.kicker,
-    brand: { '@type': 'Brand', name: 'AR Technohub' },
+    brand: { '@type': 'Brand', name: 'MPOS Software' },
     ...(h.highlights.length
       ? {
           additionalProperty: h.highlights.map((x) => ({
@@ -60,7 +60,7 @@ export default async function HardwareCategory({ params }: Props) {
       availability: 'https://schema.org/InStock',
       priceCurrency: 'NPR',
       url,
-      seller: { '@type': 'Organization', name: 'AR Technohub' },
+      seller: { '@type': 'Organization', name: 'MPOS Software' },
     },
   };
 
@@ -72,7 +72,7 @@ export default async function HardwareCategory({ params }: Props) {
       <SiteHeader />
       <main>
         <section className="product-hero">
-          <div className="eyebrow">{h.kicker} — AR TECHNOHUB</div>
+          <div className="eyebrow">{h.kicker} — MPOS SOFTWARE</div>
           <h1>{h.heading[0]}<br /><em>{h.heading[1]}</em></h1>
           <p>{h.intro}</p>
           <div className="actions">
@@ -134,7 +134,7 @@ export default async function HardwareCategory({ params }: Props) {
         <section className="section hw-related">
           <div className="section-head">
             <div>
-              <div className="eyebrow">ALSO SUPPLIED BY AR TECHNOHUB</div>
+              <div className="eyebrow">ALSO SUPPLIED BY MPOS SOFTWARE</div>
               <h2>
                 Other hardware,<br />
                 <em>same supplier.</em>

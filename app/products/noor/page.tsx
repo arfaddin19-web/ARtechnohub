@@ -6,7 +6,7 @@ import SiteFooter from '../../components/SiteFooter';
 
 const TITLE = 'Noor App — Prayer Times, Qibla, Mosques & Quran';
 const DESC =
-  'Noor is an all-in-one Islamic mobile app by AR Technohub: accurate prayer times, mosque Jamaat schedules, Qibla direction, nearby mosques, halal food, the Holy Quran and mosque notices.';
+  'Noor is an all-in-one Islamic mobile app by MPOS Software: accurate prayer times, mosque Jamaat schedules, Qibla direction, nearby mosques, halal food, the Holy Quran and mosque notices.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://artechnohub.com.np/products/noor/',
-    siteName: 'AR Technohub',
+    url: 'https://mpossoftware.com.np/products/noor/',
+    siteName: 'MPOS Software',
     title: TITLE,
     description: DESC,
     images: [
       {
-        url: 'https://artechnohub.com.np/og-image.png',
+        url: 'https://mpossoftware.com.np/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Noor — your faith, wherever life takes you',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESC,
-    images: ['https://artechnohub.com.np/og-image.png'],
+    images: ['https://mpossoftware.com.np/og-image.png'],
   },
 };
 
@@ -59,7 +59,7 @@ const FEATURES: [string, string, string][] = [
 const DETAILS: [string, string][] = [
   ['Product category', 'Islamic Lifestyle & Community App'],
   ['Platform', 'Mobile App'],
-  ['Developed by', 'AR Technohub, Pokhara'],
+  ['Developed by', 'MPOS Software, Pokhara'],
   ['Tagline', 'Your faith. Your community. Your Noor.'],
 ];
 
@@ -84,18 +84,18 @@ export default function NoorPage() {
           applicationCategory: 'LifestyleApplication',
           operatingSystem: 'Android, iOS',
           description: DESC,
-          url: 'https://artechnohub.com.np/products/noor/',
+          url: 'https://mpossoftware.com.np/products/noor/',
           tagline: 'Your faith. Your community. Your Noor.',
           offers: {
             '@type': 'Offer',
-            url: 'https://artechnohub.com.np/contact/',
+            url: 'https://mpossoftware.com.np/contact/',
             availability: 'https://schema.org/InStock',
             description: 'Contact for availability',
           },
           featureList: FEATURES.map((f) => f[1]),
           brand: { '@type': 'Brand', name: 'Noor' },
-          provider: { '@type': 'Organization', name: 'AR Technohub', url: 'https://artechnohub.com.np' },
-          isPartOf: { '@type': 'Organization', name: 'AR Technohub', url: 'https://artechnohub.com.np' },
+          provider: { '@type': 'Organization', name: 'MPOS Software', url: 'https://mpossoftware.com.np' },
+          isPartOf: { '@type': 'Organization', name: 'MPOS Software', url: 'https://mpossoftware.com.np' },
         })}
       </script>
       <script type="application/ld+json" suppressHydrationWarning>
@@ -103,9 +103,9 @@ export default function NoorPage() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://artechnohub.com.np/' },
-            { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://artechnohub.com.np/products/' },
-            { '@type': 'ListItem', position: 3, name: 'Noor App', item: 'https://artechnohub.com.np/products/noor/' },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mpossoftware.com.np/' },
+            { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://mpossoftware.com.np/products/' },
+            { '@type': 'ListItem', position: 3, name: 'Noor App', item: 'https://mpossoftware.com.np/products/noor/' },
           ],
         })}
       </script>
@@ -270,7 +270,7 @@ export default function NoorPage() {
 
         <section className="hw-cross">
           <div>
-            <div className="eyebrow">DEVELOPED BY AR TECHNOHUB</div>
+            <div className="eyebrow">DEVELOPED BY MPOS SOFTWARE</div>
             <h2>
               Practical software<br />
               <em>that means something.</em>
@@ -284,7 +284,7 @@ export default function NoorPage() {
               in-house product team based in Pokhara.
             </p>
             <div className="actions">
-              <Link className="gold-btn" href="/about/">About AR Technohub <span>&rarr;</span></Link>
+              <Link className="gold-btn" href="/about/">About MPOS Software <span>&rarr;</span></Link>
               <Link className="outline-btn" href="/contact">Talk to us</Link>
             </div>
           </div>

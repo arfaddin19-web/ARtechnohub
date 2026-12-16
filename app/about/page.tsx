@@ -3,23 +3,23 @@ import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
-const TITLE = 'About AR Technohub — Software & Hardware | MPOS';
+const TITLE = 'About MPOS Software — Software & Hardware | MPOS';
 const DESC =
-  'AR Technohub builds MPOS business management software and supplies business hardware including PCs and thermal printers. Learn about the company behind MPOS.';
+  'MPOS Software builds MPOS business management software and supplies business hardware including PCs and thermal printers. Learn about the company behind MPOS.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  keywords: ['AR Technohub', 'AR Technohub Nepal', 'MPOS developer', 'business software and hardware Nepal', 'thermal printer supplier Nepal', 'thermal rolls Nepal'],
+  keywords: ['MPOS Software', 'MPOS Software Nepal', 'MPOS developer', 'business software and hardware Nepal', 'thermal printer supplier Nepal', 'thermal rolls Nepal'],
   alternates: { canonical: '/about/' },
   openGraph: {
     type: 'website',
-    url: 'https://artechnohub.com.np/about/',
+    url: 'https://mpossoftware.com.np/about/',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'AR Technohub — software and hardware for business' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS Software — software and hardware for business' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 /* Set the founder's name here and it appears on the page and in the schema. */
@@ -28,15 +28,15 @@ const FOUNDER = { name: 'Mohammad Arfad Din', role: 'Founder' };
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
-  name: 'About AR Technohub',
+  name: 'About MPOS Software',
   description: DESC,
-  url: 'https://artechnohub.com.np/about/',
+  url: 'https://mpossoftware.com.np/about/',
   mainEntity: {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'AR Technohub',
-    url: 'https://artechnohub.com.np',
-    description: 'AR Technohub develops the MPOS business management software suite and supplies business hardware including PCs, thermal printers and thermal rolls.',
+    name: 'MPOS Software',
+    url: 'https://mpossoftware.com.np',
+    description: 'MPOS Software develops the MPOS business management software suite and supplies business hardware including PCs, thermal printers and thermal rolls.',
     slogan: 'Software and hardware for better business.',
     knowsAbout: ['Business management software', 'Restaurant POS', 'Hotel management software', 'Spa and salon software', 'Banquet and event software', 'HR and payroll software', 'Business computers', 'Thermal printers', 'Thermal paper rolls', 'POS peripherals'],
     ...(FOUNDER.name ? { founder: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.role } } : {}),
@@ -78,11 +78,11 @@ export default function AboutPage() {
         <section className="about-hero">
           <div className="eyebrow">ABOUT THE COMPANY</div>
           <h1>
-            AR Technohub builds the software<br />
+            MPOS Software builds the software<br />
             <em>and supplies the hardware.</em>
           </h1>
           <p>
-            AR Technohub is a technology business focused on one problem: making it
+            MPOS Software is a technology business focused on one problem: making it
             easier to run a business properly. We develop{' '}
             <Link href="/products/masterpos/">MPOS</Link>, our own business
             management software, and we supply the computers, thermal printers and
@@ -195,7 +195,7 @@ export default function AboutPage() {
               </h2>
               <p>
                 Software development and hardware supply are both done in-house at
-                AR Technohub, which means one person is accountable for the whole
+                MPOS Software, which means one person is accountable for the whole
                 system.
               </p>
               <Link className="gold-btn" href="/contact/">Talk to us →</Link>

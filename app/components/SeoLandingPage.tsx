@@ -26,7 +26,7 @@ export default function SeoLandingPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "AR Technohub", item: "https://artechnohub.com.np/" },
+      { "@type": "ListItem", position: 1, name: "MPOS Software", item: "https://mpossoftware.com.np/" },
       { "@type": "ListItem", position: 2, name: h1, item: url },
     ],
   };
@@ -129,7 +129,7 @@ export default function SeoLandingPage({
         )}
         {links.length > 0 && <section className="section"><div className="section-head"><h2>Explore related MPOS solutions</h2></div><div className="actions">{links.map((link) => <Link key={link.href} className="outline-btn" href={link.href}>{link.label} →</Link>)}</div></section>}
         <section className="cta">
-          <div><span className="tag">AR TECHNOHUB • MPOS</span><h2>See MPOS in action.</h2><p>Talk to AR Technohub about a demonstration and configuration for your business.</p></div>
+          <div><span className="tag">MPOS SOFTWARE</span><h2>See MPOS in action.</h2><p>Talk to MPOS Software about a demonstration and configuration for your business.</p></div>
           <Link className="gold-btn" href="/contact/">Request a Demo <span>→</span></Link>
         </section>
       </main>

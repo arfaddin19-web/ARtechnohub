@@ -23,7 +23,7 @@ This project uses `output: 'export'`, so `npm start` is **not** available — se
 
 ## Deployment
 
-Hosted on **GitHub Pages** at [https://artechnohub.com.np](https://artechnohub.com.np)
+Hosted on **GitHub Pages** at [https://mpossoftware.com.np](https://mpossoftware.com.np)
 via `.github/workflows/deploy.yml`. Push to `main` and it deploys automatically.
 
 ## Production Deployment

@@ -5,7 +5,7 @@ import { POSTS } from "./blog/posts";
 import { FEATURES } from "./features/data";
 import { USE_CASES } from "./use-cases/data";
 
-const BASE_URL = "https://artechnohub.com.np";
+const BASE_URL = "https://mpossoftware.com.np";
 
 /** Date a route's content was last substantively revised. Routes without an
  *  entry omit `lastModified` rather than reporting the build date, so the

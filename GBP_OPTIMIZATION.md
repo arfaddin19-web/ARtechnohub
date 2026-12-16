@@ -3,7 +3,7 @@
 Copy-paste ready. Everything here is public once published, so nothing in this
 file is confidential.
 
-**Profile:** AR Technohub · Indramarga-10, Pokhara
+**Profile:** MPOS Software · Indramarga-10, Pokhara
 **Current state:** 5 photos · 8am–10pm daily · primary category "Software company"
 
 ---
@@ -62,11 +62,11 @@ We have put together a set of practical guides for businesses in Nepal:
 
 Written for owners making a buying decision, not for other software companies.
 
-Read them at artechnohub.com.np/blog — or call us on +977 9869093168 and we
+Read them at mpossoftware.com.np/blog — or call us on +977 9869093168 and we
 will talk through what fits your business.
 ```
 
-**Button:** *Learn more* → `https://artechnohub.com.np/blog/`
+**Button:** *Learn more* → `https://mpossoftware.com.np/blog/`
 
 ---
 

@@ -6,25 +6,25 @@ import SiteFooter from './components/SiteFooter';
 import ScrollReveal from './components/ScrollReveal';
 import Testimonials from './components/Testimonials';
 
-const TITLE = 'AR Technohub — Software, Hardware & Technology in Pokhara, Nepal';
+const TITLE = 'MPOS Software — Software, Hardware & Technology in Pokhara, Nepal';
 const DESC =
-  'AR Technohub is a Pokhara-based technology company. We build MPOS business management software and the Noor App, and supply the PCs, thermal printers and POS hardware that run it.';
+  'MPOS Software is a Pokhara-based technology company. We build MPOS business management software and the Noor App, and supply the PCs, thermal printers and POS hardware that run it.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  keywords: ['AR Technohub', 'AR Technohub Nepal', 'technology company Pokhara', 'business software Nepal', 'business hardware Nepal', 'POS software Nepal', 'thermal printer Nepal', 'MPOS software', 'Noor App'],
+  keywords: ['MPOS Software', 'MPOS Software Nepal', 'technology company Pokhara', 'business software Nepal', 'business hardware Nepal', 'POS software Nepal', 'thermal printer Nepal', 'MPOS software', 'Noor App'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://artechnohub.com.np/',
-    siteName: 'AR Technohub',
+    url: 'https://mpossoftware.com.np/',
+    siteName: 'MPOS Software',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'AR Technohub — software and hardware for better business' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS Software — software and hardware for better business' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 const STRIP = [
@@ -151,13 +151,13 @@ export default function Home() {
         <section className="hub-hero">
           <div className="hub-hero-inner">
             <div className="hub-hero-copy">
-              <div className="eyebrow light">AR TECHNOHUB &middot; POKHARA, NEPAL</div>
+              <div className="eyebrow light">MPOS SOFTWARE &middot; POKHARA, NEPAL</div>
               <h1>
                 Software we build.<br />
                 <em>Hardware we supply.</em>
               </h1>
               <p>
-                AR Technohub is a technology company focused on one problem: making
+                MPOS Software is a technology company focused on one problem: making
                 it easier to run a business properly. We develop{' '}
                 <Link href="/mpos">MPOS</Link>, our own business management software,
                 and supply the computers, printers and POS hardware that run it.
@@ -187,7 +187,7 @@ export default function Home() {
                 />
               </div>
               <div className="hub-hero-logo-card">
-                <Image src="/logo-ar.png" alt="AR Technohub logo" width={256} height={228} />
+                <Image src="/logo-mpos.png" alt="MPOS Software logo" width={256} height={228} />
                 <div>
                   <small>THE COMPANY</small>
                   <strong>Software &amp; hardware<br />for better business.</strong>
@@ -231,7 +231,7 @@ export default function Home() {
               height={1400}
             />
             <div className="hub-about-card">
-              <Image src="/logo-ar.png" alt="" width={256} height={228} aria-hidden="true" />
+              <Image src="/logo-mpos.png" alt="" width={256} height={228} aria-hidden="true" />
               <div>
                 <b>Pokhara, Nepal</b>
                 <small>Built and supported locally</small>
@@ -245,7 +245,7 @@ export default function Home() {
               <em>built around everyday business.</em>
             </h2>
             <p>
-              AR Technohub exists for a simple reason: businesses deserve software
+              MPOS Software exists for a simple reason: businesses deserve software
               that fits the way they actually work. We build MPOS in-house and supply
               the hardware it runs on, so our customers deal with one team instead of
               two.
@@ -271,7 +271,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <Link className="text-btn" href="/about">More about AR Technohub →</Link>
+            <Link className="text-btn" href="/about">More about MPOS Software →</Link>
           </div>
         </section>
 
@@ -310,7 +310,7 @@ export default function Home() {
             <p className="company-products-intro">
               Choose the software that runs the business, the hardware it runs on,
               or both together. Everything is specified, installed and supported by
-              AR Technohub.
+              MPOS Software.
             </p>
           </div>
           <div className="company-product-grid" data-reveal-group>
@@ -343,7 +343,7 @@ export default function Home() {
         <section className="hub-noor" data-reveal>
           <div className="hub-noor-badge">MOBILE APP</div>
           <div className="hub-noor-copy">
-            <span>ALSO FROM AR TECHNOHUB</span>
+            <span>ALSO FROM MPOS SOFTWARE</span>
             <h3>Noor — A Complete Muslim Companion</h3>
             <p>
               Prayer times, mosque Jamaat schedules, Qibla direction, nearby mosques,
@@ -376,7 +376,7 @@ export default function Home() {
         <section className="why" data-reveal>
           <div className="why-image" />
           <div className="why-copy">
-            <div className="eyebrow">WHY AR TECHNOHUB</div>
+            <div className="eyebrow">WHY MPOS SOFTWARE</div>
             <h2>One team.<br /><em>Two sides of the system.</em></h2>
             <p>
               A printer that behaves differently outside the software, or a till
@@ -390,7 +390,7 @@ export default function Home() {
               <div><strong>03</strong><b>Local implementation</b><small>Setup, training and support in Pokhara and across Nepal.</small></div>
               <div><strong>04</strong><b>One point of contact</b><small>Software and hardware issues go to the same team.</small></div>
             </div>
-            <Link className="gold-btn" href="/about">About AR Technohub →</Link>
+            <Link className="gold-btn" href="/about">About MPOS Software →</Link>
           </div>
         </section>
 
@@ -416,7 +416,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Testimonials heading="Businesses that run on AR Technohub" />
+        <Testimonials heading="Businesses that run on MPOS Software" />
 
         <section className="cta">
           <div>

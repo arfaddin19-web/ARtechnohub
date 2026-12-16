@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "stamp card software nepal",
     "membership software nepal",
   ],
-  alternates: { canonical: "https://artechnohub.com.np/loyalty-program-software-nepal/" },
+  alternates: { canonical: "https://mpossoftware.com.np/loyalty-program-software-nepal/" },
 };
 
 const sections = [
@@ -107,7 +107,7 @@ export default function Page() {
       eyebrow="LOYALTY PROGRAM SOFTWARE · NEPAL"
       h1="Loyalty Program Software in Nepal"
       intro="Points, stamps and offers issued from the same record your staff bill from. MPOS keeps customer members, balances and visit history at the counter, so a reward is offered rather than forgotten."
-      url="https://artechnohub.com.np/loyalty-program-software-nepal/"
+      url="https://mpossoftware.com.np/loyalty-program-software-nepal/"
       sections={sections}
       table={table}
       faq={faq}
@@ -115,7 +115,7 @@ export default function Page() {
         { href: "/features/customers-loyalty/", label: "Customers, Members & Offers" },
         { href: "/blog/loyalty-program-software-nepal/", label: "Choosing a Loyalty Structure" },
         { href: "/use-cases/restaurants-cafes/", label: "For Restaurants & Cafés" },
-        { href: "/contact/", label: "Talk to AR Technohub" },
+        { href: "/contact/", label: "Talk to MPOS Software" },
       ]}
     />
   );

@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     "vat invoice software nepal",
     "ird approved software",
   ],
-  alternates: { canonical: "https://artechnohub.com.np/ird-approved-billing-software-nepal/" },
+  alternates: { canonical: "https://mpossoftware.com.np/ird-approved-billing-software-nepal/" },
 };
 
-const BASE = "https://artechnohub.com.np/ird-approved-billing-software-nepal/";
+const BASE = "https://mpossoftware.com.np/ird-approved-billing-software-nepal/";
 
 const sections = [
   {
@@ -77,7 +77,7 @@ const sections = [
   },
   {
     title: "How MPOS handles Nepali billing",
-    body: "MPOS from AR Technohub is built around Nepali billing practice: business details such as PAN and VAT on the bill, configurable bill formats, automatic sequential numbering and sales reporting that matches the bills you issued.",
+    body: "MPOS from MPOS Software is built around Nepali billing practice: business details such as PAN and VAT on the bill, configurable bill formats, automatic sequential numbering and sales reporting that matches the bills you issued.",
     items: [
       "PAN and VAT business details on the bill",
       "Configurable bill formats",
@@ -146,7 +146,7 @@ const faq = [
   },
   {
     q: "Does MPOS issue IRD compliant bills?",
-    a: "MPOS supports Nepali billing practice including PAN and VAT business details, configurable bill formats, automatic sequential numbering and sales reporting. Because enlistment status and CBMS requirements change, confirm the current position for the exact MPOS configuration you are buying with AR Technohub and your accountant before purchase.",
+    a: "MPOS supports Nepali billing practice including PAN and VAT business details, configurable bill formats, automatic sequential numbering and sales reporting. Because enlistment status and CBMS requirements change, confirm the current position for the exact MPOS configuration you are buying with MPOS Software and your accountant before purchase.",
   },
   {
     q: "Which businesses must use IRD listed billing software?",
@@ -172,7 +172,7 @@ export default function Page() {
         { href: "/billing-software-nepal/", label: "Billing Software Nepal" },
         { href: "/pos-software-nepal/", label: "POS Software Nepal" },
         { href: "/blog/vat-billing-nepal-restaurants/", label: "VAT & Bill Numbering Guide" },
-        { href: "/contact/", label: "Talk to AR Technohub" },
+        { href: "/contact/", label: "Talk to MPOS Software" },
       ]}
     />
   );

@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     'hotel spa salon software nepal',
     'billing software for small business nepal',
   ],
-  alternates: { canonical: 'https://artechnohub.com.np/use-cases/' },
+  alternates: { canonical: 'https://mpossoftware.com.np/use-cases/' },
 };
 
-const BASE = 'https://artechnohub.com.np/use-cases/';
+const BASE = 'https://mpossoftware.com.np/use-cases/';
 
 const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'AR Technohub', item: 'https://artechnohub.com.np/' },
+    { '@type': 'ListItem', position: 1, name: 'MPOS Software', item: 'https://mpossoftware.com.np/' },
     { '@type': 'ListItem', position: 2, name: 'Use Cases', item: BASE },
   ],
 };
@@ -69,7 +69,7 @@ export default function UseCasesIndex() {
                 <h3>{u.h1}</h3>
                 <p>{u.intro}</p>
                 <p>
-                  <Link href={`/use-cases/${u.slug}/`} style={{ fontWeight: 700, color: '#ae7818' }}>
+                  <Link href={`/use-cases/${u.slug}/`} style={{ fontWeight: 700, color: '#ae8918' }}>
                     See the workflow →
                   </Link>
                 </p>
@@ -89,7 +89,7 @@ export default function UseCasesIndex() {
               the MPOS modules that match it, rather than the whole suite.
             </p>
             <div className="actions">
-              <Link className="gold-btn" href="/contact/">Talk to AR Technohub <span>→</span></Link>
+              <Link className="gold-btn" href="/contact/">Talk to MPOS Software <span>→</span></Link>
               <Link className="outline-btn" href="/pricing/">See pricing</Link>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function UseCasesIndex() {
 
         <section className="cta">
           <div>
-            <span className="tag">AR TECHNOHUB · MPOS</span>
+            <span className="tag">MPOS SOFTWARE</span>
             <h2>See it on your own data.</h2>
             <p>We will walk through your workflow on a demo, not a generic dataset.</p>
           </div>

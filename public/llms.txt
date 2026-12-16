@@ -1,96 +1,96 @@
-# AR Technohub (MPOS)
+# MPOS Software (MPOS)
 
-> AR Technohub is a Pokhara-based software and hardware company in Nepal. It builds MPOS, a business management software suite for restaurants, hotels, spas, salons, banquets and payroll, and supplies the computers, thermal printers and POS hardware that run it. Support is provided in English and Nepali from Indramarga-10, Pokhara, Gandaki Province.
+> MPOS Software is a Pokhara-based software and hardware company in Nepal. It builds MPOS, a business management software suite for restaurants, hotels, spas, salons, banquets and payroll, and supplies the computers, thermal printers and POS hardware that run it. Support is provided in English and Nepali from Indramarga-10, Pokhara, Gandaki Province.
 
-MPOS covers restaurant POS and KOT, table and order management, hotel front office and folios, spa and salon appointments, banquet bookings, HR and payroll, inventory, and sales reporting. AR Technohub also develops Noor, an Islamic lifestyle app.
+MPOS covers restaurant POS and KOT, table and order management, hotel front office and folios, spa and salon appointments, banquet bookings, HR and payroll, inventory, and sales reporting. MPOS Software also develops Noor, an Islamic lifestyle app.
 
 ## Products
 
-- [MPOS Suite](https://artechnohub.com.np/mpos/): the connected business management platform
-- [MPOS Restaurant](https://artechnohub.com.np/products/masterpos/): orders, tables, KOT, BOT, billing and inventory
-- [MPOS Hotel](https://artechnohub.com.np/products/hotel/): reservations, front office, rooms and guest folios
-- [MPOS Spa](https://artechnohub.com.np/products/spa/): appointments, therapists, services and packages
-- [MPOS Banquet](https://artechnohub.com.np/products/banquet/): enquiries, bookings, packages and event billing
-- [MPOS HR & Payroll](https://artechnohub.com.np/products/hr-payroll/): attendance, leave, salary components and payslips
-- [Noor App](https://artechnohub.com.np/products/noor/): prayer times, mosque schedules, Qibla, halal food and the Quran
-- [All products](https://artechnohub.com.np/products/)
+- [MPOS Suite](https://mpossoftware.com.np/mpos/): the connected business management platform
+- [MPOS Restaurant](https://mpossoftware.com.np/products/masterpos/): orders, tables, KOT, BOT, billing and inventory
+- [MPOS Hotel](https://mpossoftware.com.np/products/hotel/): reservations, front office, rooms and guest folios
+- [MPOS Spa](https://mpossoftware.com.np/products/spa/): appointments, therapists, services and packages
+- [MPOS Banquet](https://mpossoftware.com.np/products/banquet/): enquiries, bookings, packages and event billing
+- [MPOS HR & Payroll](https://mpossoftware.com.np/products/hr-payroll/): attendance, leave, salary components and payslips
+- [Noor App](https://mpossoftware.com.np/products/noor/): prayer times, mosque schedules, Qibla, halal food and the Quran
+- [All products](https://mpossoftware.com.np/products/)
 
 ## Solutions
 
-- [POS Software in Nepal](https://artechnohub.com.np/pos-software-nepal/)
-- [Billing Software in Nepal](https://artechnohub.com.np/billing-software-nepal/)
-- [IRD Approved Billing Software in Nepal](https://artechnohub.com.np/ird-approved-billing-software-nepal/)
-- [Loyalty Program Software in Nepal](https://artechnohub.com.np/loyalty-program-software-nepal/)
-- [Restaurant POS Software](https://artechnohub.com.np/restaurant-pos-software/)
-- [Restaurant Management Software in Pokhara](https://artechnohub.com.np/restaurant-management-software-pokhara/)
-- [Hotel Management Software](https://artechnohub.com.np/hotel-management-software/)
-- [Hotel POS Software](https://artechnohub.com.np/hotel-pos-software/)
-- [Spa & Salon Software](https://artechnohub.com.np/spa-salon-software/)
-- [Banquet Management Software](https://artechnohub.com.np/banquet-management-software/)
-- [Inventory Management Software](https://artechnohub.com.np/inventory-management-software/)
-- [Payroll Software in Nepal](https://artechnohub.com.np/payroll-software-nepal/)
-- [Restaurant Software in Gandaki](https://artechnohub.com.np/restaurant-software-gandaki/)
+- [POS Software in Nepal](https://mpossoftware.com.np/pos-software-nepal/)
+- [Billing Software in Nepal](https://mpossoftware.com.np/billing-software-nepal/)
+- [IRD Approved Billing Software in Nepal](https://mpossoftware.com.np/ird-approved-billing-software-nepal/)
+- [Loyalty Program Software in Nepal](https://mpossoftware.com.np/loyalty-program-software-nepal/)
+- [Restaurant POS Software](https://mpossoftware.com.np/restaurant-pos-software/)
+- [Restaurant Management Software in Pokhara](https://mpossoftware.com.np/restaurant-management-software-pokhara/)
+- [Hotel Management Software](https://mpossoftware.com.np/hotel-management-software/)
+- [Hotel POS Software](https://mpossoftware.com.np/hotel-pos-software/)
+- [Spa & Salon Software](https://mpossoftware.com.np/spa-salon-software/)
+- [Banquet Management Software](https://mpossoftware.com.np/banquet-management-software/)
+- [Inventory Management Software](https://mpossoftware.com.np/inventory-management-software/)
+- [Payroll Software in Nepal](https://mpossoftware.com.np/payroll-software-nepal/)
+- [Restaurant Software in Gandaki](https://mpossoftware.com.np/restaurant-software-gandaki/)
 
 ## Business Hardware
 
-- [Hardware overview](https://artechnohub.com.np/hardware/)
-- [PCs and POS terminals](https://artechnohub.com.np/hardware/pc/)
-- [Thermal receipt and kitchen printers](https://artechnohub.com.np/hardware/thermal-printer/)
-- [Thermal paper rolls](https://artechnohub.com.np/hardware/thermal-rolls/)
-- [POS peripherals: scanners, drawers, displays](https://artechnohub.com.np/hardware/peripherals/)
+- [Hardware overview](https://mpossoftware.com.np/hardware/)
+- [PCs and POS terminals](https://mpossoftware.com.np/hardware/pc/)
+- [Thermal receipt and kitchen printers](https://mpossoftware.com.np/hardware/thermal-printer/)
+- [Thermal paper rolls](https://mpossoftware.com.np/hardware/thermal-rolls/)
+- [POS peripherals: scanners, drawers, displays](https://mpossoftware.com.np/hardware/peripherals/)
 
 ## Features
 
-- [All MPOS features](https://artechnohub.com.np/features/)
-- [Order and table management](https://artechnohub.com.np/features/order-management/)
-- [KOT and kitchen display](https://artechnohub.com.np/features/kot-kitchen/)
-- [Billing, payments and cash control](https://artechnohub.com.np/features/billing-payments/)
-- [Inventory, purchasing and stock](https://artechnohub.com.np/features/inventory-stock/)
-- [VAT, accounts and IRD reporting](https://artechnohub.com.np/features/vat-compliance/)
-- [Sales reports and analytics](https://artechnohub.com.np/features/sales-reports/)
-- [Attendance, leave and payroll](https://artechnohub.com.np/features/hr-payroll/)
-- [Customers, members and offers](https://artechnohub.com.np/features/customers-loyalty/)
+- [All MPOS features](https://mpossoftware.com.np/features/)
+- [Order and table management](https://mpossoftware.com.np/features/order-management/)
+- [KOT and kitchen display](https://mpossoftware.com.np/features/kot-kitchen/)
+- [Billing, payments and cash control](https://mpossoftware.com.np/features/billing-payments/)
+- [Inventory, purchasing and stock](https://mpossoftware.com.np/features/inventory-stock/)
+- [VAT, accounts and IRD reporting](https://mpossoftware.com.np/features/vat-compliance/)
+- [Sales reports and analytics](https://mpossoftware.com.np/features/sales-reports/)
+- [Attendance, leave and payroll](https://mpossoftware.com.np/features/hr-payroll/)
+- [Customers, members and offers](https://mpossoftware.com.np/features/customers-loyalty/)
 
 ## By Business Type
 
-- [All use cases](https://artechnohub.com.np/use-cases/)
-- [Restaurants and cafés](https://artechnohub.com.np/use-cases/restaurants-cafes/)
-- [Hotels and resorts](https://artechnohub.com.np/use-cases/hotels/)
-- [Spas, salons and parlours](https://artechnohub.com.np/use-cases/spas-salons/)
-- [Banquets and event venues](https://artechnohub.com.np/use-cases/banquets-events/)
-- [Retail and general stores](https://artechnohub.com.np/use-cases/retail-stores/)
-- [Bakeries, juice and sweet shops](https://artechnohub.com.np/use-cases/bakeries-juiceries/)
+- [All use cases](https://mpossoftware.com.np/use-cases/)
+- [Restaurants and cafés](https://mpossoftware.com.np/use-cases/restaurants-cafes/)
+- [Hotels and resorts](https://mpossoftware.com.np/use-cases/hotels/)
+- [Spas, salons and parlours](https://mpossoftware.com.np/use-cases/spas-salons/)
+- [Banquets and event venues](https://mpossoftware.com.np/use-cases/banquets-events/)
+- [Retail and general stores](https://mpossoftware.com.np/use-cases/retail-stores/)
+- [Bakeries, juice and sweet shops](https://mpossoftware.com.np/use-cases/bakeries-juiceries/)
 
 ## Guides
 
-- [Blog](https://artechnohub.com.np/blog/)
-- [Thermal printer price in Nepal](https://artechnohub.com.np/blog/thermal-printer-price-nepal/)
-- [Café POS software in Nepal](https://artechnohub.com.np/blog/cafe-pos-software-nepal/)
-- [Food cost percentage for restaurants](https://artechnohub.com.np/blog/food-cost-percentage-restaurant/)
-- [CBMS billing in Nepal](https://artechnohub.com.np/blog/cbms-billing-nepal/)
-- [Loyalty program software in Nepal](https://artechnohub.com.np/blog/loyalty-program-software-nepal/)
-- [KOT billing software and machines](https://artechnohub.com.np/blog/kot-billing-software/)
-- [WhatsApp marketing for restaurants](https://artechnohub.com.np/blog/whatsapp-marketing-restaurants-nepal/)
-- [How to reduce food waste in a restaurant](https://artechnohub.com.np/blog/reduce-food-waste-restaurant/)
-- [Grocery and general store billing software](https://artechnohub.com.np/blog/grocery-billing-software-nepal/)
-- [How to choose the best POS software in Nepal](https://artechnohub.com.np/blog/best-pos-software-nepal/)
-- [Restaurant billing software price in Nepal](https://artechnohub.com.np/blog/restaurant-billing-software-price-nepal/)
-- [What is KOT (Kitchen Order Ticket)?](https://artechnohub.com.np/blog/what-is-kot-restaurant/)
-- [VAT and bill numbering for restaurants in Nepal](https://artechnohub.com.np/blog/vat-billing-nepal-restaurants/)
-- [POS vs manual billing for Nepali businesses](https://artechnohub.com.np/blog/pos-vs-manual-billing/)
+- [Blog](https://mpossoftware.com.np/blog/)
+- [Thermal printer price in Nepal](https://mpossoftware.com.np/blog/thermal-printer-price-nepal/)
+- [Café POS software in Nepal](https://mpossoftware.com.np/blog/cafe-pos-software-nepal/)
+- [Food cost percentage for restaurants](https://mpossoftware.com.np/blog/food-cost-percentage-restaurant/)
+- [CBMS billing in Nepal](https://mpossoftware.com.np/blog/cbms-billing-nepal/)
+- [Loyalty program software in Nepal](https://mpossoftware.com.np/blog/loyalty-program-software-nepal/)
+- [KOT billing software and machines](https://mpossoftware.com.np/blog/kot-billing-software/)
+- [WhatsApp marketing for restaurants](https://mpossoftware.com.np/blog/whatsapp-marketing-restaurants-nepal/)
+- [How to reduce food waste in a restaurant](https://mpossoftware.com.np/blog/reduce-food-waste-restaurant/)
+- [Grocery and general store billing software](https://mpossoftware.com.np/blog/grocery-billing-software-nepal/)
+- [How to choose the best POS software in Nepal](https://mpossoftware.com.np/blog/best-pos-software-nepal/)
+- [Restaurant billing software price in Nepal](https://mpossoftware.com.np/blog/restaurant-billing-software-price-nepal/)
+- [What is KOT (Kitchen Order Ticket)?](https://mpossoftware.com.np/blog/what-is-kot-restaurant/)
+- [VAT and bill numbering for restaurants in Nepal](https://mpossoftware.com.np/blog/vat-billing-nepal-restaurants/)
+- [POS vs manual billing for Nepali businesses](https://mpossoftware.com.np/blog/pos-vs-manual-billing/)
 
 ## Company
 
-- [Businesses that run on MPOS](https://artechnohub.com.np/customers/)
-- [Frequently asked questions](https://artechnohub.com.np/faq/)
-- [About AR Technohub](https://artechnohub.com.np/about/)
-- [Pricing](https://artechnohub.com.np/pricing/)
-- [Contact and demo requests](https://artechnohub.com.np/contact/)
+- [Businesses that run on MPOS](https://mpossoftware.com.np/customers/)
+- [Frequently asked questions](https://mpossoftware.com.np/faq/)
+- [About MPOS Software](https://mpossoftware.com.np/about/)
+- [Pricing](https://mpossoftware.com.np/pricing/)
+- [Contact and demo requests](https://mpossoftware.com.np/contact/)
 - Address: Indramarga-10, Pokhara 33700, Gandaki Province, Nepal
 - Phone: +977 9869093168
-- Email: sales@artechnohub.com.np
+- Email: sales@mpossoftware.com.np
 
 ## Optional
 
-- [Sitemap](https://artechnohub.com.np/sitemap.xml)
-- [Robots](https://artechnohub.com.np/robots.txt)
+- [Sitemap](https://mpossoftware.com.np/sitemap.xml)
+- [Robots](https://mpossoftware.com.np/robots.txt)

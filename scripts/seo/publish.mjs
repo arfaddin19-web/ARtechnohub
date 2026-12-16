@@ -64,7 +64,7 @@ const template = [
   `${pad}],`,
   `${pad}links: [`,
   `${pad}  { href: '/pos-software-nepal/', label: 'POS Software Nepal' },`,
-  `${pad}  { href: '/contact/', label: 'Talk to AR Technohub' },`,
+  `${pad}  { href: '/contact/', label: 'Talk to MPOS Software' },`,
   `${pad}],`,
   `${pad}faq: [`,
   `${pad}  { q: 'TODO question?', a: 'TODO answer.' },`,

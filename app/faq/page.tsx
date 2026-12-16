@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'FAQ | MPOS & AR Technohub — Pricing, Setup, Billing and Support',
+  title: 'FAQ | MPOS & MPOS Software — Pricing, Setup, Billing and Support',
   description:
     'Answers to the questions businesses ask about MPOS: what it costs, how setup works, whether it works offline, VAT and IRD billing, hardware, training and support in Nepal.',
   keywords: [
@@ -14,26 +14,26 @@ export const metadata: Metadata = {
     'restaurant software setup nepal',
     'mpos pricing support',
   ],
-  alternates: { canonical: 'https://artechnohub.com.np/faq/' },
+  alternates: { canonical: 'https://mpossoftware.com.np/faq/' },
 };
 
-const BASE = 'https://artechnohub.com.np/faq/';
+const BASE = 'https://mpossoftware.com.np/faq/';
 
 type Group = { id: string; title: string; intro: string; items: { q: string; a: string }[] };
 
 const GROUPS: Group[] = [
   {
     id: 'about-mpos',
-    title: 'About MPOS and AR Technohub',
+    title: 'About MPOS and MPOS Software',
     intro: 'Who builds it, what it is, and what it covers.',
     items: [
       {
         q: 'What is MPOS?',
-        a: 'MPOS is the business management software brand of AR Technohub. It covers restaurant and retail billing, order and table management, KOT, hotel front office, spa and salon appointments, banquet bookings, inventory, accounts, VAT reporting and payroll on one shared platform.',
+        a: 'MPOS is our business management software brand. It covers restaurant and retail billing, order and table management, KOT, hotel front office, spa and salon appointments, banquet bookings, inventory, accounts, VAT reporting and payroll on one shared platform.',
       },
       {
-        q: 'Who is AR Technohub?',
-        a: 'AR Technohub is a software and hardware company based at Indramarga-10, Pokhara 33700, Gandaki Province, Nepal. We build MPOS and the Noor app in-house and supply the computers, thermal printers and POS peripherals the software runs on.',
+        q: 'Who is MPOS Software?',
+        a: 'MPOS Software is a software and hardware company based at Indramarga-10, Pokhara 33700, Gandaki Province, Nepal. We build MPOS and the Noor app in-house and supply the computers, thermal printers and POS peripherals the software runs on.',
       },
       {
         q: 'Do you build the software yourselves or resell it?',
@@ -114,7 +114,7 @@ const GROUPS: Group[] = [
     items: [
       {
         q: 'Does MPOS work without internet?',
-        a: 'MPOS is deployed on-site using SQL Server Express and is designed to be offline-capable, syncing to a central database. Confirm the exact deployment for your setup with AR Technohub during the demo.',
+        a: 'MPOS is deployed on-site using SQL Server Express and is designed to be offline-capable, syncing to a central database. Confirm the exact deployment for your setup with MPOS Software during the demo.',
       },
       {
         q: 'Where is our data stored?',
@@ -173,7 +173,7 @@ const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'AR Technohub', item: 'https://artechnohub.com.np/' },
+    { '@type': 'ListItem', position: 1, name: 'MPOS Software', item: 'https://mpossoftware.com.np/' },
     { '@type': 'ListItem', position: 2, name: 'FAQ', item: BASE },
   ],
 };
@@ -196,7 +196,7 @@ export default function FaqPage() {
       <SiteHeader />
       <main>
         <section className="product-hero">
-          <span className="tag">ANSWERS · MPOS & AR TECHNOHUB</span>
+          <span className="tag">ANSWERS · MPOS SOFTWARE</span>
           <h1>Frequently asked questions</h1>
           <p>
             {allItems.length} answers covering pricing, billing and VAT compliance, setup, offline use and
@@ -245,7 +245,7 @@ export default function FaqPage() {
               specifically rather than generically.
             </p>
             <div className="actions">
-              <Link className="gold-btn" href="/contact/">Talk to AR Technohub <span>→</span></Link>
+              <Link className="gold-btn" href="/contact/">Talk to MPOS Software <span>→</span></Link>
               <Link className="outline-btn" href="/ird-approved-billing-software-nepal/">IRD billing guide</Link>
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function FaqPage() {
 
         <section className="cta">
           <div>
-            <span className="tag">AR TECHNOHUB · POKHARA</span>
+            <span className="tag">MPOS SOFTWARE · POKHARA</span>
             <h2>See MPOS in action.</h2>
             <p>Indramarga-10, Pokhara · English &amp; Nepali support</p>
           </div>

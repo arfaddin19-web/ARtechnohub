@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Spa & Salon Management Software in Nepal | MPOS",
   description: "MPOS helps spas and salons manage appointments, services, customers, staff, billing, packages and inventory in one connected system.",
   keywords: ["spa management software nepal", "salon software nepal", "spa salon software nepal", "appointment booking software nepal", "salon billing software", "स्पा स्यालुन सफ्टवेयर"],
-  alternates: { canonical: "https://artechnohub.com.np/spa-salon-software/" },
+  alternates: { canonical: "https://mpossoftware.com.np/spa-salon-software/" },
 };
 
 const sections = [
@@ -28,5 +28,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="SPA SALON SOFTWARE" h1="Spa & Salon Management Software" intro="MPOS helps spas and salons manage appointments, services, customers, staff, billing, packages and inventory in one connected system." url="https://artechnohub.com.np/spa-salon-software/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="SPA SALON SOFTWARE" h1="Spa & Salon Management Software" intro="MPOS helps spas and salons manage appointments, services, customers, staff, billing, packages and inventory in one connected system." url="https://mpossoftware.com.np/spa-salon-software/" sections={sections} links={links} faq={faq} />;
 }

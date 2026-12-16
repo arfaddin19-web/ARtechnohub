@@ -3,9 +3,9 @@ import SeoLandingPage from "../components/SeoLandingPage";
 
 export const metadata: Metadata = {
   title: "Hotel Management Software in Nepal | MPOS",
-  description: "MPOS by AR Technohub helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system.",
+  description: "MPOS Software helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system.",
   keywords: ["hotel management software nepal", "hotel software nepal", "hotel PMS nepal", "hotel booking software nepal", "hotel billing software nepal", "होटल व्यवस्थापन सफ्टवेयर"],
-  alternates: { canonical: "https://artechnohub.com.np/hotel-management-software/" },
+  alternates: { canonical: "https://mpossoftware.com.np/hotel-management-software/" },
 };
 
 const sections = [
@@ -30,5 +30,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="HOTEL MANAGEMENT SOFTWARE" h1="Hotel Management Software for Nepal" intro="MPOS by AR Technohub helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system." url="https://artechnohub.com.np/hotel-management-software/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="HOTEL MANAGEMENT SOFTWARE" h1="Hotel Management Software for Nepal" intro="MPOS Software helps hotels connect room operations, guest billing, restaurant charges, staff workflows and management reporting in one business system." url="https://mpossoftware.com.np/hotel-management-software/" sections={sections} links={links} faq={faq} />;
 }

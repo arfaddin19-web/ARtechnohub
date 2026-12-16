@@ -20,17 +20,17 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
       alternates: { canonical: `/features/${slug}/` },
       openGraph: {
         type: 'website',
-        url: `https://artechnohub.com.np/features/${slug}/`,
+        url: `https://mpossoftware.com.np/features/${slug}/`,
         siteName: 'MPOS',
         title: f.metaTitle,
         description: f.description,
-        images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: f.h1 }],
+        images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: f.h1 }],
       },
       twitter: {
         card: 'summary_large_image',
         title: f.metaTitle,
         description: f.description,
-        images: ['https://artechnohub.com.np/og-image.png'],
+        images: ['https://mpossoftware.com.np/og-image.png'],
       },
     };
   });
@@ -46,7 +46,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
       eyebrow={f.eyebrow}
       h1={f.h1}
       intro={f.intro}
-      url={`https://artechnohub.com.np/features/${slug}/`}
+      url={`https://mpossoftware.com.np/features/${slug}/`}
       sections={f.sections}
       table={f.table}
       faq={f.faq}

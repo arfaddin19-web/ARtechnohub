@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Banquet Management Software in Nepal | MPOS",
   description: "MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system.",
   keywords: ["banquet management software nepal", "banquet software nepal", "event management software nepal", "hall booking software nepal", "banquet billing software", "बैंक्वेट सफ्टवेयर"],
-  alternates: { canonical: "https://artechnohub.com.np/banquet-management-software/" },
+  alternates: { canonical: "https://mpossoftware.com.np/banquet-management-software/" },
 };
 
 const sections = [
@@ -30,5 +30,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." url="https://artechnohub.com.np/banquet-management-software/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="BANQUET MANAGEMENT SOFTWARE" h1="Banquet Management Software for Events & Venues" intro="MPOS helps banquet and event businesses manage bookings, customers, packages, payments, event billing and operational reporting in one system." url="https://mpossoftware.com.np/banquet-management-software/" sections={sections} links={links} faq={faq} />;
 }

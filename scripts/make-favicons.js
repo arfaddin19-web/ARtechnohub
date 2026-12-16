@@ -1,6 +1,6 @@
-/* Builds the site icons from the prepared logo (public/logo-ar.png), centred on
-   a square transparent canvas — the AR mark is 1.12:1, so writing it straight
-   into a 32x32 box would squash it.
+/* Builds the site icons from the prepared logo (public/logo-mpos.png), centred on
+   a square transparent canvas — the mark is trimmed to its bounding box, so
+   writing it straight into a 32x32 box would squash it.
 
    Usage: node scripts/make-favicons.js [sourceLogo] */
 const path = require('path');
@@ -8,14 +8,14 @@ const fs = require('fs');
 const sharp = require('sharp');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const SRC = process.argv[2] || path.join(PUBLIC, 'logo-ar.png');
+const SRC = process.argv[2] || path.join(PUBLIC, 'logo-mpos.png');
 const TARGETS = [
   ['favicon-32.png', 32, 'transparent'],
   ['icon-64.png', 64, 'transparent'],
   ['apple-touch-icon.png', 180, 'transparent'],
   // Square, opaque: Schema.org asks for a >=112px square logo, and Google
-  // centre-crops non-square images — which would clip the 1.12:1 AR mark.
-  ['logo-ar-square.png', 512, '#ffffff'],
+  // centre-crops non-square images — which would clip the mark.
+  ['logo-mpos-square.png', 512, '#ffffff'],
 ];
 const FILL = 0.8; // share of the icon box the mark should span (width)
 

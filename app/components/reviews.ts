@@ -1,4 +1,4 @@
-// Genuine client testimonials for AR Technohub / MPOS.
+// Genuine client testimonials for MPOS Software / MPOS.
 //
 // IMPORTANT: Only add reviews you actually received from real customers.
 // Publishing fabricated review markup violates Google's structured-data

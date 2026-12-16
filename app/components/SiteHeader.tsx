@@ -80,14 +80,14 @@ export default function SiteHeader() {
         <Link className="brand" href="/" onClick={closeAll}>
           <Image
             className="brand-logo"
-            src="/logo-ar.png"
-            alt="AR Technohub"
+            src="/logo-mpos.png"
+            alt="MPOS Software"
             width={256}
             height={228}
             loading="eager"
           />
           <span className="brand-text">
-            AR Technohub
+            MPOS Software
             <small>Software &amp; Hardware</small>
           </span>
         </Link>

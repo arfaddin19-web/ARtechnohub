@@ -1,4 +1,4 @@
-// Genuine AR Technohub / MPOS customers.
+// Genuine MPOS Software / MPOS customers.
 //
 // IMPORTANT: same rule as components/reviews.ts. Only add a business here if
 // the customer has actually agreed to be named. Do NOT invent a testimonial

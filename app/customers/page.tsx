@@ -5,9 +5,9 @@ import SiteFooter from '../components/SiteFooter';
 import { CUSTOMERS } from './data';
 
 export const metadata: Metadata = {
-  title: 'Businesses Running on MPOS | AR Technohub Customers in Nepal',
+  title: 'Businesses Running on MPOS | MPOS Software Customers in Nepal',
   description:
-    'Real AR Technohub and MPOS customers in Nepal: canteens, clothing shops, restaurants and cafés, with the owner behind each business.',
+    'Real MPOS Software and MPOS customers in Nepal: canteens, clothing shops, restaurants and cafés, with the owner behind each business.',
   keywords: [
     'mpos customers nepal',
     'pos software customers pokhara',
@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     'restaurant software customers nepal',
     'who uses mpos',
   ],
-  alternates: { canonical: 'https://artechnohub.com.np/customers/' },
+  alternates: { canonical: 'https://mpossoftware.com.np/customers/' },
 };
 
-const BASE = 'https://artechnohub.com.np/customers/';
+const BASE = 'https://mpossoftware.com.np/customers/';
 
 const crumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'AR Technohub', item: 'https://artechnohub.com.np/' },
+    { '@type': 'ListItem', position: 1, name: 'MPOS Software', item: 'https://mpossoftware.com.np/' },
     { '@type': 'ListItem', position: 2, name: 'Customers', item: BASE },
   ],
 };
@@ -35,7 +35,7 @@ const crumbLd = {
 const listLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'AR Technohub customers',
+  name: 'MPOS Software customers',
   itemListElement: CUSTOMERS.map((c, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -75,7 +75,7 @@ export default function CustomersPage() {
                   {c.location ? ` · ${c.location}` : ''}
                 </b>
                 <p style={{ fontSize: 13 }}>
-                  <Link href={c.href} style={{ fontWeight: 700, color: '#ae7818' }}>
+                  <Link href={c.href} style={{ fontWeight: 700, color: '#ae8918' }}>
                     {c.linkLabel} →
                   </Link>
                 </p>
@@ -103,7 +103,7 @@ export default function CustomersPage() {
 
         <section className="cta">
           <div>
-            <span className="tag">AR TECHNOHUB · POKHARA</span>
+            <span className="tag">MPOS SOFTWARE · POKHARA</span>
             <h2>See MPOS in action.</h2>
             <p>Indramarga-10, Pokhara · English &amp; Nepali support</p>
           </div>

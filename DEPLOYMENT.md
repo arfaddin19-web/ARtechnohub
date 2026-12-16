@@ -1,6 +1,6 @@
 # MPOS Website — Deployment & Environment Setup
 
-Live site: **https://artechnohub.com.np** (GitHub Pages, custom domain via `CNAME`).
+Live site: **https://mpossoftware.com.np** (GitHub Pages, custom domain via `CNAME`).
 
 ## How this project is hosted
 
@@ -23,7 +23,7 @@ serves. Consequences:
 `.github/workflows/deploy.yml` builds and publishes on every push to `main`:
 
 1. `npm ci`
-2. `npm run build` (with `NEXT_PUBLIC_SITE_URL=https://artechnohub.com.np`)
+2. `npm run build` (with `NEXT_PUBLIC_SITE_URL=https://mpossoftware.com.np`)
 3. writes `out/.nojekyll` and copies `CNAME` into `out/`
 4. `actions/upload-pages-artifact` + `actions/deploy-pages`
 
@@ -54,7 +54,7 @@ or in `.env.local` for local builds:
 
 ```env
 # Canonical site URL, used for Open Graph / metadata / sitemap
-NEXT_PUBLIC_SITE_URL=https://artechnohub.com.np
+NEXT_PUBLIC_SITE_URL=https://mpossoftware.com.np
 
 # Optional: Google Analytics
 NEXT_PUBLIC_GA_ID=G_XXXXXXXXXX
@@ -69,8 +69,8 @@ hardcoded** — change them by hand if the domain ever changes.
 ## Pre-Deployment Checklist
 
 - [x] `npm run build` completes and exports all 12 routes
-- [x] Domain set to `artechnohub.com.np` in sitemap, robots, Open Graph, JSON-LD
-- [x] Favicon + `logo.png` present in `public/` (JSON-LD `logo` 404'd before)
+- [x] Domain set to `mpossoftware.com.np` in sitemap, robots, Open Graph, JSON-LD
+- [x] Favicon + `logo-mpos-square.png` present in `public/` (JSON-LD `logo` 404'd before)
 - [x] Pages deploy workflow in place
 - [x] Replace Unsplash image URLs with your own branded photography → *still placeholder stock photos*
 - [x] Update contact email in footer (`app/page.tsx`) and JSON-LD phone
@@ -103,7 +103,7 @@ not be fetched, `429` rate limited.
 
 Single source of truth for the published contact info:
 
-- Email `sales@artechnohub.com.np` — footer (`app/page.tsx`), contact page fallback link, JSON-LD `contactPoint` (`app/layout.tsx`)
+- Email `sales@mpossoftware.com.np` — footer (`app/page.tsx`), contact page fallback link, JSON-LD `contactPoint` (`app/layout.tsx`)
 - Phone/WhatsApp `+977 9869093168` — `tel:+9779869093168` in the footer and contact page
 - Demo form → Formspree form `mnpnrgrl` (`app/contact/page.tsx`, `FORMSPREE` constant)
 
@@ -115,9 +115,9 @@ can appear to work while delivering an empty email.
 
 ## Post-Deployment
 
-1. Verify `https://artechnohub.com.np/sitemap.xml` loads
-2. Verify `https://artechnohub.com.np/robots.txt` loads
-3. Verify `https://artechnohub.com.np/logo.png` loads (referenced by JSON-LD)
+1. Verify `https://mpossoftware.com.np/sitemap.xml` loads
+2. Verify `https://mpossoftware.com.np/robots.txt` loads
+3. Verify `https://mpossoftware.com.np/logo-mpos-square.png` loads (referenced by JSON-LD)
 4. Spot-check every route: `/`, `/products`, `/products/{masterpos,hotel,spa,banquet,hr-payroll}`, `/pricing`, `/contact`
 5. Submit the sitemap in Google Search Console
 

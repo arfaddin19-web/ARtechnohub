@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
   return params.then(({ slug }) => {
     const post = POSTS.find((p) => p.slug === slug);
     if (!post) return { title: 'Article not found' };
-    const url = 'https://artechnohub.com.np/blog/' + post.slug + '/';
+    const url = 'https://mpossoftware.com.np/blog/' + post.slug + '/';
     return {
       title: post.metaTitle,
       description: post.description,
@@ -26,9 +26,9 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
         title: post.metaTitle,
         description: post.description,
         publishedTime: post.date,
-        images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: post.title }],
+        images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: post.title }],
       },
-      twitter: { card: 'summary_large_image', title: post.metaTitle, description: post.description, images: ['https://artechnohub.com.np/og-image.png'] },
+      twitter: { card: 'summary_large_image', title: post.metaTitle, description: post.description, images: ['https://mpossoftware.com.np/og-image.png'] },
     };
   });
 }
@@ -69,7 +69,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const url = 'https://artechnohub.com.np/blog/' + post.slug + '/';
+  const url = 'https://mpossoftware.com.np/blog/' + post.slug + '/';
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -78,17 +78,17 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     datePublished: post.date,
     dateModified: post.updated || post.date,
     mainEntityOfPage: url,
-    image: 'https://artechnohub.com.np/og-image.png',
+    image: 'https://mpossoftware.com.np/og-image.png',
     articleSection: post.tag,
-    author: { '@type': 'Organization', name: 'AR Technohub', url: 'https://artechnohub.com.np' },
-    publisher: { '@type': 'Organization', name: 'AR Technohub', url: 'https://artechnohub.com.np', logo: { '@type': 'ImageObject', url: 'https://artechnohub.com.np/logo-ar-square.png' } },
+    author: { '@type': 'Organization', name: 'MPOS Software', url: 'https://mpossoftware.com.np' },
+    publisher: { '@type': 'Organization', name: 'MPOS Software', url: 'https://mpossoftware.com.np', logo: { '@type': 'ImageObject', url: 'https://mpossoftware.com.np/logo-mpos-square.png' } },
   };
   const crumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://artechnohub.com.np/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://artechnohub.com.np/blog/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mpossoftware.com.np/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://mpossoftware.com.np/blog/' },
       { '@type': 'ListItem', position: 3, name: post.title, item: url },
     ],
   };
@@ -139,15 +139,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
         <section className="cta post-cta">
           <div>
-            <div className="eyebrow light">AR TECHNOHUB &middot; MPOS</div>
+            <div className="eyebrow light">MPOS SOFTWARE</div>
             <h2>See MPOS in action.</h2>
           </div>
           <div>
-            <p>Talk to AR Technohub about a demonstration and configuration for your business.</p>
+            <p>Talk to MPOS Software about a demonstration and configuration for your business.</p>
             <Link href="/contact" className="gold-btn">Request a Demo &rarr;</Link>
             <p className="cta-contact">
               Indramarga-10, Pokhara 33700 &middot; <a href="tel:+9779869093168">+977 9869093168</a> &middot;{' '}
-              <a href="mailto:sales@artechnohub.com.np">sales@artechnohub.com.np</a>
+              <a href="mailto:sales@mpossoftware.com.np">sales@mpossoftware.com.np</a>
             </p>
           </div>
         </section>

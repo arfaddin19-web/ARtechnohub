@@ -6,9 +6,9 @@ import SiteFooter from '../components/SiteFooter';
 import Testimonials from '../components/Testimonials';
 
 const PATH = '/restaurant-management-software-pokhara/';
-const TITLE = 'Restaurant Management Software in Pokhara, Nepal | AR Technohub';
+const TITLE = 'Restaurant Management Software in Pokhara, Nepal | MPOS Software';
 const DESC =
-  'Restaurant management software in Pokhara for POS billing, KOT, inventory, tables, kitchen operations and business reports. Get a demo from AR Technohub.';
+  'Restaurant management software in Pokhara for POS billing, KOT, inventory, tables, kitchen operations and business reports. Get a demo from MPOS Software.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://artechnohub.com.np' + PATH,
+    url: 'https://mpossoftware.com.np' + PATH,
     siteName: 'MPOS',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS restaurant management software in Pokhara' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS restaurant management software in Pokhara' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 const FAQ = [
@@ -52,19 +52,19 @@ const FAQ = [
   },
   {
     q: 'What is the best restaurant management software in Pokhara?',
-    a: "The right software depends on the restaurant's size, workflow, features, budget and support requirements. AR Technohub provides MPOS restaurant management software in Pokhara and can demonstrate the system based on the restaurant workflow.",
+    a: "The right software depends on the restaurant's size, workflow, features, budget and support requirements. MPOS Software provides MPOS restaurant management software in Pokhara and can demonstrate the system based on the restaurant workflow.",
   },
   {
-    q: 'Does AR Technohub provide restaurant POS software in Pokhara?',
-    a: 'Yes. AR Technohub provides MPOS solutions for restaurant POS and related management operations in Pokhara, Nepal.',
+    q: 'Does MPOS Software provide restaurant POS software in Pokhara?',
+    a: 'Yes. MPOS Software provides MPOS solutions for restaurant POS and related management operations in Pokhara, Nepal.',
   },
   {
     q: 'Can MPOS handle restaurant billing?',
-    a: 'MPOS provides restaurant POS and billing functionality. Contact AR Technohub for a demonstration of the billing workflow and available configuration options.',
+    a: 'MPOS provides restaurant POS and billing functionality. Contact MPOS Software for a demonstration of the billing workflow and available configuration options.',
   },
   {
     q: 'Does MPOS support KOT?',
-    a: 'MPOS supports KOT-based restaurant workflows where configured for the business. Contact AR Technohub to see the KOT process during a demonstration.',
+    a: 'MPOS supports KOT-based restaurant workflows where configured for the business. Contact MPOS Software to see the KOT process during a demonstration.',
   },
   {
     q: 'Can restaurant software manage inventory?',
@@ -72,11 +72,11 @@ const FAQ = [
   },
   {
     q: 'Do you provide restaurant software installation and support in Pokhara?',
-    a: 'AR Technohub is based in Pokhara and can provide local assistance for supported software and hardware setups.',
+    a: 'MPOS Software is based in Pokhara and can provide local assistance for supported software and hardware setups.',
   },
   {
     q: 'Can I get a demo of MPOS?',
-    a: 'Yes. Contact AR Technohub to request an MPOS demonstration and discuss restaurant requirements.',
+    a: 'Yes. Contact MPOS Software to request an MPOS demonstration and discuss restaurant requirements.',
   },
 ];
 
@@ -96,8 +96,8 @@ const CRUMB_LD = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://artechnohub.com.np/' },
-    { '@type': 'ListItem', position: 2, name: 'Restaurant Management Software in Pokhara', item: 'https://artechnohub.com.np' + PATH },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mpossoftware.com.np/' },
+    { '@type': 'ListItem', position: 2, name: 'Restaurant Management Software in Pokhara', item: 'https://mpossoftware.com.np' + PATH },
   ],
 };
 
@@ -216,7 +216,7 @@ export default function RestaurantSoftwarePokhara() {
               reports, MPOS brings your everyday restaurant operations together in one connected system.
             </p>
             <p>
-              Looking for restaurant management software in Pokhara? Talk to AR Technohub and see how
+              Looking for restaurant management software in Pokhara? Talk to MPOS Software and see how
               MPOS can fit your restaurant.
             </p>
             <p>
@@ -254,7 +254,7 @@ export default function RestaurantSoftwarePokhara() {
             </p>
             <p>
               Whether you operate a restaurant in Pokhara Lakeside, a café in New Road, a restaurant
-              around Mahendrapul, or a hospitality business elsewhere in Pokhara, AR Technohub provides
+              around Mahendrapul, or a hospitality business elsewhere in Pokhara, MPOS Software provides
               restaurant software designed to simplify everyday operations.
             </p>
             <div className="module-list">
@@ -274,7 +274,7 @@ export default function RestaurantSoftwarePokhara() {
               orders and billing organized.
             </p>
             <p>
-              For restaurants looking for a POS system in Pokhara, AR Technohub can provide a solution
+              For restaurants looking for a POS system in Pokhara, MPOS Software can provide a solution
               based on your restaurant&rsquo;s workflow and requirements.
             </p>
             <div className="module-list">
@@ -399,12 +399,12 @@ export default function RestaurantSoftwarePokhara() {
           <div>
             <p>
               Choosing restaurant software is not only about features. Local support, installation,
-              training and understanding how businesses operate in Nepal also matter. AR Technohub is
+              training and understanding how businesses operate in Nepal also matter. MPOS Software is
               based in Pokhara, Gandaki Province, allowing businesses in the area to work with a local
               technology provider.
             </p>
             <p>
-              AR Technohub can support businesses across areas of Pokhara including Lakeside,
+              MPOS Software can support businesses across areas of Pokhara including Lakeside,
               Mahendrapul, New Road, Chipledhunga, Prithvi Chowk, Srijana Chowk and other areas of
               Pokhara and Gandaki Province.
             </p>
@@ -415,8 +415,8 @@ export default function RestaurantSoftwarePokhara() {
         </section>
 
         <section className="feature-section">
-          <div className="eyebrow">WHY AR TECHNOHUB</div>
-          <h2>Why Choose AR Technohub for Restaurant Software?</h2>
+          <div className="eyebrow">WHY MPOS SOFTWARE</div>
+          <h2>Why Choose MPOS Software for Restaurant Software?</h2>
           <div className="pillar-grid">
             {REASONS.map(([kicker, title, desc]) => (
               <article className="pillar" key={title}>
@@ -452,7 +452,7 @@ export default function RestaurantSoftwarePokhara() {
             <div className="eyebrow">ACROSS NEPAL</div>
             <h2>Restaurant Management Software in Nepal</h2>
             <p>
-              AR Technohub provides MPOS solutions for businesses in Pokhara and across Nepal. When
+              MPOS Software provides MPOS solutions for businesses in Pokhara and across Nepal. When
               comparing restaurant management software in Nepal, consider the complete workflow: a good
               restaurant management system should help connect these processes and give owners better
               visibility into their business.
@@ -506,14 +506,14 @@ export default function RestaurantSoftwarePokhara() {
           <div>
             <p>
               Replace disconnected billing, handwritten orders and manual reports with a connected
-              restaurant management system. MPOS by AR Technohub helps restaurants in Pokhara manage
+              restaurant management system. MPOS Software helps restaurants in Pokhara manage
               daily operations from one system.
             </p>
             <Link href="/contact" className="gold-btn">Request Your MPOS Demo Today <span>&rarr;</span></Link>
             <p className="cta-contact">
               Indramarga-10, Pokhara, Gandaki Province, Nepal &middot;{' '}
               <a href="tel:+9779869093168">+977 9869093168</a> &middot;{' '}
-              <a href="mailto:sales@artechnohub.com.np">sales@artechnohub.com.np</a>
+              <a href="mailto:sales@mpossoftware.com.np">sales@mpossoftware.com.np</a>
             </p>
           </div>
         </section>

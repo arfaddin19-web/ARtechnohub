@@ -14,7 +14,7 @@ directly from Google.
 **One-time setup:**
 
 1. Go to <https://search.google.com/search-console> → *Add property* →
-   *URL prefix* → `https://artechnohub.com.np/`
+   *URL prefix* → `https://mpossoftware.com.np/`
 2. Choose **HTML tag** verification and copy the `content` value.
 3. Paste it into `app/layout.tsx` inside `<head>`:
    ```tsx
@@ -22,9 +22,9 @@ directly from Google.
    ```
    Alternatively choose **HTML file** verification, download the file, and drop
    it unchanged into `public/` — Next.js copies `public/` into `out/`, so it
-   serves at `https://artechnohub.com.np/<file>.html` with no code change.
+   serves at `https://mpossoftware.com.np/<file>.html` with no code change.
 4. Push. Verification only passes once the file or tag is live.
-5. In GSC, submit `https://artechnohub.com.np/sitemap.xml` under
+5. In GSC, submit `https://mpossoftware.com.np/sitemap.xml` under
    *Sitemaps*.
 
 **Every week:**
@@ -115,7 +115,7 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | `seo/briefs/*.md` | optional | Generated briefs. |
 
 > **Why two history files.** This repository is public and deploys to
-> `artechnohub.com.np`. Recording which domains hold the top 3 is useful
+> `mpossoftware.com.np`. Recording which domains hold the top 3 is useful
 > analysis and useless — and actively harmful — as published data. The split
 > keeps the analysis working locally without leaking it.
 

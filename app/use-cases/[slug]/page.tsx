@@ -20,17 +20,17 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
       alternates: { canonical: `/use-cases/${slug}/` },
       openGraph: {
         type: 'website',
-        url: `https://artechnohub.com.np/use-cases/${slug}/`,
+        url: `https://mpossoftware.com.np/use-cases/${slug}/`,
         siteName: 'MPOS',
         title: u.metaTitle,
         description: u.description,
-        images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: u.h1 }],
+        images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: u.h1 }],
       },
       twitter: {
         card: 'summary_large_image',
         title: u.metaTitle,
         description: u.description,
-        images: ['https://artechnohub.com.np/og-image.png'],
+        images: ['https://mpossoftware.com.np/og-image.png'],
       },
     };
   });
@@ -46,7 +46,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
       eyebrow={u.eyebrow}
       h1={u.h1}
       intro={u.intro}
-      url={`https://artechnohub.com.np/use-cases/${slug}/`}
+      url={`https://mpossoftware.com.np/use-cases/${slug}/`}
       sections={u.sections}
       table={u.table}
       faq={u.faq}

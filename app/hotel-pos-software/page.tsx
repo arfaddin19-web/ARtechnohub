@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Hotel POS Software in Nepal | MPOS",
   description: "MPOS provides POS and billing workflows for hotels, connecting restaurant sales, guest-related charges, payments, inventory and reporting.",
   keywords: ["hotel pos software nepal", "hotel billing software nepal", "hotel restaurant pos", "hotel software nepal", "pos software nepal", "होटल पोस सफ्टवेयर"],
-  alternates: { canonical: "https://artechnohub.com.np/hotel-pos-software/" },
+  alternates: { canonical: "https://mpossoftware.com.np/hotel-pos-software/" },
 };
 
 const sections = [
@@ -28,5 +28,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="HOTEL POS SOFTWARE" h1="Hotel POS Software for Hotels in Nepal" intro="MPOS provides POS and billing workflows for hotels, connecting restaurant sales, guest-related charges, payments, inventory and reporting." url="https://artechnohub.com.np/hotel-pos-software/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="HOTEL POS SOFTWARE" h1="Hotel POS Software for Hotels in Nepal" intro="MPOS provides POS and billing workflows for hotels, connecting restaurant sales, guest-related charges, payments, inventory and reporting." url="https://mpossoftware.com.np/hotel-pos-software/" sections={sections} links={links} faq={faq} />;
 }

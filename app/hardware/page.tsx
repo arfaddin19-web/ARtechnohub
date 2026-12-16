@@ -4,9 +4,9 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import { HARDWARE } from './data';
 
-const TITLE = 'Hardware — PCs, Thermal Printers & Rolls | AR Technohub';
+const TITLE = 'Hardware — PCs, Thermal Printers & Rolls | MPOS Software';
 const DESC =
-  'AR Technohub supplies business hardware with MPOS: PCs and POS terminals, thermal receipt and kitchen printers, thermal paper rolls and POS peripherals.';
+  'MPOS Software supplies business hardware with MPOS: PCs and POS terminals, thermal receipt and kitchen printers, thermal paper rolls and POS peripherals.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/hardware/' },
   openGraph: {
     type: 'website',
-    url: 'https://artechnohub.com.np/hardware/',
+    url: 'https://mpossoftware.com.np/hardware/',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'AR Technohub business hardware' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS Software business hardware' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 const FAQ = [
@@ -68,13 +68,13 @@ export default function HardwarePage() {
       <SiteHeader />
       <main>
         <section className="product-hero">
-          <div className="eyebrow">HARDWARE BY AR TECHNOHUB</div>
+          <div className="eyebrow">HARDWARE BY MPOS SOFTWARE</div>
           <h1>
             The hardware that<br />
             <em>runs your business.</em>
           </h1>
           <p>
-            AR Technohub supplies PCs, thermal printers, thermal rolls and POS
+            MPOS Software supplies PCs, thermal printers, thermal rolls and POS
             peripherals — specified for the way you actually work, delivered and
             installed alongside MPOS so everything is tested together before you
             rely on it.

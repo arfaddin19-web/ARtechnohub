@@ -6,7 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 export const metadata: Metadata = {
   title: 'Products | MPOS Restaurant & Hotel Software and Noor App',
   description:
-    'Explore software from AR Technohub — MPOS restaurant management software, MPOS hotel management software, and Noor App for prayer times, Qibla and mosques in Nepal.',
+    'Explore software from MPOS Software — MPOS restaurant management software, MPOS hotel management software, and Noor App for prayer times, Qibla and mosques in Nepal.',
   alternates: { canonical: '/products/' },
 };
 

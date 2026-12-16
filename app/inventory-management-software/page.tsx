@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Inventory Management Software in Nepal | MPOS",
   description: "MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations.",
   keywords: ["inventory management software nepal", "stock management software nepal", "inventory software nepal", "stock software nepal", "मालसामान सफ्टवेयर"],
-  alternates: { canonical: "https://artechnohub.com.np/inventory-management-software/" },
+  alternates: { canonical: "https://mpossoftware.com.np/inventory-management-software/" },
 };
 
 const sections = [
@@ -30,5 +30,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." url="https://artechnohub.com.np/inventory-management-software/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="INVENTORY MANAGEMENT SOFTWARE" h1="Inventory Management Software for Businesses" intro="MPOS inventory connects purchasing, stock, transfers, consumption and reporting with billing and business operations." url="https://mpossoftware.com.np/inventory-management-software/" sections={sections} links={links} faq={faq} />;
 }

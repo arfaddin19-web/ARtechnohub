@@ -7,7 +7,7 @@ import { POSTS } from './posts';
 export const metadata: Metadata = {
   title: 'Restaurant, POS & Billing Software Guides | MPOS Blog',
   description:
-    'Practical guides from AR Technohub on restaurant software, POS, billing and running a business in Nepal. Learn what to compare before you buy.',
+    'Practical guides from MPOS Software on restaurant software, POS, billing and running a business in Nepal. Learn what to compare before you buy.',
   keywords: [
     'restaurant software nepal',
     'pos software nepal',
@@ -20,18 +20,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://artechnohub.com.np/blog/',
+    url: 'https://mpossoftware.com.np/blog/',
     siteName: 'MPOS',
     title: 'Restaurant, POS & Billing Software Guides | MPOS Blog',
     description:
       'Practical guides on restaurant software, POS, billing and running a business in Nepal.',
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS blog' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS blog' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Restaurant, POS & Billing Software Guides | MPOS Blog',
     description: 'Practical guides on restaurant software, POS, billing and running a business in Nepal.',
-    images: ['https://artechnohub.com.np/og-image.png'],
+    images: ['https://mpossoftware.com.np/og-image.png'],
   },
 };
 
@@ -43,7 +43,7 @@ export default function BlogIndex() {
       <SiteHeader />
       <main>
         <section className="blog-hero">
-          <div className="eyebrow">MPOS BLOG &middot; AR TECHNOHUB</div>
+          <div className="eyebrow">MPOS BLOG</div>
           <h1>Guides for running a smarter business in Nepal</h1>
           <p>
             Practical, no-hype articles on restaurant software, POS and billing. Written for business
@@ -76,7 +76,7 @@ export default function BlogIndex() {
             <Link href="/contact" className="gold-btn">Request a Demo &rarr;</Link>
             <p className="cta-contact">
               Indramarga-10, Pokhara 33700 &middot; <a href="tel:+9779869093168">+977 9869093168</a> &middot;{' '}
-              <a href="mailto:sales@artechnohub.com.np">sales@artechnohub.com.np</a>
+              <a href="mailto:sales@mpossoftware.com.np">sales@mpossoftware.com.np</a>
             </p>
           </div>
         </section>

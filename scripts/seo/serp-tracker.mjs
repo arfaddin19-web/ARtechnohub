@@ -3,7 +3,7 @@
 //   node scripts/seo/serp-tracker.mjs            # record this week
 //   node scripts/seo/serp-tracker.mjs --dry-run   # check without saving
 //
-// Records where artechnohub.com.np sits for every query in seo/queries.json
+// Records where mpossoftware.com.np sits for every query in seo/queries.json
 // and diffs the result against the previous run. History accumulates in
 // seo/serp-history.json, which is worth committing -- the value is in the
 // week-over-week movement, not any single snapshot.

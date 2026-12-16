@@ -33,7 +33,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://artechnohub.com.np
+          NEXT_PUBLIC_SITE_URL: https://mpossoftware.com.np
 
       - name: Prepare artifact
         shell: pwsh
@@ -73,7 +73,7 @@ jobs:
       - name: Notify Bing IndexNow
         if: ${{ env.INDEXNOW_KEY != '' }}
         env:
-          SITE_URL: https://artechnohub.com.np
+          SITE_URL: https://mpossoftware.com.np
         run: |
           KEY="$INDEXNOW_KEY"
           # IndexNow fetches keyLocation over HTTP to verify ownership, so the
@@ -88,7 +88,7 @@ jobs:
               -H "Content-Type: application/json; charset=utf-8" \
               -H "Api-Key: $KEY" \
               -H "Location: $URL" \
-              --data "{\"host\":\"artechnohub.com.np\",\"key\":\"$KEY\",\"keyLocation\":\"$KEYLOC\",\"urlList\":[\"$URL\"]}"
+              --data "{\"host\":\"mpossoftware.com.np\",\"key\":\"$KEY\",\"keyLocation\":\"$KEYLOC\",\"urlList\":[\"$URL\"]}"
             sleep 0.2
           done
           echo "indexnow: 200/202 = accepted, 400 = rejected, 422 = bad key location"

@@ -10,8 +10,8 @@ export default function Testimonials({ heading = 'What our clients say' }: { hea
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'AR Technohub',
-    url: 'https://artechnohub.com.np',
+    name: 'MPOS Software',
+    url: 'https://mpossoftware.com.np',
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: avg.toFixed(1),

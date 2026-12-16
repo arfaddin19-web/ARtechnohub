@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Payroll Software in Nepal | MPOS",
   description: "MPOS payroll helps businesses manage employee attendance, leave, salary components, deductions, advances, payslips and payroll reporting.",
   keywords: ["payroll software nepal", "salary software nepal", "hr software nepal", "attendance software nepal", "तलब सफ्टवेयर नेपाल"],
-  alternates: { canonical: "https://artechnohub.com.np/payroll-software-nepal/" },
+  alternates: { canonical: "https://mpossoftware.com.np/payroll-software-nepal/" },
 };
 
 const sections = [
@@ -30,5 +30,5 @@ const faq = [
 ];
 
 export default function Page() {
-  return <SeoLandingPage eyebrow="PAYROLL SOFTWARE NEPAL" h1="Payroll Software for Businesses in Nepal" intro="MPOS payroll helps businesses manage employee attendance, leave, salary components, deductions, advances, payslips and payroll reporting." url="https://artechnohub.com.np/payroll-software-nepal/" sections={sections} links={links} faq={faq} />;
+  return <SeoLandingPage eyebrow="PAYROLL SOFTWARE NEPAL" h1="Payroll Software for Businesses in Nepal" intro="MPOS payroll helps businesses manage employee attendance, leave, salary components, deductions, advances, payslips and payroll reporting." url="https://mpossoftware.com.np/payroll-software-nepal/" sections={sections} links={links} faq={faq} />;
 }

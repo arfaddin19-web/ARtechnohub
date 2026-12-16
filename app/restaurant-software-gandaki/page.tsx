@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://artechnohub.com.np' + PATH,
+    url: 'https://mpossoftware.com.np' + PATH,
     siteName: 'MPOS',
     title: TITLE,
     description: DESC,
-    images: [{ url: 'https://artechnohub.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS restaurant and POS software across Gandaki Province, Nepal' }],
+    images: [{ url: 'https://mpossoftware.com.np/og-image.png', width: 1200, height: 630, alt: 'MPOS restaurant and POS software across Gandaki Province, Nepal' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://artechnohub.com.np/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['https://mpossoftware.com.np/og-image.png'] },
 };
 
 const AREA_CITIES = ['Pokhara', 'Syangja', 'Waling', 'Galyang', 'Dulegauda', 'Bhimad', 'Damauli', 'Besisahar', 'Baglung', 'Kushma', 'Gorkha'];
@@ -50,7 +50,7 @@ const DISTRICTS = [
     name: 'Syangja District',
     towns: ['Syangja', 'Waling', 'Galyang'],
     body:
-      'Syangja’s trading towns — Syangja bazaar, Waling and Galyang — are home to a growing number of restaurants, cafés, hotels and retail counters. AR Technohub supports businesses here with MPOS POS, billing and inventory software, with on-site setup for your team and remote help for everyday questions.',
+      'Syangja’s trading towns — Syangja bazaar, Waling and Galyang — are home to a growing number of restaurants, cafés, hotels and retail counters. MPOS Software supports businesses here with MPOS POS, billing and inventory software, with on-site setup for your team and remote help for everyday questions.',
   },
   {
     name: 'Tanahun District',
@@ -68,7 +68,7 @@ const DISTRICTS = [
     name: 'Parbat District',
     towns: ['Kushma'],
     body:
-      'Kushma and the surrounding Parbat area have hotels, eateries and retail businesses serving travellers and residents. AR Technohub provides restaurant and POS software with local setup and staff training so your team can start quickly.',
+      'Kushma and the surrounding Parbat area have hotels, eateries and retail businesses serving travellers and residents. MPOS Software provides restaurant and POS software with local setup and staff training so your team can start quickly.',
   },
   {
     name: 'Baglung District',
@@ -99,7 +99,7 @@ const SUPPORT_STEPS = [
 const FAQ = [
   {
     q: 'Do you provide restaurant and POS software outside Pokhara?',
-    a: 'Yes. AR Technohub supports businesses across Gandaki Province, including Syangja, Waling, Galyang, Dulegauda, Bhimad, Damauli, Besisahar, Baglung, Kushma and other nearby areas.',
+    a: 'Yes. MPOS Software supports businesses across Gandaki Province, including Syangja, Waling, Galyang, Dulegauda, Bhimad, Damauli, Besisahar, Baglung, Kushma and other nearby areas.',
   },
   {
     q: 'Can you install the software on-site in nearby cities?',
@@ -111,7 +111,7 @@ const FAQ = [
   },
   {
     q: 'Do you provide the hardware as well as the software?',
-    a: 'Yes. AR Technohub supplies POS terminals, computers, thermal printers, thermal rolls and peripherals along with the software, so they are specified and installed together.',
+    a: 'Yes. MPOS Software supplies POS terminals, computers, thermal printers, thermal rolls and peripherals along with the software, so they are specified and installed together.',
   },
   {
     q: 'Which types of businesses do you support?',
@@ -119,7 +119,7 @@ const FAQ = [
   },
   {
     q: 'How do I get a demo?',
-    a: 'Contact AR Technohub with your business type and location. We will arrange a demo and explain how MPOS fits your operation.',
+    a: 'Contact MPOS Software with your business type and location. We will arrange a demo and explain how MPOS fits your operation.',
   },
 ];
 
@@ -132,14 +132,14 @@ const FAQ_LD = {
 const AREA_LD = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'AR Technohub',
+  name: 'MPOS Software',
   alternateName: 'MPOS',
   description:
     'Pokhara-based provider of MPOS restaurant, POS and billing software, serving businesses across Gandaki Province, Nepal.',
-  url: 'https://artechnohub.com.np' + PATH,
-  image: 'https://artechnohub.com.np/logo-ar-square.png',
+  url: 'https://mpossoftware.com.np' + PATH,
+  image: 'https://mpossoftware.com.np/logo-mpos-square.png',
   telephone: '+977-9869093168',
-  email: 'sales@artechnohub.com.np',
+  email: 'sales@mpossoftware.com.np',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Indramarga-10',
@@ -156,8 +156,8 @@ const CRUMB_LD = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://artechnohub.com.np/' },
-    { '@type': 'ListItem', position: 2, name: 'Restaurant & POS Software in Gandaki Province', item: 'https://artechnohub.com.np' + PATH },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mpossoftware.com.np/' },
+    { '@type': 'ListItem', position: 2, name: 'Restaurant & POS Software in Gandaki Province', item: 'https://mpossoftware.com.np' + PATH },
   ],
 };
 
@@ -191,7 +191,7 @@ export default function RestaurantSoftwareGandaki() {
             <div className="eyebrow">RESTAURANT &amp; POS SOFTWARE &middot; GANDAKI PROVINCE</div>
             <h1>Restaurant &amp; POS Software for Businesses Across Gandaki Province</h1>
             <p>
-              AR Technohub is based in Pokhara and provides MPOS restaurant, POS and billing software to
+              MPOS Software is based in Pokhara and provides MPOS restaurant, POS and billing software to
               businesses across Gandaki Province — including Syangja, Waling, Galyang, Dulegauda,
               Bhimad, Damauli, Besisahar, Baglung and Kushma.
             </p>
@@ -224,7 +224,7 @@ export default function RestaurantSoftwareGandaki() {
           <div className="intro-body">
             <p>
               Many software companies sell to businesses outside the valley but cannot support them when
-              something goes wrong. AR Technohub works differently: we are based in Pokhara, close enough
+              something goes wrong. MPOS Software works differently: we are based in Pokhara, close enough
               to visit nearby districts and set the system up properly, and we provide ongoing support for
               the questions that come after installation.
             </p>
@@ -242,14 +242,14 @@ export default function RestaurantSoftwareGandaki() {
         <section className="feature-section">
           <div className="eyebrow">AREAS WE SERVE</div>
           <h2>Restaurant &amp; POS software for nearby cities</h2>
-          <p>Businesses in these districts work with AR Technohub on MPOS software and hardware.</p>
+          <p>Businesses in these districts work with MPOS Software on MPOS software and hardware.</p>
           <div className="detail-grid">
             {DISTRICTS.map((d) => (
               <article key={d.name}>
                 <span>◈</span>
                 <h3>{d.name}</h3>
                 <p>{d.body}</p>
-                <p style={{ fontSize: 11, color: '#ae7818', fontWeight: 700 }}>
+                <p style={{ fontSize: 11, color: '#ae8918', fontWeight: 700 }}>
                   {d.towns.join(' · ')}
                 </p>
               </article>
@@ -315,7 +315,7 @@ export default function RestaurantSoftwareGandaki() {
           </div>
           <div>
             <p>
-              AR Technohub supplies both the software and the hardware — POS terminals, computers,
+              MPOS Software supplies both the software and the hardware — POS terminals, computers,
               thermal printers, thermal rolls and peripherals — so they are specified together, installed
               together and supported by one team.
             </p>
@@ -363,7 +363,7 @@ export default function RestaurantSoftwareGandaki() {
             <p className="cta-contact">
               Indramarga-10, Pokhara, Gandaki Province, Nepal &middot;{' '}
               <a href="tel:+9779869093168">+977 9869093168</a> &middot;{' '}
-              <a href="mailto:sales@artechnohub.com.np">sales@artechnohub.com.np</a>
+              <a href="mailto:sales@mpossoftware.com.np">sales@mpossoftware.com.np</a>
             </p>
           </div>
         </section>
