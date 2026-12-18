@@ -291,11 +291,11 @@ export default function PosSoftwareGandaki() {
           </div>
           <p style={{ marginTop: 28, maxWidth: 760 }}>
             Looking for the restaurant and café side of things? See our{' '}
-            <Link href="/restaurant-software-gandaki/" style={{ color: 'var(--gold)', fontWeight: 700 }}>
+            <Link href="/restaurant-software-gandaki/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>
               restaurant &amp; POS software page for Gandaki Province
             </Link>
             , or{' '}
-            <Link href="/restaurant-management-software-pokhara/" style={{ color: 'var(--gold)', fontWeight: 700 }}>
+            <Link href="/restaurant-management-software-pokhara/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>
               restaurant software in Pokhara
             </Link>
             .
@@ -305,17 +305,17 @@ export default function PosSoftwareGandaki() {
               Local guides
             </b>
             <br />
-            <Link href="/blog/pos-software-gorkha/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Gorkha</Link>{' '}
+            <Link href="/blog/pos-software-gorkha/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>POS software in Gorkha</Link>{' '}
             &middot;{' '}
-            <Link href="/blog/pos-software-baglung/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Baglung</Link>{' '}
+            <Link href="/blog/pos-software-baglung/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>POS software in Baglung</Link>{' '}
             &middot;{' '}
-            <Link href="/blog/pos-software-syangja/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Syangja</Link>{' '}
+            <Link href="/blog/pos-software-syangja/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>POS software in Syangja</Link>{' '}
             &middot;{' '}
-            <Link href="/blog/pos-software-besisahar/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Besisahar</Link>{' '}
+            <Link href="/blog/pos-software-besisahar/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>POS software in Besisahar</Link>{' '}
             &middot;{' '}
-            <Link href="/blog/pos-software-damauli/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Damauli</Link>{' '}
+            <Link href="/blog/pos-software-damauli/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>POS software in Damauli</Link>{' '}
             &middot;{' '}
-            <Link href="/blog/lodge-billing-software-nepal/" style={{ color: 'var(--gold)', fontWeight: 700 }}>Lodge billing software</Link>
+            <Link href="/blog/lodge-billing-software-nepal/" style={{ color: 'var(--emerald)', fontWeight: 700 }}>Lodge billing software</Link>
           </div>
         </section>
 
