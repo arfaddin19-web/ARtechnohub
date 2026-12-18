@@ -4,7 +4,6 @@ import Link from 'next/link';
 const PRODUCTS = [
   ['/products/masterpos/', 'MPOS Restaurant'],
   ['/products/hotel/', 'MPOS Hotel'],
-  ['/products/noor/', 'Noor App'],
 ];
 
 const HARDWARE = [
@@ -55,9 +54,8 @@ export default function SiteFooter() {
             </span>
           </Link>
           <p>
-            MPOS is our software brand, and Noor is our Islamic
-            lifestyle app. We build software in-house and supply the hardware that
-            runs it.
+            MPOS is our software brand. We build software in-house and
+            supply the hardware that runs it.
           </p>
         </div>
         <div>

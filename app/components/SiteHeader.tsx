@@ -12,10 +12,9 @@ const LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const PRODUCT_LINKS: { href: string; label: string; accent?: boolean }[] = [
+const PRODUCT_LINKS: { href: string; label: string }[] = [
   { href: '/products/masterpos/', label: 'Restaurant Management' },
   { href: '/products/hotel/', label: 'Hotel Management' },
-  { href: '/products/noor/', label: 'Noor App', accent: true },
 ];
 
 /* One header for every route. The brand lockup carries the company name and
@@ -120,7 +119,6 @@ export default function SiteHeader() {
                     key={l.href}
                     href={l.href}
                     onClick={closeAll}
-                    className={l.accent ? 'nav-drop-noor' : undefined}
                   >
                     {l.label}
                   </Link>
@@ -174,7 +172,7 @@ export default function SiteHeader() {
           </Link>
           {PRODUCT_LINKS.map((l) => (
             <Link
-              className={l.accent ? 'nav-panel-sub nav-panel-noor' : 'nav-panel-sub'}
+              className="nav-panel-sub"
               key={l.href}
               href={l.href}
               onClick={closeAll}

@@ -28,8 +28,7 @@
 @media(max-width:560px){.footer-map{margin-top:34px}.footer-map-info{padding:24px 22px}}
 .footer-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;color:#8b887f;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.simple-header{border-bottom:1px solid var(--line);max-width:none;padding:0 5%}.simple-header>div{margin:auto;font-size:11px;color:#888}.sep{padding:0 10px;color:#ccc}.back{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);transition:.15s}
 .back:hover{color:var(--gold)}.product-hero,.pricing-head{max-width:1100px;margin:auto;padding:100px 5% 70px}.product-hero p,.pricing-head p{max-width:650px;font-size:14px}.all-products{max-width:1100px;margin:auto;padding:0 5% 100px}.big-product{display:grid;grid-template-columns:70px 1fr 60px;gap:30px;padding:35px 0;border-top:1px solid var(--line);align-items:start}.big-product:hover h2{color:var(--gold)}.number{font-family:'Playfair Display';font-size:20px;color:#c8ae5e}.big-product span{font-size:9px;color:var(--gold);letter-spacing:.15em;font-weight:700}.big-product h2{font-size:42px;margin:8px 0}.big-product p{font-size:12px;max-width:600px}.big-product b{font-size:10px;color:var(--gold)}.round-arrow{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold)}.detail-hero{display:grid;grid-template-columns:1fr 1fr;min-height:610px;background:var(--cream)}.detail-copy{padding:95px 10%}.detail-copy p{max-width:570px;font-size:15px}.detail-image{background-size:cover;background-position:center;position:relative}.detail-image span{position:absolute;left:25px;bottom:25px;background:#e8c858;color:#3a2c08;padding:12px 17px;font-size:10px;border-radius:8px}.feature-section{max-width:1200px;margin:auto;padding:100px 5%}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:45px}.detail-grid article{border:1px solid var(--line);padding:30px;border-radius:8px;background:#fff}.detail-grid article>span{color:var(--gold);font-size:18px}.detail-grid h3{font-family:'Playfair Display';font-size:24px;font-weight:500;margin:12px 0}.detail-grid p{font-size:11px}.workflow{background:var(--cream);color:var(--ink);padding:90px max(5%,calc((100% - 1200px)/2));display:grid;grid-template-columns:1fr 1.4fr;gap:80px}.workflow h2{color:var(--ink)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:35px}.steps b{color:#a87838;font-family:'Playfair Display';font-size:20px}.steps strong{display:block;margin:7px 0}.steps p{font-size:10px;color:var(--muted)}.detail-cta{max-width:1200px;margin:50px auto 80px;padding:45px 5%;background:var(--cream);display:flex;justify-content:flex-end;align-items:center;gap:40px;flex-wrap:wrap}
-/* Long headlines (the Noor CTA) pushed into the button without a gap, and a
-   flex item will not wrap its own text while it can stay at max-content. */
+
 .detail-cta>div:first-child{min-width:0}.detail-cta h2{font-size:36px}.detail-cta p{font-size:11px}.contact-page{max-width:1100px;margin:auto;padding:90px 5%;display:grid;grid-template-columns:1fr 1fr;gap:100px}.contact-page>div>p{font-size:14px}.contact-note{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;display:grid;gap:11px;font-size:10px}.contact-note span{color:#777}.contact-page form{border:1px solid var(--line);padding:30px;background:#fff}.contact-page label{display:block;font-size:10px;font-weight:700;margin-bottom:15px}.contact-page input,.contact-page select,.contact-page textarea{display:block;width:100%;margin-top:7px;border:1px solid #ddd6c9;padding:12px;border-radius:4px;font:inherit;font-size:11px;background:#fff}.success{text-align:center;padding:50px 10px}.success>span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#f5eaca;color:var(--gold);margin:auto}.pricing-head{text-align:center}.pricing-head p{margin:auto}.plans{max-width:1100px;margin:auto;padding:0 5% 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plans article{border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;min-height:360px}.plans article h2{font-size:35px}.plans article>p{font-size:11px}.plans hr{width:100%;border:0;border-top:1px solid var(--line);margin:20px 0}.plans article>b,.plans article>span{font-size:10px;margin:5px 0}.plans article strong{font-family:'Playfair Display';font-size:20px;margin:25px 0}.pricing-note{max-width:1100px;margin:0 auto 80px;background:var(--cream);padding:25px 30px;display:flex;gap:20px;align-items:center;font-size:10px}.pricing-note b{font-size:12px}.pricing-note a{color:var(--gold);font-weight:700;margin-left:auto}
 .promo-bar{background:linear-gradient(135deg,#e8c858,#c8a848);color:#2b2410;text-align:center;padding:15px 20px;font-size:14px;font-weight:800;letter-spacing:.02em}.promo-bar small{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.82;margin-top:5px}
 .plan-price{display:grid;gap:5px;margin:20px 0 2px}.plan-first{font-family:'Playfair Display';font-size:32px;font-weight:600;color:var(--ink);line-height:1}.plan-first i{font-family:'DM Sans',sans-serif;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:8px}.plan-renew{font-size:12px;color:var(--muted)}.plan-promo{justify-self:start;background:linear-gradient(135deg,#e8c858,#d8b858);color:#3a2c08;font-size:11px;font-weight:800;padding:6px 13px;border-radius:999px;letter-spacing:.03em;margin-top:6px}
@@ -242,9 +241,6 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .nav-drop-list a{font-size:11px;color:var(--muted);padding:6px 0;transition:.15s}
 .nav-drop-list a:hover{color:var(--gold)}
 .nav-drop-list .nav-drop-all{color:var(--gold);font-weight:700;margin-top:5px}
-/* Noor App sits alongside the MPOS suite in the same dropdown, so it needs to
-   read as a separate product rather than another MPOS module. */
-.nav-drop-list a.nav-drop-noor{color:#a87838;font-weight:700;padding-top:9px;margin-top:4px;border-top:1px solid var(--line)}
 .nav-drop-hardware{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:11px;transition:.15s}
 .nav-drop-hardware:hover b{color:var(--gold)}
 .nav-drop-hardware b{font-size:12px}
@@ -254,8 +250,6 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .nav-panel-label{margin:18px 0 2px;font-size:9px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:#ae8918}
 .nav-panel nav a.nav-panel-sub{font-family:'DM Sans',sans-serif;font-size:14px;letter-spacing:0;padding:8px 0;border-bottom:0;color:var(--muted)}
 .nav-panel nav a.nav-panel-sub:hover{color:var(--gold)}
-.nav-panel nav a.nav-panel-noor{color:#a87838;font-weight:700}
-.nav-panel nav a.nav-panel-noor:hover{color:#8f6a1a}
 .nav-panel-divider{display:block;height:1px;background:var(--line);margin:14px 0}
 
 /* ---------------------------------------------------------------------------
@@ -366,62 +360,12 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 @media(max-width:800px){.hub-service-grid{grid-template-columns:1fr}.hub-service:last-child{grid-column:auto}}
 @media(max-width:560px){.hub-hero-inner{padding:60px 20px 80px}.hub-hero-copy p{font-size:14px}.hub-hero-points{gap:8px}.hub-hero-points span{font-size:8px;padding:7px 10px}.hub-hero-frame{border-radius:12px}.hub-hero-logo-card{position:relative;left:0;bottom:auto;margin:-24px 14px 0;max-width:none}.hub-hero-chip{right:12px;bottom:-14px;font-size:8px;padding:8px 11px}.hub-strip{padding:11px 0}.hub-strip-group span::after{margin:0 28px}.hub-about{padding:65px 20px}.hub-about-card{right:12px;bottom:14px;padding:11px 13px}.hub-about-copy h2{font-size:clamp(30px,8vw,40px)}.hub-values{grid-template-columns:1fr}.hub-services{padding:65px 20px 0}.hub-service{padding:26px 22px}.hub-service h3{font-size:23px}}
 
-/* ---------------------------------------------------------------------------
-   Noor App — /products/noor. A mobile app, so the hero swaps the usual
-   screenshot frame for a CSS phone mockup instead of a product photo.
-   --------------------------------------------------------------------------- */
-.noor-hero{position:relative;overflow:hidden;background:#fff;color:var(--ink);display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:95px max(5%,calc((100% - 1300px)/2)) 110px}
-.noor-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 460px at 76% 22%,#c8a84840,transparent 66%),radial-gradient(620px 400px at 6% 94%,#c8a84826,transparent 62%);pointer-events:none}
-.noor-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#a8883814 1px,transparent 1px),linear-gradient(90deg,#a8883814 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 90%);mask-image:linear-gradient(to bottom,#000,transparent 90%);pointer-events:none}
-.noor-hero>*{position:relative;z-index:1}
-.noor-hero-copy h1{color:var(--ink);font-size:clamp(36px,4.3vw,60px)}
-.noor-hero-copy h1 em{color:#a87838}
-.noor-hero-copy .eyebrow{color:#a87838}
-.noor-hero-copy>p{color:var(--muted);font-size:15px;max-width:570px}
-.noor-hero-copy .noor-name{color:#a87838;font-weight:700;font-size:14px;letter-spacing:.02em;margin:-6px 0 14px}
-.noor-outline-btn{border-color:#d5cfc4;color:var(--ink)}
-.noor-outline-btn:hover{border-color:#a87838;color:#a87838}
-.noor-hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.noor-hero-points span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:20px;background:#fff}
-.noor-hero-visual{position:relative;display:grid;place-items:center;min-width:0;padding:20px 0 44px}
-.noor-halo{position:absolute;width:min(460px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c8a8484d,transparent 68%);filter:blur(4px)}
-/* Phone mockup */
-.noor-phone{position:relative;width:min(300px,80%);padding:12px;border-radius:40px;background:linear-gradient(160deg,#2c3431,#171d1b);border:1px solid #ffffff26;box-shadow:0 45px 95px rgba(80,64,32,.32),inset 0 1px 0 #ffffff24}
-.noor-phone-screen{background:#0c100f;border-radius:28px;overflow:hidden;line-height:0}
-.noor-phone-screen img{display:block;width:100%;height:auto}
-/* Floating info chips around the phone */
-.noor-float{position:absolute;background:#fffefa;color:var(--ink);border-radius:12px;padding:12px 15px;box-shadow:0 24px 50px rgba(80,64,32,.22);border:1px solid var(--line)}
-.noor-float b{display:block;font-size:12px}
-.noor-float small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
-.noor-float-qibla{left:-6px;top:26px}
-.noor-float-jamaat{right:-6px;bottom:6px}
-.noor-float-jamaat b{color:#a87838}
-/* Facts list */
-.noor-details{padding-top:20px}
-.noor-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:38px 0 0;border-top:1px solid var(--line)}
-.noor-facts>div{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.noor-facts>div:nth-child(odd){padding-right:34px}
-.noor-facts>div:nth-child(even){padding-left:34px;border-left:1px solid var(--line)}
-.noor-facts dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#ae8918;flex:0 0 auto}
-.noor-facts dd{margin:0;font-size:14px;font-weight:600;text-align:right}
-/* Gallery of real phone screenshots — narrower than the desktop .gallery grid
-   because these are 9:19 device captures, not 16:10 windows. */
-.noor-gallery{max-width:1260px;margin:auto;padding:0 3.5% 95px}
-.noor-gallery .section-head{margin-bottom:38px}
-.noor-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
-.noor-gallery-grid figure{margin:0;min-width:0}
-.noor-shot{display:block;width:100%;max-width:320px;margin:0 auto;background:#0c100f;border:1px solid #ddd4c2;border-radius:26px;overflow:hidden;box-shadow:0 34px 70px #3d301a26}
-.noor-shot img{display:block;width:100%;height:auto}
-.noor-gallery-grid .shot-cap{text-align:center;margin:14px 0 0}
-@media(max-width:820px){.noor-gallery-grid{grid-template-columns:repeat(2,1fr);gap:22px}.noor-shot{max-width:300px}}
-@media(max-width:560px){.noor-gallery{padding:0 20px 60px}.noor-gallery-grid{grid-template-columns:1fr;gap:34px}.noor-shot{max-width:290px}}
-@media(max-width:1000px){.noor-hero{grid-template-columns:1fr;padding-top:80px;padding-bottom:85px;gap:34px}.noor-hero-visual{max-width:520px;margin:auto;width:100%}.noor-float-qibla{left:0}.noor-float-jamaat{right:0}}
-@media(max-width:900px){.noor-facts{grid-template-columns:1fr}.noor-facts>div:nth-child(odd){padding-right:0}.noor-facts>div:nth-child(even){padding-left:0;border-left:0}.noor-float{display:none}}
-@media(max-width:560px){.noor-hero{padding:58px 22px 70px}.noor-hero-copy h1{font-size:clamp(32px,8.5vw,42px)}.noor-phone{width:min(280px,86%);border-radius:34px}.noor-phone-screen{border-radius:26px}.noor-hero-visual{padding-bottom:20px}.noor-facts dd{font-size:13px}}
 
-/* ---------------------------------------------------------------------------
-   Home page — company facts, mission callout and the Noor cross-link.
-   --------------------------------------------------------------------------- */
+
+
+
+
+
 .hub-facts{background:var(--cream);border-bottom:1px solid var(--line)}
 .hub-facts-inner{max-width:1260px;margin:auto;padding:36px 3.5%;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .hub-facts-inner>div{border-left:2px solid var(--gold);padding-left:16px;min-width:0}
@@ -431,17 +375,8 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .hub-mission{margin:6px 0 0;padding:22px 26px;background:var(--cream);border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
 .hub-mission span{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#ae8918;margin-bottom:9px}
 .hub-mission p{margin:0;font-size:14px;line-height:1.75;color:var(--ink);font-weight:500}
-.hub-noor{max-width:1260px;margin:0 auto 90px;padding:34px 4%;display:flex;align-items:center;gap:34px;flex-wrap:wrap;background:linear-gradient(135deg,#f9f2df,#f5eeda);border:1px solid var(--line);border-radius:16px;color:var(--ink);position:relative;overflow:hidden}
-.hub-noor::before{content:"";position:absolute;top:-70px;right:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#c8a8484d,transparent 70%);pointer-events:none}
-.hub-noor>*{position:relative;z-index:1}
-.hub-noor-badge{flex:0 0 auto;font-size:8px;letter-spacing:.2em;font-weight:700;color:#3a2c08;background:linear-gradient(135deg,#e8c858,#d8b858);padding:9px 13px;border-radius:20px}
-.hub-noor-copy{flex:1 1 420px;min-width:0}
-.hub-noor-copy span{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#a87838;margin-bottom:8px}
-.hub-noor-copy h3{font-family:'Playfair Display',serif;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;margin:0 0 9px;color:var(--ink)}
-.hub-noor-copy p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);max-width:640px}
-.hub-noor .gold-btn{flex:0 0 auto}
-@media(max-width:900px){.hub-facts-inner{grid-template-columns:1fr 1fr;gap:24px 22px}.hub-noor{margin-bottom:70px;padding:30px 26px;gap:22px}}
-@media(max-width:560px){.hub-facts-inner{grid-template-columns:1fr;padding:30px 20px;gap:22px}.hub-noor{margin:0 20px 60px;padding:26px 22px;gap:18px}.hub-noor-copy h3{font-size:23px}}
+@media(max-width:900px){.hub-facts-inner{grid-template-columns:1fr 1fr;gap:24px 22px}}
+@media(max-width:560px){.hub-facts-inner{grid-template-columns:1fr;padding:30px 20px;gap:22px}}
 
 /* ---------------------------------------------------------------------------
    Scroll reveal. The hidden state is scoped to .reveal-ready, which ScrollReveal

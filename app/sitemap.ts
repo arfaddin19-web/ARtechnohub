@@ -60,7 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/mpos/",
     "/products/",
-    "/products/noor/",
     "/ird-approved-billing-software-nepal/",
     "/loyalty-program-software-nepal/",
     "/inventory-management-software/",

@@ -2,7 +2,7 @@
 
 > MPOS Software is a Pokhara-based software and hardware company in Nepal. It builds MPOS, a business management software suite for restaurants, hotels, spas, salons, banquets and payroll, and supplies the computers, thermal printers and POS hardware that run it. Support is provided in English and Nepali from Indramarga-10, Pokhara, Gandaki Province.
 
-MPOS covers restaurant POS and KOT, table and order management, hotel front office and folios, spa and salon appointments, banquet bookings, HR and payroll, inventory, and sales reporting. MPOS Software also develops Noor, an Islamic lifestyle app.
+MPOS covers restaurant POS and KOT, table and order management, hotel front office and folios, spa and salon appointments, banquet bookings, HR and payroll, inventory, and sales reporting.
 
 ## Products
 
@@ -12,7 +12,6 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [MPOS Spa](https://mpossoftware.com.np/products/spa/): appointments, therapists, services and packages
 - [MPOS Banquet](https://mpossoftware.com.np/products/banquet/): enquiries, bookings, packages and event billing
 - [MPOS HR & Payroll](https://mpossoftware.com.np/products/hr-payroll/): attendance, leave, salary components and payslips
-- [Noor App](https://mpossoftware.com.np/products/noor/): prayer times, mosque schedules, Qibla, halal food and the Quran
 - [All products](https://mpossoftware.com.np/products/)
 
 ## Solutions

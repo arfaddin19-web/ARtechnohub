@@ -4,16 +4,15 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Products | MPOS Restaurant & Hotel Software and Noor App',
+  title: 'Products | MPOS Restaurant & Hotel Software',
   description:
-    'Explore software from MPOS Software — MPOS restaurant management software, MPOS hotel management software, and Noor App for prayer times, Qibla and mosques in Nepal.',
+    'Explore software from MPOS Software — MPOS restaurant management software, MPOS hotel management software and the full MPOS suite for businesses in Nepal.',
   alternates: { canonical: '/products/' },
 };
 
 const products = [
   ['masterpos', 'MPOS Restaurant Management Software', 'Restaurant Management', 'Complete POS and restaurant operations from tables and KOT to billing, inventory and reports.'],
   ['hotel', 'MPOS Hotel Management Software', 'Hotel Management', 'Front office, reservations, rooms, guests, billing, housekeeping and connected operations.'],
-  ['noor', 'Noor App — A Complete Muslim Companion', 'Islamic Lifestyle & Community App', 'Accurate prayer times, mosque Jamaat schedules, Qibla direction, nearby mosques, halal food, the Holy Quran and mosque notices — one app for everyday faith.'],
 ];
 
 export default function Products() {
@@ -31,8 +30,7 @@ export default function Products() {
           <p>
             Choose the solution that matches your business or your community.
             Explore MPOS restaurant POS and hotel management software for practical
-            business operations in Nepal, or the Noor App for everyday Islamic
-            practice.
+            business operations in Nepal.
           </p>
         </section>
         <section className="all-products">

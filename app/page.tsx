@@ -8,12 +8,12 @@ import Testimonials from './components/Testimonials';
 
 const TITLE = 'MPOS Software — Software, Hardware & Technology in Pokhara, Nepal';
 const DESC =
-  'MPOS Software is a Pokhara-based technology company. We build MPOS business management software and the Noor App, and supply the PCs, thermal printers and POS hardware that run it.';
+  'MPOS Software is a Pokhara-based technology company. We build MPOS business management software and supply the PCs, thermal printers and POS hardware that run it.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  keywords: ['MPOS Software', 'MPOS Software Nepal', 'technology company Pokhara', 'business software Nepal', 'business hardware Nepal', 'POS software Nepal', 'thermal printer Nepal', 'MPOS software', 'Noor App'],
+  keywords: ['MPOS Software', 'MPOS Software Nepal', 'technology company Pokhara', 'business software Nepal', 'business hardware Nepal', 'POS software Nepal', 'thermal printer Nepal', 'MPOS software'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -42,12 +42,12 @@ const STRIP = [
 const FACTS: [string, string, string][] = [
   ['Base', 'Pokhara, Nepal', 'Indramarga-10, Gandaki Province 33700'],
   ['Led by', 'Mohammad Arfad Din', 'Founder — accountable for the whole system'],
-  ['Software', 'Six products', 'The MPOS suite, plus the Noor App'],
+  ['Software', 'Five products', 'The MPOS suite'],
   ['Support', 'English & Nepali', 'In person or over the phone, after handover'],
 ];
 
 const VALUES = [
-  ['Built in-house', 'MPOS and Noor are developed by our own team, not resold under another name.'],
+  ['Built in-house', 'MPOS is developed by our own team, not resold under another name.'],
   ['Local support', 'Setup, training and help from Pokhara, for businesses across Nepal.'],
   ['One accountable team', 'Software and hardware come from the same people.'],
   ['Bilingual service', 'Support in English and Nepali, in person or over the phone.'],
@@ -57,7 +57,7 @@ const SERVICES = [
   {
     num: '01',
     title: 'Software development',
-    body: 'We design and build MPOS, our business management software for restaurants, hotels, spas, salons, banquets and payroll — and Noor, our Islamic lifestyle app. Clear screens, fast workflows and records that stay reliable.',
+    body: 'We design and build MPOS, our business management software for restaurants, hotels, spas, salons, banquets and payroll. Clear screens, fast workflows and records that stay reliable.',
     href: '/mpos',
     cta: 'Explore MPOS',
     icon: (
@@ -340,20 +340,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="hub-noor" data-reveal>
-          <div className="hub-noor-badge">MOBILE APP</div>
-          <div className="hub-noor-copy">
-            <span>ALSO FROM MPOS SOFTWARE</span>
-            <h3>Noor — A Complete Muslim Companion</h3>
-            <p>
-              Prayer times, mosque Jamaat schedules, Qibla direction, nearby mosques,
-              halal food and the Holy Quran, brought together in one Islamic
-              lifestyle app.
-            </p>
-          </div>
-          <Link className="gold-btn" href="/products/noor">Explore Noor App <span>→</span></Link>
-        </section>
-
         <section className="company-modules" data-reveal>
           <div className="section-head">
             <div>
@@ -385,7 +371,7 @@ export default function Home() {
               installation instead of during your busiest hour.
             </p>
             <div className="why-grid" data-reveal-group>
-              <div><strong>01</strong><b>Software we build</b><small>MPOS and Noor are developed in-house, not resold.</small></div>
+              <div><strong>01</strong><b>Software we build</b><small>MPOS is developed in-house, not resold.</small></div>
               <div><strong>02</strong><b>Hardware we supply</b><small>Printers, terminals and peripherals tested with MPOS.</small></div>
               <div><strong>03</strong><b>Local implementation</b><small>Setup, training and support in Pokhara and across Nepal.</small></div>
               <div><strong>04</strong><b>One point of contact</b><small>Software and hardware issues go to the same team.</small></div>

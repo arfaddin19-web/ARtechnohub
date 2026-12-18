@@ -33,7 +33,7 @@ const GROUPS: Group[] = [
       },
       {
         q: 'Who is MPOS Software?',
-        a: 'MPOS Software is a software and hardware company based at Indramarga-10, Pokhara 33700, Gandaki Province, Nepal. We build MPOS and the Noor app in-house and supply the computers, thermal printers and POS peripherals the software runs on.',
+        a: 'MPOS Software is a software and hardware company based at Indramarga-10, Pokhara 33700, Gandaki Province, Nepal. We build MPOS in-house and supply the computers, thermal printers and POS peripherals the software runs on.',
       },
       {
         q: 'Do you build the software yourselves or resell it?',
