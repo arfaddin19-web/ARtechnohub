@@ -300,6 +300,19 @@ export default function PosSoftwareGandaki() {
             </Link>
             .
           </p>
+          <div style={{ marginTop: 22, maxWidth: 760, fontSize: 13, lineHeight: 1.9, color: 'var(--muted)' }}>
+            <b style={{ color: 'var(--ink)', fontSize: 12, letterSpacing: '.12em', textTransform: 'uppercase' }}>
+              Local guides
+            </b>
+            <br />
+            <Link href="/blog/pos-software-gorkha/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Gorkha</Link>{' '}
+            &middot;{' '}
+            <Link href="/blog/pos-software-baglung/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Baglung</Link>{' '}
+            &middot;{' '}
+            <Link href="/blog/pos-software-syangja/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Syangja</Link>{' '}
+            &middot;{' '}
+            <Link href="/blog/lodge-billing-software-nepal/" style={{ color: 'var(--gold)', fontWeight: 700 }}>Lodge billing software</Link>
+          </div>
         </section>
 
         <section className="showcase section">
