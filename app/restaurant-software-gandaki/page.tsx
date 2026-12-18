@@ -257,7 +257,12 @@ export default function RestaurantSoftwareGandaki() {
           </div>
           <p style={{ marginTop: 28, maxWidth: 760 }}>
             We also support businesses in other parts of Gandaki Province and across Nepal, including
-            Gorkha and the wider Kaski area, through remote setup and support.
+            Gorkha and the wider Kaski area, through remote setup and support. For shops, retail and
+            every non-restaurant business type, see the{' '}
+            <Link href="/pos-software-gandaki/" style={{ color: 'var(--gold)', fontWeight: 700 }}>
+              POS &amp; billing software page for Gandaki Province
+            </Link>
+            .
           </p>
         </section>
 

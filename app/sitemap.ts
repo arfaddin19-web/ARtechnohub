@@ -12,6 +12,7 @@ const BASE_URL = "https://mpossoftware.com.np";
  *  signal stays meaningful to search engines. */
 const LAST_TOUCHED: Record<string, string> = {
   "/pos-software-nepal/": "2026-12-10",
+  "/pos-software-gandaki/": "2026-12-18",
   "/billing-software-nepal/": "2026-12-10",
   "/spa-salon-software/": "2026-12-10",
   "/hotel-pos-software/": "2026-12-10",
@@ -36,6 +37,8 @@ const PRIORITY_OVERRIDES: Record<string, number> = {
   "/mpos/": 0.95,
   "/ird-approved-billing-software-nepal/": 0.85,
   "/loyalty-program-software-nepal/": 0.85,
+  "/pos-software-gandaki/": 0.85,
+  "/restaurant-software-gandaki/": 0.8,
 };
 
 function priorityFor(
@@ -70,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/restaurant-pos-software/",
     "/restaurant-management-software-pokhara/",
     "/restaurant-software-gandaki/",
+    "/pos-software-gandaki/",
     "/products/masterpos/",
     "/products/hotel/",
     "/products/spa/",

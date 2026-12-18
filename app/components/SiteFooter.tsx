@@ -20,6 +20,7 @@ const HARDWARE = [
 const SOLUTIONS = [
   ['/features/', 'All Features'],
   ['/use-cases/', 'By Business Type'],
+  ['/pos-software-gandaki/', 'Gandaki Province'],
   ['/customers/', 'Customers'],
   ['/faq/', 'FAQ'],
   ['/ird-approved-billing-software-nepal/', 'IRD Billing Guide'],
