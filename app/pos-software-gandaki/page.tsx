@@ -311,6 +311,10 @@ export default function PosSoftwareGandaki() {
             &middot;{' '}
             <Link href="/blog/pos-software-syangja/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Syangja</Link>{' '}
             &middot;{' '}
+            <Link href="/blog/pos-software-besisahar/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Besisahar</Link>{' '}
+            &middot;{' '}
+            <Link href="/blog/pos-software-damauli/" style={{ color: 'var(--gold)', fontWeight: 700 }}>POS software in Damauli</Link>{' '}
+            &middot;{' '}
             <Link href="/blog/lodge-billing-software-nepal/" style={{ color: 'var(--gold)', fontWeight: 700 }}>Lodge billing software</Link>
           </div>
         </section>

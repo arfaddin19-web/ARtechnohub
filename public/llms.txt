@@ -82,6 +82,10 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [POS software in Baglung](https://mpossoftware.com.np/blog/pos-software-baglung/)
 - [POS software in Syangja (Waling & Galyang)](https://mpossoftware.com.np/blog/pos-software-syangja/)
 - [Billing software for lodges and trekking businesses](https://mpossoftware.com.np/blog/lodge-billing-software-nepal/)
+- [POS software in Besisahar (Lamjung)](https://mpossoftware.com.np/blog/pos-software-besisahar/)
+- [POS software in Damauli (Tanahun)](https://mpossoftware.com.np/blog/pos-software-damauli/)
+- [Pharmacy POS software in Nepal](https://mpossoftware.com.np/blog/pharmacy-pos-software-nepal/)
+- [Hardware store billing software in Nepal](https://mpossoftware.com.np/blog/hardware-store-billing-software/)
 
 ## Company
 
