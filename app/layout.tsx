@@ -78,6 +78,14 @@ export default function RootLayout({children}:{children:React.ReactNode}){
             url: "https://mpossoftware.com.np",
             logo: "https://mpossoftware.com.np/logo-mpos-square.png",
             image: "https://mpossoftware.com.np/og-image.png",
+            // Entity linking: tells Google the website, Facebook page and
+            // Instagram are ONE business, which is what triggers the knowledge
+            // panel on brand searches ("mpos software").
+            sameAs: [
+              "https://www.facebook.com/p/MPOS-Software-61596647270985/",
+              "https://www.facebook.com/profile.php?id=61596647270985",
+              "https://www.instagram.com/mposnepal/",
+            ],
             address: {
               "@type": "PostalAddress",
               streetAddress: "Indramarga-10",
