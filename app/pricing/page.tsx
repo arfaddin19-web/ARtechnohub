@@ -4,9 +4,185 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Pricing — MPOS Business Management Software',
-  description: 'MPOS pricing depends on modules, users, terminals, deployment and support. Request a clear quote for restaurant, hotel, spa, banquet or HR management software.',
+  title: 'Pricing — MPOS from Rs 30,000 First Year | MPOS',
+  description:
+    'Transparent MPOS pricing: Full Module Rs 30,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Local or cloud at the same price. 9% off during Poush 2083.',
   alternates: { canonical: '/pricing/' },
 };
-const plans=[['Essential','For smaller operations getting started','Core business workflows','Contact for pricing'],['Professional','For growing businesses with more operational needs','Advanced workflows + integrations','Contact for pricing'],['Enterprise','For groups, multi-outlet and custom deployments','Custom configuration, rollout and support','Talk to us']];
-export default function Pricing(){return <><SiteHeader/><main><section className="pricing-head"><div className="eyebrow">PRICING</div><h1>Choose the setup<br/><em>that fits your business.</em></h1><p>MPOS pricing can depend on modules, users, terminals, deployment and support requirements. We'll give you a clear quote after understanding your operation.</p></section><section className="plans">{plans.map(([name,desc,feature,price])=><article key={name}><span className="eyebrow">MPOS {name.toUpperCase()}</span><h2>{name}</h2><p>{desc}</p><hr/><b>Includes</b><span>✓ {feature}</span><strong>{price}</strong><Link className="outline-btn" href="/contact">Get a Quote →</Link></article>)}</section><section className="pricing-note"><b>Need HR & Payroll only?</b><span>MPOS HR & Payroll can also be deployed as a standalone product.</span><Link href="/products/hr-payroll">Explore HR & Payroll →</Link></section></main><SiteFooter/></>}
+
+type Pkg = {
+  name: string;
+  desc: string;
+  first: string;
+  renew: string;
+  promo: string;
+  features: string[];
+  cta: string;
+  href: string;
+};
+
+const PACKAGES: Pkg[] = [
+  {
+    name: 'Full Module',
+    desc: 'The complete MPOS platform for one business — from billing to payroll.',
+    first: 'Rs 30,000',
+    renew: 'then Rs 15,000 / year',
+    promo: 'Poush 2083: Rs 27,300 — 9% off',
+    features: [
+      'Billing & POS, orders, tables and KOT',
+      'Inventory, purchasing and stock control',
+      'Accounts, VAT reporting and payroll',
+      'Restaurant, hotel, spa, banquet and retail modules',
+      'Local or cloud deployment — same price',
+      'Daily sales and business reports',
+      'Multi-counter and staff controls',
+    ],
+    cta: 'Request a Demo',
+    href: '/contact',
+  },
+  {
+    name: 'Full + E-commerce',
+    desc: 'Everything in Full Module, connected to your own online store.',
+    first: 'Rs 40,000',
+    renew: 'then Rs 20,000 / year',
+    promo: 'Poush 2083: Rs 36,400 — 9% off',
+    features: [
+      'Everything in MPOS Full Module',
+      'E-commerce integration with your online store',
+      'Online orders flow into the same billing and stock',
+      'One catalog — shop and counter always agree',
+      'Local or cloud deployment — same price',
+      'Daily sales and business reports',
+    ],
+    cta: 'Request a Demo',
+    href: '/contact',
+  },
+  {
+    name: 'Custom Software',
+    desc: 'Built to your requirement when the standard packages do not fit.',
+    first: 'Custom quote',
+    renew: 'priced on scope and requirement',
+    promo: 'Discount available on request',
+    features: [
+      'Designed around your exact workflow',
+      'Scope agreed before any quote',
+      'For groups, multi-outlet and special integrations',
+      'Written quotation after requirement analysis',
+      'One accountable team from build to support',
+    ],
+    cta: 'Talk to Us',
+    href: '/contact',
+  },
+];
+
+const FAQ = [
+  {
+    q: 'What is the difference between the first year and the annual renewal?',
+    a: 'The first year is the initial license for your package: Rs 30,000 for MPOS Full Module or Rs 40,000 for Full + E-commerce. From the second year, the renewal is Rs 15,000 or Rs 20,000 per year respectively.',
+  },
+  {
+    q: 'Is local deployment more expensive than cloud?',
+    a: 'No. Both packages are the same price whether you run MPOS on your own local network or in the cloud.',
+  },
+  {
+    q: 'Is hardware included in the price?',
+    a: 'The price covers the software. Hardware — POS terminals, computers, thermal printers and scanners — is quoted separately, and we supply, install and test it together with the software so there is one team responsible.',
+  },
+  {
+    q: 'Is there a discount right now?',
+    a: 'Yes. During Poush 2083 (16 December 2026 – 14 January 2027) the first-year price of both packages is 9% off: Rs 27,300 for Full Module and Rs 36,400 for Full + E-commerce. The discount is applied when you sign up within the offer period.',
+  },
+  {
+    q: 'What if our requirements do not fit these packages?',
+    a: 'Choose the Custom Software option. We agree the scope with you first, then issue a written quote based on your actual requirement — no vague estimates.',
+  },
+  {
+    q: 'Can I buy only HR & Payroll?',
+    a: 'Yes. MPOS HR & Payroll can be deployed as a standalone product. See the note below the packages or contact us for its price.',
+  },
+];
+
+const FAQ_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+export default function Pricing() {
+  return (
+    <>
+      <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(FAQ_LD)}</script>
+      <div className="promo-bar">
+        POUSH 2083 OFFER — 9% OFF THE FIRST YEAR ON BOTH PACKAGES
+        <small>16 December 2026 – 14 January 2027 · Rs 27,300 and Rs 36,400</small>
+      </div>
+      <SiteHeader />
+      <main>
+        <section className="pricing-head">
+          <div className="eyebrow">PRICING</div>
+          <h1>
+            Clear prices.
+            <br />
+            <em>No surprises.</em>
+          </h1>
+          <p>
+            MPOS Full Module is <b>Rs 30,000 first year</b> and Full + E-commerce is{' '}
+            <b>Rs 40,000 first year</b> — with annual renewals of Rs 15,000 and Rs 20,000.
+            Local or cloud deployment costs the same. Hardware is quoted separately.
+          </p>
+        </section>
+
+        <section className="plans">
+          {PACKAGES.map((p) => (
+            <article key={p.name}>
+              <span className="eyebrow">MPOS {p.name.toUpperCase()}</span>
+              <h2>{p.name}</h2>
+              <p>{p.desc}</p>
+              <hr />
+              <div className="plan-price">
+                <span className="plan-first">
+                  {p.first} <i>{p.first.startsWith('Rs') ? 'first year' : ''}</i>
+                </span>
+                <span className="plan-renew">{p.renew}</span>
+                <span className="plan-promo">{p.promo}</span>
+              </div>
+              <b>Includes</b>
+              <div className="plan-features">
+                {p.features.map((f) => (
+                  <span key={f}>{f}</span>
+                ))}
+              </div>
+              <Link className="outline-btn" href={p.href}>
+                {p.cta} →
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        <section className="faq-section">
+          <div className="eyebrow">PRICING FAQ</div>
+          <h2>
+            Pricing questions,
+            <br />
+            <em>answered.</em>
+          </h2>
+          <div className="faq-grid">
+            {FAQ.map((f) => (
+              <div className="faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="pricing-note">
+          <b>Need HR &amp; Payroll only?</b>
+          <span>MPOS HR &amp; Payroll can also be deployed as a standalone product.</span>
+          <Link href="/products/hr-payroll">Explore HR &amp; Payroll →</Link>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

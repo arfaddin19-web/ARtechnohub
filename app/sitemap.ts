@@ -27,6 +27,7 @@ const LAST_TOUCHED: Record<string, string> = {
   "/use-cases/": "2026-12-10",
   "/faq/": "2026-12-11",
   "/customers/": "2026-12-11",
+  "/pricing/": "2026-12-18",
 };
 
 /** Routes whose priority differs from the default. A lookup rather than the
