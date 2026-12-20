@@ -60,6 +60,11 @@ export default function RootLayout({children}:{children:React.ReactNode}){
       <head>
         {/* viewport + theme-color come from the `viewport` export above;
             declaring them here too emitted both tags twice on every page. */}
+        {/* Order matters: the .ico is the generic fallback (browsers and
+            Google's crawler both probe /favicon.ico), while the declared PNGs
+            after it are what a search result thumbnail actually picks — Google
+            wants >=48px in a declared size, so icon-64 must stay here. */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
