@@ -5,6 +5,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import ScrollReveal from './components/ScrollReveal';
 import Testimonials from './components/Testimonials';
+import PosDemo from './components/PosDemo';
 
 const TITLE = 'MPOS Software — Software, Hardware & Technology in Pokhara, Nepal';
 const DESC =
@@ -173,26 +174,11 @@ export default function Home() {
               </div>
             </div>
             <div className="hub-hero-visual">
-              <div className="hub-hero-frame">
-                <div className="hub-hero-frame-bar">
-                  <i /><i /><i />
-                  <span>MPOS &middot; Business Dashboard</span>
-                </div>
-                <Image
-                  src="/product/dashboard.webp"
-                  alt="MPOS business dashboard showing sales, orders and performance"
-                  width={1400}
-                  height={875}
-                  priority
-                />
+              <div className="hub-hero-badge">
+                <i aria-hidden="true" />
+                Interactive &middot; try it yourself
               </div>
-              <div className="hub-hero-logo-card">
-                <Image src="/logo-mpos.png" alt="MPOS Software logo" width={256} height={228} />
-                <div>
-                  <small>THE COMPANY</small>
-                  <strong>Software &amp; hardware<br />for better business.</strong>
-                </div>
-              </div>
+              <PosDemo />
               <div className="hub-hero-chip">Based in Pokhara &middot; Serving Nepal</div>
             </div>
           </div>

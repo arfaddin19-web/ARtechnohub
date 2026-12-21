@@ -103,7 +103,7 @@ export default function Contact() {
               <span>02 — We recommend the right MPOS product</span>
               <span>03 — We arrange a personalized demo</span>
             </div>
-            <p className="form-direct">
+            <div className="form-direct">
               Prefer to write directly? <a href={'mailto:' + EMAIL}>{EMAIL}</a>
               <br />
               Call or WhatsApp <a href="tel:+9779869093168">+977 9869093168</a>
@@ -111,7 +111,7 @@ export default function Contact() {
               <span className="addr">
                 <address>Indramarga-10, Pokhara 33700, Nepal</address>
               </span>
-            </p>
+            </div>
           </div>
           <ContactForm />
         </section>

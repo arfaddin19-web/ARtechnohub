@@ -25,6 +25,7 @@ title: HOME_TITLE,
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import Testimonials from '../components/Testimonials';
+import PosDemo from '../components/PosDemo';
 import { HARDWARE as hardware } from '../hardware/data';
 
 const products = [
@@ -47,6 +48,16 @@ export default function MposHome(){
   <SiteHeader/>
   <main>
 <section className="hero"><div className="hero-copy"><div className="eyebrow">RESTAURANT MANAGEMENT SOFTWARE &amp; POS</div><h1>Restaurant management software<br/><em>for Pokhara businesses.</em></h1><p>MPOS is built restaurant-first. It brings orders, tables, KOT, billing, inventory and reports into one connected system for restaurants, cafés and bars &mdash; and the same platform also powers hotels, spas, banquets and payroll.</p><div className="actions"><Link className="gold-btn" href="/products">Explore Products <span>→</span></Link><Link className="outline-btn" href="/contact">Book a Free Demo</Link></div><div className="trust"><span>✓ Local implementation</span><span>✓ Desktop & mobile</span><span>✓ Built to scale</span></div></div><div className="hero-shot"><div className="shot-win"><div className="shot-bar"><i/><i/><i/><span>MasterPOS &middot; Table Floor</span></div><Image src="/product/pos-tables.webp" alt="MasterPOS table floor screen showing every table with its order state and running total" width={1400} height={875} priority/></div><div className="shot-chip"><small>LIVE PRODUCT SCREEN</small><strong>Table floor, order status &amp; billing in one view</strong></div></div></section>
+   <section className="section pos-showcase" data-reveal>
+    <div className="section-head">
+     <div>
+      <div className="eyebrow">TRY IT YOURSELF</div>
+      <h2>Take an order.<br/><em>Print the bill.</em></h2>
+     </div>
+     <p>A working miniature of the MPOS restaurant terminal — the same table floor, order entry, KOT and billing flow your team would use on a busy night. Pick a table, tap an item onto the ticket, watch the VAT total update, then print the bill.</p>
+    </div>
+    <div className="pos-showcase-frame"><PosDemo /></div>
+   </section>
    <section className="about-band"><div className="about-band-copy"><div className="eyebrow">START WITH RESTAURANTS</div><h2><Link href="/restaurant-management-software-pokhara/">Restaurant Software in Pokhara</Link></h2><p>MPOS is built restaurant-first. Running a restaurant, café or bar in Pokhara? It covers POS billing, KOT kitchen workflow, table management, inventory and sales reports. We support businesses across Pokhara, the wider Gandaki Province, and all of Nepal.</p><div className="actions"><Link className="gold-btn" href="/restaurant-management-software-pokhara/">Restaurant Software Pokhara <span>→</span></Link><Link className="outline-btn" href="/restaurant-software-gandaki/">Gandaki &amp; nearby cities</Link><Link className="outline-btn" href="/restaurant-pos-software/">Restaurant POS Nepal</Link></div></div><div className="about-band-shot"><figure><div className="shot-win"><div className="shot-bar"><i/><i/><i/><span>MPOS &middot; Order Entry</span></div><Image src="/product/pos-order.webp" alt="MPOS restaurant order entry screen — restaurant management software in Pokhara" width={1400} height={875} loading="lazy"/></div><figcaption className="shot-cap">Restaurant orders, billing and KOT in one system</figcaption></figure></div></section>
    <section className="intro section" id="software"><div><div className="eyebrow">THE WIDER MPOS SUITE</div><h2>One foundation.<br/><em>Every operation.</em></h2></div><p>Beyond restaurants, the same MPOS platform powers hotels, spas and salons, banquets and events, HR and payroll, and inventory. Billing, reports, staff and stock work together instead of living in separate systems.</p></section>
    <section id="industries" className="industry-grid">{industries.map(([title,desc,slug,img])=><Link className="industry" href={`/products/${slug}`} key={slug}><div style={{backgroundImage:`url(${img})`}}></div><article><span>MPOS SOLUTION</span><h3>{title}</h3><p>{desc}</p><b>Explore solution →</b></article></Link>)}</section>

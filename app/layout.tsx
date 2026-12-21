@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import MobileCta from "./components/MobileCta";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mpossoftware.com.np"),
@@ -198,7 +199,10 @@ export default function RootLayout({children}:{children:React.ReactNode}){
           })}
         </script>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MobileCta />
+      </body>
     </html>
   );
 }

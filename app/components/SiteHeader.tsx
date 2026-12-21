@@ -26,9 +26,46 @@ const PRODUCT_LINKS: { href: string; label: string }[] = [
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [stuck, setStuck] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  /* Two cheap scroll signals for the header: how far down the document we
+     are (the hairline bar under the nav) and whether we have left the top
+     (a shadow, so the bar reads as floating over the page). Both are read in
+     one rAF-throttled handler so a scroll never schedules more than one pass. */
+  useEffect(() => {
+    let ticking = false;
+    const read = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      setStuck(window.scrollY > 8);
+      setProgress(ratio);
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  // Written straight to the style attribute rather than through state, so the
+  // bar tracks the finger without waiting on a React render.
+  useEffect(() => {
+    if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
+  }, [progress]);
 
   // The panel covers the page, so the page behind it must not scroll.
   useEffect(() => {
@@ -74,7 +111,8 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="nav">
+    <header className="nav" data-stuck={stuck || undefined}>
+      <div className="nav-progress" ref={barRef} aria-hidden="true" />
       <div className="nav-inner">
         <Link className="brand" href="/" onClick={closeAll}>
           <Image
