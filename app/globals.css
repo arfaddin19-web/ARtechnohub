@@ -1232,3 +1232,99 @@ p{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){
   .mobile-cta{transition:none}
 }
+
+/* ---------- everything included (homepage) ------------------------------ */
+
+.included>.section-head{border-top:1px solid var(--line);padding-top:34px}
+.included-intro{font-size:14px;max-width:440px;margin:0}
+
+.included-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;margin-top:46px;
+}
+.included-grid article{
+  position:relative;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:26px 24px 28px;
+  transition:transform .3s var(--ease-out),box-shadow .3s ease,border-color .3s ease;
+}
+.included-grid article::before{
+  content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--emerald),var(--champagne));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-out);
+}
+.included-grid article:hover{
+  transform:translateY(-6px);
+  box-shadow:0 26px 50px rgba(80,64,32,.13);
+  border-color:rgba(12,74,56,.35);
+}
+.included-grid article:hover::before{transform:scaleX(1)}
+.included-icon{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
+  background:#f1f7f4;color:var(--emerald);margin-bottom:16px;
+}
+.included-icon svg{width:22px;height:22px}
+.included-grid article>small{
+  display:block;font-size:9px;letter-spacing:.19em;text-transform:uppercase;
+  font-weight:800;color:var(--emerald);margin-bottom:8px;
+}
+.included-grid h3{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:500;
+  letter-spacing:-.02em;margin:0 0 10px;color:var(--ink);
+}
+.included-grid p{font-size:13px;line-height:1.72;margin:0}
+
+.included-more{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:26px}
+.included-more>span{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:800;color:var(--emerald);margin-right:5px;
+}
+.included-more ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.included-more li{
+  font-size:11.5px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);background:#fff;
+  padding:7px 13px;border-radius:999px;
+}
+
+.included-price{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;
+  margin-top:18px;padding:42px 46px;border-radius:22px;
+  background:linear-gradient(135deg,#0f5a44,#06301f);color:#f7f2e4;
+  box-shadow:0 34px 64px rgba(10,61,45,.3);
+}
+.included-price::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(65% 115% at 92% -12%,rgba(236,217,181,.24),transparent 70%);
+}
+.included-price-num,.included-price-list{position:relative;z-index:1}
+.included-price-num>span{
+  display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:800;color:var(--champagne);
+}
+.included-price-num b{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:clamp(46px,6vw,74px);font-weight:600;line-height:1;
+  letter-spacing:-.03em;margin:14px 0 10px;color:#fff;
+}
+.included-price-num small{display:block;font-size:12.5px;color:#a9c6b9}
+.included-price-list p{margin:0;color:#cfe0d8;font-size:14.5px;line-height:1.75}
+.included-price .actions{margin-top:24px}
+.included-price .outline-btn{border-color:rgba(236,217,181,.55);color:var(--champagne)}
+.included-price .outline-btn:hover{background:var(--champagne);border-color:var(--champagne);color:var(--emerald)}
+
+@media(max-width:1100px){
+  .included-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .included-intro{max-width:none}
+  .included-price{grid-template-columns:1fr;gap:26px;padding:34px 30px}
+}
+@media(max-width:640px){
+  .included-grid{grid-template-columns:1fr;margin-top:34px}
+  .included-price{padding:28px 22px;border-radius:18px}
+  .included-price-num b{font-size:clamp(40px,13vw,56px);margin:10px 0 8px}
+  .included-price .actions{flex-direction:column;align-items:stretch}
+  .included-price .actions a{width:100%}
+}

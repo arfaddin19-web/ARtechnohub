@@ -143,6 +143,92 @@ const STEPS = [
   ['04', 'Support that continues', 'Updates, backups, troubleshooting and new hardware when you need it.'],
 ];
 
+/* Capabilities that ship in the running product today — each one confirmed
+   against MASTERPOS_REFERENCE.md before it was written here. The point of the
+   section is that workforce and kitchen sit inside the same licence as billing,
+   which is what the price panel underneath states. */
+const INCLUDED: { module: string; title: string; body: string; icon: React.ReactNode }[] = [
+  {
+    module: 'Workforce',
+    title: 'Self attendance',
+    body: 'Staff check in from their own device instead of signing a register. The manager reviews the month, corrects what needs correcting, then finalizes — payroll reads from that record.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+        <path d="M9 15l2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    module: 'Workforce',
+    title: 'Leave requests',
+    body: 'Leave is raised in the system, approved or rejected by the manager and kept on the record. Approved paid leave reaches the salary calculation without anyone re-typing it.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.2 1.9" />
+      </svg>
+    ),
+  },
+  {
+    module: 'Workforce',
+    title: 'Advance record',
+    body: 'Advances are recorded with how they are recovered, reported on their own, and deducted transparently during the payroll run — visible to the staff member, not buried in a notebook.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+        <circle cx="12" cy="12" r="2.6" />
+        <path d="M6.5 12h.01M17.5 12h.01" />
+      </svg>
+    ),
+  },
+  {
+    module: 'Workforce',
+    title: 'Integrated payroll',
+    body: 'Attendance plus salary structure becomes calculate, review, approve, pay, payslips and bank export — inside the same system that took the order and printed the bill.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M9 15l2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    module: 'Kitchen',
+    title: 'Kitchen display',
+    body: 'Tickets land on the kitchen screen the moment the floor sends them. The kitchen marks each item prepared, and that prepared record is kept against the staff member who did it.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+        <path d="M8.5 10.5l2.2 2.2L15.5 8" />
+      </svg>
+    ),
+  },
+  {
+    module: 'Floor',
+    title: 'Service record',
+    body: 'The waiter marks the item served, so one order line answers both questions a manager actually asks: who prepared it, and who brought it to the table.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 12h3.5l2.2-6.5L12.8 19l2.6-7H21" />
+      </svg>
+    ),
+  },
+];
+
+/* Also inside MPOS Full Module — taken straight from the pricing page's
+   feature list so the two pages never disagree. */
+const ALSO = [
+  'Billing, orders & KOT',
+  'Inventory & purchasing',
+  'Accounts & VAT reporting',
+  'Daily sales reports',
+  'Restaurant, hotel, spa, banquet & retail',
+  'Multi-counter & staff controls',
+];
+
 export default function Home() {
   return (
     <>
@@ -346,6 +432,59 @@ export default function Home() {
                 <span>Explore →</span>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section className="section included" data-reveal>
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">WHAT ONE LICENCE INCLUDES</div>
+              <h2>Every module.<br /><em>One price.</em></h2>
+            </div>
+            <p className="included-intro">
+              Billing, inventory, VAT and reporting were already in MPOS. Attendance,
+              leave, advances, payroll and the kitchen display are in that same licence —
+              not a second product you buy and reconcile against the first.
+            </p>
+          </div>
+
+          <div className="included-grid" data-reveal-group>
+            {INCLUDED.map((f) => (
+              <article key={f.title}>
+                <span className="included-icon">{f.icon}</span>
+                <small>{f.module}</small>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="included-more">
+            <span>Also in the same licence</span>
+            <ul>
+              {ALSO.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="included-price" data-reveal>
+            <div className="included-price-num">
+              <span>MPOS Full Module &middot; first year</span>
+              <b>Rs 30,000</b>
+              <small>then Rs 15,000 / year &middot; local or cloud, same price</small>
+            </div>
+            <div className="included-price-list">
+              <p>
+                That number covers everything above, plus billing and KOT, inventory and
+                purchasing, accounts and VAT reporting, and daily sales reports. One
+                licence, one team, one support call.
+              </p>
+              <div className="actions">
+                <Link className="gold-btn" href="/pricing">See full pricing <span>→</span></Link>
+                <Link className="outline-btn" href="/contact">Request a Demo</Link>
+              </div>
+            </div>
           </div>
         </section>
 
