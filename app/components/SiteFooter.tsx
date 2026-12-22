@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { PRODUCT_LIST } from '../products/data';
 
-const PRODUCTS = [
-  ['/products/masterpos/', 'MPOS Restaurant'],
-  ['/products/hotel/', 'MPOS Hotel'],
-];
+const PRODUCTS: [string, string][] = PRODUCT_LIST.map((p) => [
+  `/products/${p.slug}/`,
+  p.shortName,
+]);
 
 const HARDWARE = [
   ['/hardware/pc/', 'PCs & Computers'],

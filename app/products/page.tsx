@@ -2,22 +2,45 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import { PRODUCT_LIST } from './data';
 
 export const metadata: Metadata = {
-  title: 'Products | MPOS Restaurant & Hotel Software',
+  title: 'Products | MPOS Restaurant, Hotel, Spa, Banquet & Retail Software',
   description:
-    'Explore software from MPOS Software — MPOS restaurant management software, MPOS hotel management software and the full MPOS suite for businesses in Nepal.',
+    'Explore software from MPOS Software — MPOS restaurant management software, hotel management software, spa and salon software, banquet and event software, retail and general store software, and HR & payroll software for businesses in Nepal.',
+  keywords: [
+    'mpos products',
+    'restaurant management software nepal',
+    'hotel management software nepal',
+    'spa salon software',
+    'banquet management software',
+    'retail billing software nepal',
+    'hr payroll software nepal',
+  ],
   alternates: { canonical: '/products/' },
 };
 
-const products = [
-  ['masterpos', 'MPOS Restaurant Management Software', 'Restaurant Management', 'Complete POS and restaurant operations from tables and KOT to billing, inventory and reports.'],
-  ['hotel', 'MPOS Hotel Management Software', 'Hotel Management', 'Front office, reservations, rooms, guests, billing, housekeeping and connected operations.'],
-];
+const BASE = 'https://mpossoftware.com.np/products/';
+
+/* The list comes from ./data — the same record /products/[slug] renders from —
+   so a product added there appears here, in the header, in the footer and on
+   the homepage without anyone editing four arrays. */
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'MPOS products',
+  itemListElement: PRODUCT_LIST.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    url: BASE + p.slug + '/',
+  })),
+};
 
 export default function Products() {
   return (
     <>
+      <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(listLd)}</script>
       <SiteHeader />
       <main>
         <section className="product-hero">
@@ -28,19 +51,19 @@ export default function Products() {
             <em>for real operations.</em>
           </h1>
           <p>
-            Choose the solution that matches your business or your community.
-            Explore MPOS restaurant POS and hotel management software for practical
+            Choose the solution that matches your business or your community. Explore MPOS
+            restaurant, hotel, spa, banquet, retail and payroll software for practical
             business operations in Nepal.
           </p>
         </section>
         <section className="all-products">
-          {products.map(([slug, name, tag, desc], i) => (
-            <Link className="big-product" href={`/products/${slug}`} key={slug}>
-              <div className="number">0{i + 1}</div>
+          {PRODUCT_LIST.map((p, i) => (
+            <Link className="big-product" href={`/products/${p.slug}/`} key={p.slug}>
+              <div className="number">{String(i + 1).padStart(2, '0')}</div>
               <div>
-                <span>{tag}</span>
-                <h2>{name}</h2>
-                <p>{desc}</p>
+                <span>{p.short}</span>
+                <h2>{p.name}</h2>
+                <p>{p.desc}</p>
                 <b>Explore features →</b>
               </div>
               <div className="round-arrow">↗</div>

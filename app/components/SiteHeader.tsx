@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { PRODUCT_LIST } from '../products/data';
 
 const LINKS = [
   { href: '/hardware', label: 'Hardware' },
@@ -12,10 +13,12 @@ const LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const PRODUCT_LINKS: { href: string; label: string }[] = [
-  { href: '/products/masterpos/', label: 'Restaurant Management' },
-  { href: '/products/hotel/', label: 'Hotel Management' },
-];
+/* Read from the shared catalogue so the dropdown can never fall behind
+   /products again — it previously listed two of the five. */
+const PRODUCT_LINKS: { href: string; label: string }[] = PRODUCT_LIST.map((p) => ({
+  href: `/products/${p.slug}/`,
+  label: p.short,
+}));
 
 /* One header for every route. The brand lockup carries the company name and
    what it does, and Products opens the MPOS suite that sits underneath it.

@@ -277,9 +277,10 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .company-product-body li{font-size:14px;color:var(--ink)}
 .company-product-body b{margin-top:auto;font-size:13px;color:var(--emerald)}
 .company-modules{max-width:1260px;margin:auto;padding:10px 3.5% 90px}
-/* Two MPOS entries remain (restaurant + hotel), so the grid no longer needs the
-   five-track layout or its 3-up breakpoint. */
-.company-module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+/* Six products now, so three across on desktop rather than the two-track
+   layout that was set when only restaurant and hotel were listed. */
+.company-module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+@media(max-width:1000px){.company-module-grid{grid-template-columns:repeat(2,1fr)}}
 .company-module{display:flex;flex-direction:column;gap:8px;min-height:155px;padding:22px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:.2s}
 .company-module:hover{transform:translateY(-3px);border-color:#ddc477;box-shadow:0 16px 34px #7b5b1a12}
 .company-module b{font-size:13px;line-height:1.35}

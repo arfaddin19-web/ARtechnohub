@@ -79,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products/spa/",
     "/products/banquet/",
     "/products/hr-payroll/",
+    "/products/retail/",
     "/features/",
     ...FEATURES.map((f) => "/features/" + f.slug + "/"),
     "/use-cases/",

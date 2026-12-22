@@ -6,6 +6,7 @@ import SiteFooter from './components/SiteFooter';
 import ScrollReveal from './components/ScrollReveal';
 import Testimonials from './components/Testimonials';
 import PosDemo from './components/PosDemo';
+import { PRODUCT_LIST } from './products/data';
 
 const TITLE = 'MPOS Software — Software, Hardware & Technology in Pokhara, Nepal';
 const DESC =
@@ -131,10 +132,13 @@ const PRODUCTS: ProductCard[] = [
   },
 ];
 
-const MODULES = [
-  ['/products/masterpos/', 'Restaurant Management', 'Orders, tables, KOT, billing and inventory.'],
-  ['/products/hotel/', 'Hotel Management', 'Reservations, front office, rooms and folios.'],
-];
+/* Read from the shared catalogue. Was a two-entry hardcoded list, which is
+   why only restaurant and hotel ever showed up here. */
+const MODULES: [string, string, string][] = PRODUCT_LIST.map((p) => [
+  `/products/${p.slug}/`,
+  p.short,
+  p.blurb,
+]);
 
 const STEPS = [
   ['01', 'Tell us about the operation', 'Share how you run today, what is not working, and the hardware you already own.'],
@@ -420,7 +424,7 @@ export default function Home() {
           <div className="section-head">
             <div>
               <div className="eyebrow">INSIDE MPOS</div>
-              <h2>One suite,<br /><em>two solutions.</em></h2>
+              <h2>One suite,<br /><em>{PRODUCT_LIST.length} solutions.</em></h2>
             </div>
             <Link href="/products" className="text-btn">View all products →</Link>
           </div>
