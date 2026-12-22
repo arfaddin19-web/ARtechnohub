@@ -75,7 +75,7 @@ export default function CustomersPage() {
                   {c.location ? ` · ${c.location}` : ''}
                 </b>
                 <p style={{ fontSize: 13 }}>
-                  <Link href={c.href} style={{ fontWeight: 700, color: '#ae8918' }}>
+                  <Link href={c.href} style={{ fontWeight: 700, color: '#7f5c11' }}>
                     {c.linkLabel} →
                   </Link>
                 </p>

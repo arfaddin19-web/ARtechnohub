@@ -69,7 +69,7 @@ export default function UseCasesIndex() {
                 <h3>{u.h1}</h3>
                 <p>{u.intro}</p>
                 <p>
-                  <Link href={`/use-cases/${u.slug}/`} style={{ fontWeight: 700, color: '#ae8918' }}>
+                  <Link href={`/use-cases/${u.slug}/`} style={{ fontWeight: 700, color: '#7f5c11' }}>
                     See the workflow →
                   </Link>
                 </p>

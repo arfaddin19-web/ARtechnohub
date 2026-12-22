@@ -69,7 +69,7 @@ export default function FeaturesIndex() {
                 <h3>{f.h1}</h3>
                 <p>{f.intro}</p>
                 <p>
-                  <Link href={`/features/${f.slug}/`} style={{ fontWeight: 700, color: '#ae8918' }}>
+                  <Link href={`/features/${f.slug}/`} style={{ fontWeight: 700, color: '#7f5c11' }}>
                     Read more →
                   </Link>
                 </p>

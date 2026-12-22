@@ -249,7 +249,7 @@ export default function RestaurantSoftwareGandaki() {
                 <span>◈</span>
                 <h3>{d.name}</h3>
                 <p>{d.body}</p>
-                <p style={{ fontSize: 11, color: '#ae8918', fontWeight: 700 }}>
+                <p style={{ fontSize: 11, color: '#7f5c11', fontWeight: 700 }}>
                   {d.towns.join(' · ')}
                 </p>
               </article>
