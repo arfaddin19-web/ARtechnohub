@@ -471,7 +471,7 @@ export default function Home() {
           <div className="included-price" data-reveal>
             <div className="included-price-num">
               <span>MPOS Full Module &middot; first year</span>
-              <b>Rs 30,000</b>
+              <b>Rs 25,000</b>
               <small>then Rs 15,000 / year &middot; local or cloud, same price</small>
             </div>
             <div className="included-price-list">

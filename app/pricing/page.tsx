@@ -4,10 +4,17 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Pricing — MPOS from Rs 30,000 First Year | MPOS',
+  title: 'Pricing — MPOS from Rs 25,000 First Year | MPOS',
   description:
-    'Transparent MPOS pricing: Full Module Rs 30,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Local or cloud at the same price. 9% off during Poush 2083.',
+    'Transparent MPOS pricing: Full Module Rs 25,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Billing, payroll, attendance, leave, advances and kitchen display included. Local or cloud at the same price. 9% off during Poush 2083.',
   alternates: { canonical: '/pricing/' },
+  keywords: [
+    'mpos pricing',
+    'payroll software price nepal',
+    'restaurant pos system price nepal',
+    'billing software cost nepal',
+    'attendance and payroll software price',
+  ],
 };
 
 type Pkg = {
@@ -25,13 +32,16 @@ const PACKAGES: Pkg[] = [
   {
     name: 'Full Module',
     desc: 'The complete MPOS platform for one business — from billing to payroll.',
-    first: 'Rs 30,000',
+    first: 'Rs 25,000',
     renew: 'then Rs 15,000 / year',
-    promo: 'Poush 2083: Rs 27,300 — 9% off',
+    promo: 'Poush 2083: Rs 22,750 — 9% off',
     features: [
       'Billing & POS, orders, tables and KOT',
       'Inventory, purchasing and stock control',
-      'Accounts, VAT reporting and payroll',
+      'Accounts and VAT reporting',
+      'Self attendance, leave requests and advances',
+      'Integrated payroll with payslips and bank export',
+      'Kitchen display with prepared and service records',
       'Restaurant, hotel, spa, banquet and retail modules',
       'Local or cloud deployment — same price',
       'Daily sales and business reports',
@@ -78,7 +88,11 @@ const PACKAGES: Pkg[] = [
 const FAQ = [
   {
     q: 'What is the difference between the first year and the annual renewal?',
-    a: 'The first year is the initial license for your package: Rs 30,000 for MPOS Full Module or Rs 40,000 for Full + E-commerce. From the second year, the renewal is Rs 15,000 or Rs 20,000 per year respectively.',
+    a: 'The first year is the initial license for your package: Rs 25,000 for MPOS Full Module or Rs 40,000 for Full + E-commerce. From the second year, the renewal is Rs 15,000 or Rs 20,000 per year respectively.',
+  },
+  {
+    q: 'Are attendance, payroll and the kitchen display included in that price?',
+    a: 'Yes. Self attendance, leave requests, advance records, the integrated payroll run and the kitchen display with prepared and service records all sit inside the Full Module licence. They are not separate products, modules or add-ons billed on top.',
   },
   {
     q: 'Is local deployment more expensive than cloud?',
@@ -90,7 +104,7 @@ const FAQ = [
   },
   {
     q: 'Is there a discount right now?',
-    a: 'Yes. During Poush 2083 (16 December 2026 – 14 January 2027) the first-year price of both packages is 9% off: Rs 27,300 for Full Module and Rs 36,400 for Full + E-commerce. The discount is applied when you sign up within the offer period.',
+    a: 'Yes. During Poush 2083 (16 December 2026 – 14 January 2027) the first-year price of both packages is 9% off: Rs 22,750 for Full Module and Rs 36,400 for Full + E-commerce. The discount is applied when you sign up within the offer period.',
   },
   {
     q: 'What if our requirements do not fit these packages?',
@@ -114,7 +128,7 @@ export default function Pricing() {
       <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(FAQ_LD)}</script>
       <div className="promo-bar">
         POUSH 2083 OFFER — 9% OFF THE FIRST YEAR ON BOTH PACKAGES
-        <small>16 December 2026 – 14 January 2027 · Rs 27,300 and Rs 36,400</small>
+        <small>16 December 2026 – 14 January 2027 · Rs 22,750 and Rs 36,400</small>
       </div>
       <SiteHeader />
       <main>
@@ -126,7 +140,7 @@ export default function Pricing() {
             <em>No surprises.</em>
           </h1>
           <p>
-            MPOS Full Module is <b>Rs 30,000 first year</b> and Full + E-commerce is{' '}
+            MPOS Full Module is <b>Rs 25,000 first year</b> and Full + E-commerce is{' '}
             <b>Rs 40,000 first year</b> — with annual renewals of Rs 15,000 and Rs 20,000.
             Local or cloud deployment costs the same. Hardware is quoted separately.
           </p>
