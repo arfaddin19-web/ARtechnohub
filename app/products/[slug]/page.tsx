@@ -30,23 +30,17 @@ export function generateStaticParams(){ return Object.keys(data).map(slug=>({slu
 
 export default async function ProductDetail({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const p=data[slug]; if(!p) notFound();
+  /* No SoftwareApplication JSON-LD here, deliberately.
+     Google's Software apps report requires offers.price AND a rating/review
+     as required properties; an offer reading "Contact for pricing" has no
+     price, and there are no genuine reviews to aggregate — so the markup
+     could only ever be an invalid item in Search Console (the same reason
+     the hardware pages dropped Product/Offer markup). Re-add it only once
+     a product has a published price or real reviews behind it. */
+
   return <>
     <SiteHeader/>
     <main>
-      <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: p.name,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Windows, Android, iOS, web browser",
-        description: p.desc,
-        url: "https://mpossoftware.com.np/products/" + slug,
-        offers: { "@type": "Offer", url: "https://mpossoftware.com.np/contact/", availability: "https://schema.org/InStock", description: "Contact for pricing" },
-        featureList: p.features.map((f: string[]) => f[1]),
-        brand: { "@type": "Brand", name: "MPOS" },
-        provider: { "@type": "Organization", name: "MPOS Software", url: "https://mpossoftware.com.np" },
-        isPartOf: { "@type": "Organization", name: "MPOS Software", url: "https://mpossoftware.com.np" },
-      })}</script>
       <section className="detail-hero"><div className="detail-copy"><div className="eyebrow">{p.tag}</div><h1>{p.title}</h1><p className="product-name">{p.name}</p><p>{p.desc}</p><div className="actions"><Link className="gold-btn" href="/contact">Request a Demo →</Link><Link className="outline-btn" href="/products">← All Products</Link></div></div><div className={p.shot?'detail-shot':'detail-image'} style={p.shot?undefined:{backgroundImage:`url(${p.image})`}}>{p.shot?<div className="shot-win"><div className="shot-bar"><i/><i/><i/><span>{p.shortName} &middot; {p.shotCap}</span></div><Image src={`/product/${p.shot}.webp`} alt={`${p.shortName} — ${p.shotCap}`} width={1400} height={875} priority/></div>:<span>MPOS • {p.name}</span>}</div></section>
       <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify({
         "@context": "https://schema.org",

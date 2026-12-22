@@ -37,38 +37,18 @@ export default async function HardwareCategory({ params }: Props) {
   const h = bySlug(slug);
   if (!h) return null;
 
-  const url = `https://mpossoftware.com.np/hardware/${slug}/`;
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: h.name,
-    description: h.intro,
-    url,
-    category: h.kicker,
-    brand: { '@type': 'Brand', name: 'MPOS Software' },
-    ...(h.highlights.length
-      ? {
-          additionalProperty: h.highlights.map((x) => ({
-            '@type': 'PropertyValue',
-            name: x.b,
-            value: x.s,
-          })),
-        }
-      : {}),
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'NPR',
-      url,
-      seller: { '@type': 'Organization', name: 'MPOS Software' },
-    },
-  };
+  /* No Product / Offer JSON-LD here, deliberately.
+     Hardware is quoted, not priced, so an Offer could never carry the `price`
+     Google requires — that missing field is what raised the "Product snippets"
+     and "Merchant listings" structured-data issues in Search Console. These are
+     also category pages (many items, one URL), which Google's technical
+     guidelines say are not eligible for product rich results anyway. Re-add
+     markup only when a page is a single product with a real published price. */
 
   const others = HARDWARE.filter((o) => o.slug !== slug);
 
   return (
     <>
-      <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(ld)}</script>
       <SiteHeader />
       <main>
         <section className="product-hero">
