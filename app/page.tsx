@@ -152,25 +152,29 @@ export default function Home() {
         <section className="hub-hero">
           <div className="hub-hero-inner">
             <div className="hub-hero-copy">
-              <div className="eyebrow light">MPOS SOFTWARE &middot; POKHARA, NEPAL</div>
-              <h1>
-                Software we build.<br />
-                <em>Hardware we supply.</em>
-              </h1>
-              <p>
-                MPOS Software is a technology company focused on one problem: making
-                it easier to run a business properly. We develop{' '}
-                <Link href="/mpos">MPOS</Link>, our own business management software,
-                and supply the computers, printers and POS hardware that run it.
-              </p>
-              <div className="actions">
-                <Link className="gold-btn" href="/mpos">Explore MPOS <span>→</span></Link>
-                <Link className="outline-btn hub-outline-btn" href="/contact">Talk to us</Link>
+              <div className="hub-hero-lead">
+                <div className="eyebrow light">MPOS SOFTWARE &middot; POKHARA, NEPAL</div>
+                <h1>
+                  Software we build.<br />
+                  <em>Hardware we supply.</em>
+                </h1>
               </div>
-              <div className="hub-hero-points">
-                <span>In-house software</span>
-                <span>Business hardware</span>
-                <span>Local support</span>
+              <div className="hub-hero-aside">
+                <p>
+                  MPOS Software is a technology company focused on one problem: making
+                  it easier to run a business properly. We develop{' '}
+                  <Link href="/mpos">MPOS</Link>, our own business management software,
+                  and supply the computers, printers and POS hardware that run it.
+                </p>
+                <div className="actions">
+                  <Link className="gold-btn" href="/mpos">Explore MPOS <span>→</span></Link>
+                  <Link className="outline-btn hub-outline-btn" href="/contact">Talk to us</Link>
+                </div>
+                <div className="hub-hero-points">
+                  <span>In-house software</span>
+                  <span>Business hardware</span>
+                  <span>Local support</span>
+                </div>
               </div>
             </div>
             <div className="hub-hero-visual">

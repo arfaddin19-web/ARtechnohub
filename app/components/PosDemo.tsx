@@ -2,98 +2,132 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-/* The hero of the site is the product itself.
+/* A working miniature of the MPOS restaurant terminal.
 
-   Rather than a screenshot of a POS screen, this is a working miniature of one:
-   pick a table, tap menu items onto the ticket, watch the VAT maths update,
-   send a KOT to the kitchen and print the bill. The visitor gets the demo
-   before they ever fill in a form.
+   This is a replica of the real app, not a generic POS mockup: the module bar
+   (Dashboard → Settings), the FY chip and avatar, the Order/Billing segmented
+   toggle, the Floor Overview card with its Vacant / Occupied / Partially paid
+   tiles and floor filters, and the order screen with its product grid and
+   italic "Current Order" panel all mirror `MASTERPOS_REFERENCE.md` and the
+   shipped UI. Table states are derived from the orders themselves, so closing
+   a bill in Billing really does free the table.
 
-   Everything here is deterministic per render and seeded from fixed data, so
-   the server and the first client render agree. Randomness only ever happens
-   inside an effect, after mount. */
+   Server and first client render are identical: every value is fixed at module
+   scope, and randomness only ever happens inside an effect after mount. */
 
-type Cat = 'food' | 'drinks' | 'dessert';
+type TableState = 'vacant' | 'occupied' | 'partial';
 
-type Item = { id: string; name: string; price: number; cat: Cat; tag?: string };
+type Table = { id: string; floor: string };
 
-const MENU: Item[] = [
-  { id: 'chowmin', name: 'Chicken Chowmin', price: 250, cat: 'food' },
-  { id: 'veg-momo', name: 'Veg Momo', price: 180, cat: 'food' },
-  { id: 'chk-momo', name: 'Chicken Momo', price: 220, cat: 'food', tag: 'Best seller' },
-  { id: 'thukpa', name: 'Chicken Thukpa', price: 240, cat: 'food' },
-  { id: 'sekuwa', name: 'Chicken Sekuwa', price: 380, cat: 'food' },
-  { id: 'dal-bhat', name: 'Dal Bhat Set', price: 260, cat: 'food' },
-  { id: 'paneer', name: 'Paneer Curry + Roti', price: 320, cat: 'food' },
-  { id: 'chiya', name: 'Masala Chiya', price: 60, cat: 'drinks' },
-  { id: 'lassi', name: 'Sweet Lassi', price: 150, cat: 'drinks' },
-  { id: 'water', name: 'Mineral Water', price: 40, cat: 'drinks' },
-  { id: 'coke', name: 'Coke · 300 ml', price: 90, cat: 'drinks' },
-  { id: 'espresso', name: 'Espresso', price: 160, cat: 'drinks' },
-  { id: 'kulfi', name: 'Kulfi', price: 140, cat: 'dessert' },
-  { id: 'rasgulla', name: 'Rasgulla · 2 pc', price: 120, cat: 'dessert' },
-];
+type Cat = 'Starter' | 'Main Course' | 'Soft Drink' | 'Coffee & Shakes';
 
-const CATS: { id: Cat; label: string }[] = [
-  { id: 'food', label: 'Food' },
-  { id: 'drinks', label: 'Drinks' },
-  { id: 'dessert', label: 'Dessert' },
-];
-
-const SEATS = [2, 4, 4, 6, 2, 8, 4, 4, 6, 2, 4, 8];
-const TABLES = SEATS.map((seats, i) => ({ id: i + 1, seats }));
+type Item = { id: string; name: string; cat: Cat; price: number; photo: string; badge?: string };
 
 type Line = { id: string; qty: number };
-type Orders = Record<number, Line[]>;
+type Orders = Record<string, Line[]>;
 
-/* Three tables are already mid-service so the screen reads as a busy
-   restaurant the moment it loads, instead of an empty grid. */
+const MODULES = [
+  'Dashboard', 'POS', 'Masters', 'Transactions', 'Reports',
+  'Accounts', 'Payroll', 'Users', 'Utilities', 'Settings',
+];
+
+const TABLES: Table[] = [
+  { id: 'Takeaway', floor: 'Takeaway' },
+  { id: 'F-1', floor: 'First Floor' },
+  { id: 'F-2', floor: 'First Floor' },
+  { id: 'F-3', floor: 'First Floor' },
+  { id: 'F-4', floor: 'First Floor' },
+  { id: 'G-1', floor: 'Ground Floor' },
+  { id: 'G-2', floor: 'Ground Floor' },
+  { id: 'G-3', floor: 'Ground Floor' },
+  { id: 'G-4', floor: 'Ground Floor' },
+  { id: 'R-1', floor: 'Rooftop' },
+  { id: 'R-2', floor: 'Rooftop' },
+  { id: 'R-3', floor: 'Rooftop' },
+  { id: 'S-1', floor: 'Second Floor' },
+  { id: 'S-2', floor: 'Second Floor' },
+  { id: 'S-3', floor: 'Second Floor' },
+];
+
+const FLOORS = ['First Floor', 'Ground Floor', 'Rooftop', 'Second Floor'];
+
+/* Order numbers and open-times are the ones on screen in the real app, so the
+   tiles read exactly like a live service. Tables the visitor opens themselves
+   get a fresh number. */
+const ORDER_NO: Record<string, string> = {
+  Takeaway: '#ORD-10730', 'F-1': '#ORD-10732', 'F-3': '#ORD-10731', 'G-4': '#ORD-10729',
+};
+const OPEN_SINCE: Record<string, string> = {
+  Takeaway: '23h 27m', 'F-1': '9h 32m', 'F-3': '11h 5m', 'G-4': '23h 28m',
+};
+const PARTIAL = new Set(['Takeaway', 'G-4']);
+
+const photo = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=260&h=180&q=65`;
+
+const MENU: Item[] = [
+  { id: 'cafe-latte', name: 'Cafe Latte', cat: 'Coffee & Shakes', price: 200, photo: photo('1509042239860-f550ce710b93'), badge: 'RECIPE' },
+  { id: 'cappuccino', name: 'Cappuccino', cat: 'Coffee & Shakes', price: 200, photo: photo('1497935586351-b67a49e012bf') },
+  { id: 'americano', name: 'Americano Double', cat: 'Coffee & Shakes', price: 140, photo: photo('1512568400610-62da28bc8a13') },
+  { id: 'iced-latte', name: 'Iced Latte', cat: 'Coffee & Shakes', price: 220, photo: photo('1461023058943-07fcbe16d735') },
+  { id: 'blueberry-shake', name: 'Blueberry shake', cat: 'Coffee & Shakes', price: 250, photo: photo('1553530666-ba11a7da3888') },
+  { id: 'chicken-momo', name: 'Chicken MoMo', cat: 'Starter', price: 160, photo: photo('1534422298391-e4f8c172dddb') },
+  { id: 'veg-momo', name: 'Veg Momo', cat: 'Starter', price: 140, photo: photo('1496116218417-1a781b1c416c') },
+  { id: 'chowmein', name: 'Chicken Chowmein', cat: 'Starter', price: 160, photo: photo('1585032226651-759b368d7246') },
+  { id: 'burger', name: 'Chicken Burger', cat: 'Starter', price: 300, photo: photo('1568901346375-23c9450c58cd') },
+  { id: 'biryani', name: 'Chicken Biryani', cat: 'Main Course', price: 400, photo: photo('1563379091339-03b21ab4a4f8'), badge: 'RECIPE' },
+  { id: 'thukpa', name: 'Chicken Thukpa', cat: 'Main Course', price: 240, photo: photo('1569718212165-3a8278d5f624') },
+  { id: 'curry', name: 'Chicken Curry', cat: 'Main Course', price: 380, photo: photo('1596797038530-2c107229654b') },
+  { id: 'coke', name: 'Coke', cat: 'Soft Drink', price: 80, photo: photo('1622483767028-3f66f32aef97'), badge: '355mL' },
+  { id: 'fanta', name: 'Fanta', cat: 'Soft Drink', price: 80, photo: photo('1624517452488-04869289c4ca'), badge: '355mL' },
+  { id: 'lemon-tea', name: 'Lemon Tea', cat: 'Soft Drink', price: 40, photo: photo('1621263764928-df1444c5e859') },
+];
+
+const CATS: Array<'All Items' | Cat> = ['All Items', 'Starter', 'Main Course', 'Soft Drink', 'Coffee & Shakes'];
+
 const SEED: Orders = {
-  4: [
-    { id: 'chk-momo', qty: 2 },
-    { id: 'chowmin', qty: 1 },
-    { id: 'chiya', qty: 3 },
-  ],
-  7: [
-    { id: 'dal-bhat', qty: 2 },
-    { id: 'water', qty: 2 },
-  ],
-  11: [
-    { id: 'thukpa', qty: 2 },
-    { id: 'lassi', qty: 1 },
-  ],
+  Takeaway: [{ id: 'blueberry-shake', qty: 1 }, { id: 'coke', qty: 2 }],
+  'F-1': [{ id: 'chowmein', qty: 1 }, { id: 'coke', qty: 1 }],
+  'F-3': [{ id: 'biryani', qty: 2 }, { id: 'burger', qty: 1 }],
+  'G-4': [{ id: 'lemon-tea', qty: 2 }, { id: 'coke', qty: 1 }],
 };
 
 const VAT_RATE = 0.13;
 const itemOf = (id: string) => MENU.find((m) => m.id === id)!;
-const rs = (n: number) => `Rs ${n.toLocaleString('en-IN')}`;
+const rs = (n: number) => `Rs. ${n.toLocaleString('en-IN')}`;
 
-const pad = (n: number) => String(n).padStart(2, '0');
+const Icon = ({ d, ...rest }: { d: string } & React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>
+    <path d={d} />
+  </svg>
+);
 
 export default function PosDemo() {
-  const [table, setTable] = useState(4);
+  const [view, setView] = useState<'floor' | 'order' | 'billing'>('floor');
+  const [tableId, setTableId] = useState('F-3');
+  const [floorFilter, setFloorFilter] = useState('All');
+  const [cat, setCat] = useState<'All Items' | Cat>('All Items');
+  const [query, setQuery] = useState('');
+  const [covers, setCovers] = useState(2);
   const [orders, setOrders] = useState<Orders>(SEED);
-  const [cat, setCat] = useState<Cat>('food');
-  const [clock, setClock] = useState('');
-  const [receipt, setReceipt] = useState<{ table: number; lines: { name: string; qty: number; price: number }[]; total: number } | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<{ table: string; lines: { name: string; qty: number; price: number }[]; total: number } | null>(null);
+  const [spin, setSpin] = useState(false);
+
   const touchedRef = useRef(false);
+  const autoCount = useRef(0);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  /* The clock is client-only: rendering a time on the server and again on the
-     client is a guaranteed hydration mismatch, so it starts empty. */
-  useEffect(() => {
-    const tick = () => {
-      const d = new Date();
-      setClock(`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+  const linesOf = (id: string): Line[] => orders[id] ?? [];
+  const stateOf = (id: string): TableState =>
+    linesOf(id).length === 0 ? 'vacant' : PARTIAL.has(id) ? 'partial' : 'occupied';
 
-  const lines = orders[table] ?? [];
+  const orderNo = (id: string) =>
+    ORDER_NO[id] ?? `#ORD-${10740 + Math.max(0, TABLES.findIndex((t) => t.id === id))}`;
+
+  const lines = linesOf(tableId);
   const detailed = useMemo(
     () => lines.map((l) => ({ ...l, item: itemOf(l.id) })),
     [lines],
@@ -118,273 +152,397 @@ export default function PosDemo() {
     setTouched(true);
   };
 
-  const add = (id: string, silent = false) => {
+  const addLine = (id: string, silent = false) => {
     if (!silent) claim();
     setOrders((prev) => {
-      const current = prev[table] ?? [];
+      const current = prev[tableId] ?? [];
       const found = current.find((l) => l.id === id);
       const next = found
         ? current.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l))
         : [...current, { id, qty: 1 }];
-      return { ...prev, [table]: next };
+      return { ...prev, [tableId]: next };
     });
-    if (!silent) flash(`${itemOf(id).name} added to Table ${pad(table)}`);
+    if (!silent) flash(`${itemOf(id).name} added to ${tableId}`);
   };
 
-  const remove = (id: string) => {
+  const removeLine = (id: string) => {
     claim();
     setOrders((prev) => {
-      const current = prev[table] ?? [];
-      const next = current
-        .map((l) => (l.id === id ? { ...l, qty: l.qty - 1 } : l))
-        .filter((l) => l.qty > 0);
-      return { ...prev, [table]: next };
+      const current = prev[tableId] ?? [];
+      const next = current.map((l) => (l.id === id ? { ...l, qty: l.qty - 1 } : l)).filter((l) => l.qty > 0);
+      return { ...prev, [tableId]: next };
     });
   };
 
-  const clearTable = () => {
+  const openTable = (id: string) => {
     claim();
-    setOrders((prev) => ({ ...prev, [table]: [] }));
-    flash(`Table ${pad(table)} cleared`);
+    setTableId(id);
+    setCat('All Items');
+    setQuery('');
+    setView('order');
+  };
+
+  const clearOrder = () => {
+    claim();
+    setOrders((prev) => ({ ...prev, [tableId]: [] }));
+    flash(`${tableId} order cancelled`);
   };
 
   const sendKot = () => {
     claim();
-    if (!count) return flash('Add an item first');
-    flash(`KOT #${1200 + table} sent to kitchen · Table ${pad(table)}`);
+    if (!count) return flash('Add a product first');
+    flash(`KOT sent to kitchen · ${tableId}`);
   };
 
   const printBill = () => {
     claim();
     if (!count) return flash('Nothing to bill yet');
     setReceipt({
-      table,
+      table: tableId,
       lines: detailed.map((l) => ({ name: l.item.name, qty: l.qty, price: l.item.price })),
       total,
     });
   };
 
-  const closeReceipt = () => {
-    setReceipt(null);
-    setOrders((prev) => ({ ...prev, [table]: [] }));
-    flash(`Table ${pad(table)} settled · ready for the next order`);
+  const closeBill = (id: string) => {
+    claim();
+    setOrders((prev) => ({ ...prev, [id]: [] }));
+    flash(`${id} billed and closed`);
   };
 
-  /* Passive demo. Until the visitor touches anything the terminal keeps
-     serving itself, so the hero is never a dead image for someone who only
-     looks. The first real click switches it off for good. */
-  useEffect(() => {
-    const reduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+  const closeReceipt = () => {
+    const id = receipt?.table;
+    setReceipt(null);
+    if (id) {
+      setOrders((prev) => ({ ...prev, [id]: [] }));
+      setView('floor');
+      flash(`${id} settled · table is free`);
+    }
+  };
 
-    let added = 0;
+  /* Auto-demo. If nobody touches the terminal it opens a table by itself, then
+     keeps the ticket moving, so a visitor who only watches still sees the
+     flow. The first real interaction stops it for good. */
+  useEffect(() => {
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setTimeout(() => {
+      if (touchedRef.current) return;
+      setTableId('F-3');
+      setCat('All Items');
+      setQuery('');
+      setView('order');
+    }, 3400);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (view !== 'order') return;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let stopped = false;
     const id = setInterval(() => {
-      if (touchedRef.current || added >= 5) {
+      if (touchedRef.current || stopped || autoCount.current >= 4) {
         clearInterval(id);
         return;
       }
-      added += 1;
+      autoCount.current += 1;
       const pick = MENU[Math.floor(Math.random() * MENU.length)];
-      if (!pick) return;
       setOrders((prev) => {
-        const current = prev[4] ?? [];
+        const current = prev['F-3'] ?? [];
         const found = current.find((l) => l.id === pick.id);
         const next = found
           ? current.map((l) => (l.id === pick.id ? { ...l, qty: l.qty + 1 } : l))
           : [...current, { id: pick.id, qty: 1 }];
-        return { ...prev, 4: next };
+        return { ...prev, ['F-3']: next };
       });
-    }, 2400);
+    }, 1600);
+    return () => { stopped = true; clearInterval(id); };
+  }, [view]);
 
-    return () => clearInterval(id);
-  }, []);
+  const openOrders = TABLES.filter((t) => stateOf(t.id) !== 'vacant');
+  const shownTables = TABLES.filter((t) =>
+    floorFilter === 'All' ? true : t.floor === floorFilter,
+  ).filter((t) => (t.id === 'Takeaway' ? floorFilter === 'All' : true));
 
-  const visible = MENU.filter((m) => m.cat === cat);
+  const visibleItems = MENU.filter(
+    (m) => (cat === 'All Items' || m.cat === cat) &&
+      (!query.trim() || m.name.toLowerCase().includes(query.trim().toLowerCase())),
+  );
+
+  const stateLabel: Record<TableState, string> = {
+    vacant: 'Vacant', occupied: 'Occupied', partial: 'Partially paid',
+  };
 
   return (
-    <div className="pos" aria-label="Interactive MPOS restaurant terminal demo">
-      <div className="pos-top">
-        <span className="pos-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="pos-title">MPOS &middot; Restaurant Terminal</span>
-        <span className="pos-state" data-live={touched || undefined}>
-          <i aria-hidden="true" />
-          {touched ? 'LIVE' : 'AUTO-DEMO'}
+    <div className="mpos-app" aria-label="Interactive MPOS restaurant terminal demo">
+      {/* ---- app chrome --------------------------------------------------- */}
+      <div className="mpos-topbar">
+        <span className="mpos-logo">
+          <img src="/logo-mpos.png" alt="" width={26} height={23} aria-hidden="true" />
+          <b>MPOS</b>
         </span>
-        <span className="pos-clock">{clock || '--:--:--'}</span>
+        <span className="mpos-modules" aria-hidden="true">
+          {MODULES.map((m) => <span key={m} data-on={m === 'POS' || undefined}>{m}</span>)}
+        </span>
+        <span className="mpos-user">
+          <b className="mpos-fy">FY 83/84</b>
+          <span className="mpos-avatar">A</span>
+          <span className="mpos-name">Arfaddin</span>
+          <Icon className="mpos-out" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+        </span>
       </div>
 
-      <div className="pos-tables" role="tablist" aria-label="Floor tables">
-        {TABLES.map((t) => {
-          const open = t.id === table;
-          const qty = (orders[t.id] ?? []).reduce((sum, l) => sum + l.qty, 0);
-          const occupied = qty > 0;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={open}
-              className="pos-table"
-              data-open={open || undefined}
-              data-occupied={occupied || undefined}
-              onClick={() => {
-                claim();
-                setTable(t.id);
-                setReceipt(null);
-              }}
-            >
-              <b>{pad(t.id)}</b>
-              <small>{occupied ? `${qty} item${qty === 1 ? '' : 's'}` : `${t.seats} seats`}</small>
-            </button>
-          );
-        })}
-      </div>
+      {/* ---- floor overview ---------------------------------------------- */}
+      {view === 'floor' && (
+        <div className="mpos-floor">
+          <div className="mpos-seg" role="tablist" aria-label="Mode">
+            <button type="button" role="tab" aria-selected="true" data-on>Order</button>
+            <button type="button" role="tab" aria-selected="false"
+              onClick={() => { claim(); setView('billing'); }}>Billing</button>
+          </div>
 
-      <div className="pos-work">
-        <div className="pos-menu">
-          <div className="pos-cats" role="tablist" aria-label="Menu categories">
-            {CATS.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                aria-selected={cat === c.id}
-                data-on={cat === c.id || undefined}
-                onClick={() => {
-                  claim();
-                  setCat(c.id);
-                }}
-              >
-                {c.label}
+          <section className="mpos-card">
+            <header className="mpos-card-head">
+              <div className="mpos-card-title">
+                <h3>Floor Overview</h3>
+                <p>Tap a table to open it</p>
+              </div>
+              <button type="button" className="mpos-refresh" aria-label="Refresh floor"
+                data-spin={spin || undefined}
+                onClick={() => { claim(); setSpin(true); setTimeout(() => setSpin(false), 600); flash('Floor refreshed'); }}>
+                <Icon d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6" />
               </button>
-            ))}
-          </div>
-          <div className="pos-items">
-            {visible.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                className="pos-item"
-                onClick={() => add(m.id)}
-              >
-                <span>{m.name}</span>
-                <b>{rs(m.price)}</b>
-                {m.tag ? <i>{m.tag}</i> : null}
-              </button>
-            ))}
-          </div>
-        </div>
+              <ul className="mpos-legend">
+                {(Object.keys(stateLabel) as TableState[]).map((s) => (
+                  <li key={s} data-state={s}><i aria-hidden="true" />{stateLabel[s]}</li>
+                ))}
+              </ul>
+              <button type="button" className="mpos-takeaway"
+                onClick={() => openTable('Takeaway')}>Takeaway</button>
+            </header>
 
-        <div className="pos-ticket">
-          <div className="pos-ticket-head">
-            <span>
-              Table <b>{pad(table)}</b>
-            </span>
-            <small>{count} item{count === 1 ? '' : 's'}</small>
-            <button type="button" onClick={clearTable} disabled={!count}>
-              Clear
-            </button>
-          </div>
-
-          <ul className="pos-lines">
-            {detailed.length === 0 && (
-              <li className="pos-empty">
-                No items yet.
-                <small>Tap anything on the left to start the order.</small>
-              </li>
-            )}
-            {detailed.map((l) => (
-              <li key={l.id}>
-                <span className="pos-qty">{l.qty}&times;</span>
-                <span className="pos-name">{l.item.name}</span>
-                <span className="pos-amt">{rs(l.item.price * l.qty)}</span>
-                <button
-                  type="button"
-                  className="pos-minus"
-                  aria-label={`Remove one ${l.item.name}`}
-                  onClick={() => remove(l.id)}
-                >
-                  &minus;
+            <div className="mpos-filters" role="tablist" aria-label="Floors">
+              {[{ name: 'All', n: TABLES.filter((t) => t.id !== 'Takeaway').length },
+                ...FLOORS.map((f) => ({ name: f, n: TABLES.filter((t) => t.floor === f).length }))].map((f) => (
+                <button key={f.name} type="button" role="tab" aria-selected={floorFilter === f.name}
+                  data-on={floorFilter === f.name || undefined}
+                  onClick={() => { claim(); setFloorFilter(f.name); }}>
+                  {f.name === 'All' ? 'All' : f.name}
+                  <em>{f.n}</em>
                 </button>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
 
-          <dl className="pos-totals">
-            <div>
-              <dt>Subtotal</dt>
-              <dd>{rs(subtotal)}</dd>
+            <div className="mpos-grid">
+              {shownTables.map((t) => {
+                const st = stateOf(t.id);
+                const ls = linesOf(t.id);
+                const sum = ls.reduce((s, l) => s + itemOf(l.id).price * l.qty, 0);
+                return (
+                  <button key={t.id} type="button" className="mpos-tile" data-state={st}
+                    data-hint={t.id === 'F-3' && !touched ? 'on' : undefined}
+                    onClick={() => openTable(t.id)}>
+                    <span className="mpos-tile-dot" aria-hidden="true" />
+                    <b>{t.id}</b>
+                    {st === 'vacant' ? (
+                      <small>{t.floor}</small>
+                    ) : (
+                      <>
+                        <small>{orderNo(t.id)}</small>
+                        <small>{st === 'partial' ? 'Partial' : 'Open'} · {OPEN_SINCE[t.id] ?? 'just now'}</small>
+                        <strong>{rs(sum)}</strong>
+                      </>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            <div>
-              <dt>VAT 13%</dt>
-              <dd>{rs(vat)}</dd>
-            </div>
-            <div className="pos-grand">
-              <dt>Total</dt>
-              <dd aria-live="polite">{rs(total)}</dd>
-            </div>
-          </dl>
+          </section>
         </div>
-      </div>
+      )}
 
-      <div className="pos-bar">
-        <span className="pos-hint">
-          {touched ? 'This is the real MPOS workflow.' : 'Go on — tap an item. It is live.'}
-        </span>
-        <button type="button" className="pos-kot" onClick={sendKot}>
-          Send KOT
-        </button>
-        <button type="button" className="pos-print" onClick={printBill}>
-          Print Bill
-        </button>
-      </div>
+      {/* ---- billing ------------------------------------------------------- */}
+      {view === 'billing' && (
+        <div className="mpos-floor">
+          <div className="mpos-seg" role="tablist" aria-label="Mode">
+            <button type="button" role="tab" aria-selected="false"
+              onClick={() => { claim(); setView('floor'); }}>Order</button>
+            <button type="button" role="tab" aria-selected="true" data-on>Billing</button>
+          </div>
 
-      <div className="pos-toast" data-on={toast || undefined} role="status" aria-live="polite">
+          <section className="mpos-card">
+            <header className="mpos-card-head">
+              <div className="mpos-card-title">
+                <h3>Open Bills</h3>
+                <p>Close a bill to free the table</p>
+              </div>
+              <ul className="mpos-legend">
+                <li data-state="occupied"><i aria-hidden="true" />Open</li>
+                <li data-state="partial"><i aria-hidden="true" />Partially paid</li>
+              </ul>
+            </header>
+
+            <table className="mpos-bills">
+              <thead>
+                <tr><th>Order</th><th>Table</th><th>Items</th><th>Amount</th><th><span className="visually-hidden">Action</span></th></tr>
+              </thead>
+              <tbody>
+                {openOrders.length === 0 && (
+                  <tr><td colSpan={5} className="mpos-bills-empty">No open bills — every table is clear.</td></tr>
+                )}
+                {openOrders.map((t) => {
+                  const ls = linesOf(t.id);
+                  const sum = ls.reduce((s, l) => s + itemOf(l.id).price * l.qty, 0);
+                  const items = ls.reduce((s, l) => s + l.qty, 0);
+                  return (
+                    <tr key={t.id}>
+                      <td>{orderNo(t.id)}</td>
+                      <td><b>{t.id}</b></td>
+                      <td>{items}</td>
+                      <td className="mpos-bills-amt">{rs(sum)}</td>
+                      <td className="mpos-bills-act">
+                        <button type="button" onClick={() => closeBill(t.id)}>Close bill</button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+        </div>
+      )}
+
+      {/* ---- order screen -------------------------------------------------- */}
+      {view === 'order' && (
+        <div className="mpos-order">
+          <div className="mpos-tools">
+            <button type="button" className="mpos-back" onClick={() => { claim(); setView('floor'); }}>
+              <Icon d="M19 12H5M12 19l-7-7 7-7" /> Floor
+            </button>
+            <label className="mpos-select">
+              <span className="visually-hidden">Select table</span>
+              <select value={tableId} onChange={(e) => { claim(); setTableId(e.target.value); }}>
+                {TABLES.map((t) => <option key={t.id} value={t.id}>Table {t.id}</option>)}
+              </select>
+              <Icon d="M6 9l6 6 6-6" />
+            </label>
+
+            <span className="mpos-covers">
+              Covers
+              <button type="button" aria-label="Fewer covers"
+                onClick={() => { claim(); setCovers((c) => Math.max(1, c - 1)); }}>−</button>
+              <b>{covers}</b>
+              <button type="button" aria-label="More covers"
+                onClick={() => { claim(); setCovers((c) => Math.min(20, c + 1)); }}>+</button>
+            </span>
+
+            <button type="button" className="mpos-pill"
+              onClick={() => { claim(); flash(`${openOrders.length} open orders right now`); }}>
+              Open Orders ({openOrders.length})
+            </button>
+
+            <label className="mpos-search">
+              <Icon d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3" />
+              <span className="visually-hidden">Search product</span>
+              <input value={query} onChange={(e) => { claim(); setQuery(e.target.value); }}
+                placeholder="Search product" />
+            </label>
+          </div>
+
+          <div className="mpos-cats" role="tablist" aria-label="Categories">
+            {CATS.map((c) => (
+              <button key={c} type="button" role="tab" aria-selected={cat === c}
+                data-on={cat === c || undefined}
+                onClick={() => { claim(); setCat(c); }}>
+                {c}
+                <em>{c === 'All Items' ? MENU.length : MENU.filter((m) => m.cat === c).length}</em>
+              </button>
+            ))}
+          </div>
+
+          <div className="mpos-body">
+            <div className="mpos-products">
+              {visibleItems.length === 0 && <p className="mpos-none">No product matches “{query}”.</p>}
+              {visibleItems.map((m) => (
+                <button key={m.id} type="button" className="mpos-product" onClick={() => addLine(m.id)}>
+                  <span className="mpos-product-img">
+                    <img src={m.photo} alt="" width={260} height={180} loading="eager" decoding="async" />
+                    {m.badge && <em>{m.badge}</em>}
+                  </span>
+                  <b>{m.name}</b>
+                  <small>{m.cat}</small>
+                  <strong>Rs. {m.price}</strong>
+                </button>
+              ))}
+            </div>
+
+            <aside className="mpos-ticket">
+              <h3>Current Order</h3>
+              <div className="mpos-ticket-body">
+                {detailed.length === 0 ? (
+                  <p className="mpos-empty">No order started — tap a product to begin</p>
+                ) : (
+                  <ul>
+                    {detailed.map((l) => (
+                      <li key={l.id}>
+                        <span className="mpos-qty">{l.qty}×</span>
+                        <span className="mpos-item-name">{l.item.name}</span>
+                        <span className="mpos-amt">{rs(l.item.price * l.qty)}</span>
+                        <button type="button" className="mpos-minus"
+                          aria-label={`Remove one ${l.item.name}`} onClick={() => removeLine(l.id)}>−</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className="mpos-ticket-foot">
+                <div className="mpos-payable">
+                  <span>Total payable</span>
+                  <b aria-live="polite">{rs(total)}</b>
+                </div>
+                <div className="mpos-actions">
+                  <button type="button" className="mpos-btn-ghost" onClick={clearOrder} disabled={!count}>
+                    Cancel Order
+                  </button>
+                  <button type="button" className="mpos-btn-outline" onClick={sendKot}>Send KOT</button>
+                  <button type="button" className="mpos-btn-gold" onClick={printBill}>Print Bill</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      )}
+
+      <div className="mpos-toast" data-on={toast || undefined} role="status" aria-live="polite">
         {toast}
       </div>
 
       {receipt && (
-        <div
-          className="pos-receipt-veil"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Printed bill"
-          onClick={closeReceipt}
-        >
-          <div className="pos-receipt" onClick={(e) => e.stopPropagation()}>
-            <div className="pos-receipt-slot" aria-hidden="true" />
-            <div className="pos-receipt-paper">
-              <b className="pos-receipt-brand">MPOS DEMO RESTAURANT</b>
+        <div className="mpos-receipt-veil" role="dialog" aria-modal="true" aria-label="Printed bill"
+          onClick={closeReceipt}>
+          <div className="mpos-receipt" onClick={(e) => e.stopPropagation()}>
+            <div className="mpos-receipt-slot" aria-hidden="true" />
+            <div className="mpos-receipt-paper">
+              <b className="mpos-receipt-brand">MPOS DEMO RESTAURANT</b>
               <small>Indramarga-10, Pokhara 33700 &middot; VAT 300</small>
-              <span className="pos-receipt-rule" />
-              <div className="pos-receipt-meta">
-                <span>Table {pad(receipt.table)}</span>
-                <span>Bill #{8400 + receipt.table}</span>
+              <span className="mpos-receipt-rule" />
+              <div className="mpos-receipt-meta">
+                <span>Table {receipt.table}</span>
+                <span>{orderNo(receipt.table)}</span>
               </div>
-              <span className="pos-receipt-rule" />
+              <span className="mpos-receipt-rule" />
               <ul>
                 {receipt.lines.map((l) => (
-                  <li key={l.name}>
-                    <span>
-                      {l.qty} &times; {l.name}
-                    </span>
-                    <span>{rs(l.qty * l.price)}</span>
-                  </li>
+                  <li key={l.name}><span>{l.qty} &times; {l.name}</span><span>{rs(l.qty * l.price)}</span></li>
                 ))}
               </ul>
-              <span className="pos-receipt-rule" />
-              <div className="pos-receipt-total">
-                <span>Total payable</span>
-                <b>{rs(receipt.total)}</b>
-              </div>
-              <span className="pos-receipt-rule" />
-              <small className="pos-receipt-thanks">Thank you · Dhanyabad</small>
-              <span className="pos-receipt-stamp">PAID</span>
+              <span className="mpos-receipt-rule" />
+              <div className="mpos-receipt-total"><span>Total payable</span><b>{rs(receipt.total)}</b></div>
+              <span className="mpos-receipt-rule" />
+              <small className="mpos-receipt-thanks">Thank you &middot; Dhanyabad</small>
+              <span className="mpos-receipt-stamp">PAID</span>
             </div>
-            <button type="button" className="pos-receipt-close" onClick={closeReceipt}>
-              Start next order &rarr;
+            <button type="button" className="mpos-receipt-close" onClick={closeReceipt}>
+              Back to floor &rarr;
             </button>
           </div>
         </div>
