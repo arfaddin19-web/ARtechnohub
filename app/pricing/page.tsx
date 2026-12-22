@@ -3,10 +3,33 @@ import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
+/* The Poush 2083 offer window.
+   This site is a static export, so the date is read once while the build runs:
+   rebuild after the window closes and the promo bar, the two promo pills, the
+   offer FAQ and the "9% off" line in the meta description all drop themselves.
+   Nothing has to be remembered by hand.
+
+   The END date is duplicated in .github/workflows/offer-expiry.yml — change
+   both together. That workflow re-triggers the deploy if the live site is
+   still advertising a lapsed discount. */
+const OFFER = {
+  label: 'Poush 2083',
+  start: '2026-12-16',
+  end: '2027-01-14',
+  discount: 9,
+  fullModule: 'Rs 22,750',
+  eCommerce: 'Rs 36,400',
+  dates: '16 December 2026 – 14 January 2027',
+};
+
+const TODAY = new Date().toISOString().slice(0, 10);
+const offerLive = TODAY >= OFFER.start && TODAY <= OFFER.end;
+
 export const metadata: Metadata = {
   title: 'Pricing — MPOS from Rs 25,000 First Year | MPOS',
   description:
-    'Transparent MPOS pricing: Full Module Rs 25,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Billing, payroll, attendance, leave, advances and kitchen display included. Local or cloud at the same price. 9% off during Poush 2083.',
+    'Transparent MPOS pricing: Full Module Rs 25,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Billing, payroll, attendance, leave, advances and kitchen display included. Local or cloud at the same price.' +
+    (offerLive ? ` ${OFFER.discount}% off during ${OFFER.label}.` : ''),
   alternates: { canonical: '/pricing/' },
   keywords: [
     'mpos pricing',
@@ -34,7 +57,7 @@ const PACKAGES: Pkg[] = [
     desc: 'The complete MPOS platform for one business — from billing to payroll.',
     first: 'Rs 25,000',
     renew: 'then Rs 15,000 / year',
-    promo: 'Poush 2083: Rs 22,750 — 9% off',
+    promo: offerLive ? `${OFFER.label}: ${OFFER.fullModule} — ${OFFER.discount}% off` : '',
     features: [
       'Billing & POS, orders, tables and KOT',
       'Inventory, purchasing and stock control',
@@ -55,7 +78,7 @@ const PACKAGES: Pkg[] = [
     desc: 'Everything in Full Module, connected to your own online store.',
     first: 'Rs 40,000',
     renew: 'then Rs 20,000 / year',
-    promo: 'Poush 2083: Rs 36,400 — 9% off',
+    promo: offerLive ? `${OFFER.label}: ${OFFER.eCommerce} — ${OFFER.discount}% off` : '',
     features: [
       'Everything in MPOS Full Module',
       'E-commerce integration with your online store',
@@ -102,10 +125,14 @@ const FAQ = [
     q: 'Is hardware included in the price?',
     a: 'The price covers the software. Hardware — POS terminals, computers, thermal printers and scanners — is quoted separately, and we supply, install and test it together with the software so there is one team responsible.',
   },
-  {
-    q: 'Is there a discount right now?',
-    a: 'Yes. During Poush 2083 (16 December 2026 – 14 January 2027) the first-year price of both packages is 9% off: Rs 22,750 for Full Module and Rs 36,400 for Full + E-commerce. The discount is applied when you sign up within the offer period.',
-  },
+  ...(offerLive
+    ? [
+        {
+          q: 'Is there a discount right now?',
+          a: `Yes. During ${OFFER.label} (${OFFER.dates}) the first-year price of both packages is ${OFFER.discount}% off: ${OFFER.fullModule} for Full Module and ${OFFER.eCommerce} for Full + E-commerce. The discount is applied when you sign up within the offer period.`,
+        },
+      ]
+    : []),
   {
     q: 'What if our requirements do not fit these packages?',
     a: 'Choose the Custom Software option. We agree the scope with you first, then issue a written quote based on your actual requirement — no vague estimates.',
@@ -126,10 +153,12 @@ export default function Pricing() {
   return (
     <>
       <script type="application/ld+json" suppressHydrationWarning>{JSON.stringify(FAQ_LD)}</script>
-      <div className="promo-bar">
-        POUSH 2083 OFFER — 9% OFF THE FIRST YEAR ON BOTH PACKAGES
-        <small>16 December 2026 – 14 January 2027 · Rs 22,750 and Rs 36,400</small>
-      </div>
+      {offerLive && (
+        <div className="promo-bar">
+          {OFFER.label.toUpperCase()} OFFER — {OFFER.discount}% OFF THE FIRST YEAR ON BOTH PACKAGES
+          <small>{OFFER.dates} · {OFFER.fullModule} and {OFFER.eCommerce}</small>
+        </div>
+      )}
       <SiteHeader />
       <main>
         <section className="pricing-head">
@@ -158,7 +187,7 @@ export default function Pricing() {
                   {p.first} <i>{p.first.startsWith('Rs') ? 'first year' : ''}</i>
                 </span>
                 <span className="plan-renew">{p.renew}</span>
-                <span className="plan-promo">{p.promo}</span>
+                {p.promo && <span className="plan-promo">{p.promo}</span>}
               </div>
               <b>Includes</b>
               <div className="plan-features">

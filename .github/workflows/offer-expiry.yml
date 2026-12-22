@@ -1,0 +1,69 @@
+name: Offer expiry check
+
+# The Poush 2083 offer is date-gated in app/pricing/page.tsx: the promo bar,
+# the promo pills, the offer FAQ and the meta description only render while the
+# build date falls inside the offer window. Because the site is a static
+# export, that gate only takes effect when the site is rebuilt — so this
+# workflow notices a lapsed offer still being published and re-runs the deploy.
+#
+# It is self-limiting: once the rebuild lands, /pricing/ no longer contains the
+# offer text, the grep fails, and no further rebuild is triggered.
+#
+# The END date below is duplicated in app/pricing/page.tsx (OFFER.end).
+# Change both together.
+
+on:
+  schedule:
+    # 03:25 UTC daily. Any off-minute is deliberate — top-of-hour cron is
+    # the most congested slot and GitHub delays those runs the most.
+    - cron: '25 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is a lapsed offer still published?
+        id: check
+        env:
+          SITE_URL: https://mpossoftware.com.np
+        run: |
+          END=2027-01-14
+          TODAY=$(date -u +%F)
+
+          # Still inside the window: nothing to do. ISO dates compare
+          # correctly as plain strings, so <= is safe here.
+          if [[ "$TODAY" <= "$END" ]]; then
+            echo "status=open" >> "$GITHUB_OUTPUT"
+            echo "Offer window still open ($TODAY <= $END)."
+            exit 0
+          fi
+
+          if curl -fsS --max-time 30 "$SITE_URL/pricing/" | grep -q "Poush 2083"; then
+            echo "status=stale" >> "$GITHUB_OUTPUT"
+            echo "Offer ended $END but $SITE_URL/pricing/ still advertises it."
+          else
+            echo "status=clean" >> "$GITHUB_OUTPUT"
+            echo "Offer ended $END and the live site is already clean."
+          fi
+
+      - name: Rebuild so the date-gated markup drops the offer
+        if: steps.check.outputs.status == 'stale'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml --ref main
+          echo "Deploy dispatched. The next build runs outside the offer window,"
+          echo "so the promo bar, promo pills and offer FAQ will not render."
+
+      # GitHub disables scheduled workflows after 60 days without repository
+      # activity. Any push to main re-enables them, which is why this is a
+      # comment rather than a second job: if the site has not been touched for
+      # two months, this reminder is the thing you are most likely to miss.
+      - name: Note when the schedule may be dormant
+        if: steps.check.outputs.status == 'open'
+        run: echo "Next check runs tomorrow at 03:25 UTC."
