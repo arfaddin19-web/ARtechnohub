@@ -87,6 +87,7 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [Hardware store billing software in Nepal](https://mpossoftware.com.np/blog/hardware-store-billing-software/)
 - [How to set up a POS system in a restaurant](https://mpossoftware.com.np/blog/how-to-set-up-pos-system/)
 - [Menu engineering for restaurant profitability](https://mpossoftware.com.np/blog/menu-engineering-restaurant-profitability/)
+- [QR code menu for restaurants in Nepal](https://mpossoftware.com.np/blog/qr-code-menu-restaurant/)
 
 ## Company
 
