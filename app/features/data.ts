@@ -743,6 +743,106 @@ export const FEATURES: FeaturePage[] = [
       { href: '/contact/', label: 'Request a Demo' },
     ],
   },
+  // QR menu: confirmed by the product owner (2026-12-23). Not yet reflected in
+  // MASTERPOS_REFERENCE.md, which still only documents FonePay payment QR.
+  // Verified facts: built into MPOS, automatic sync with POS items/prices, and
+  // two modes (view-only vs scan-to-order) depending on setup.
+  {
+    slug: 'qr-menu',
+    eyebrow: 'MPOS FEATURE · QR MENU',
+    h1: 'QR Menu',
+    metaTitle: 'QR Menu Software with Live Menu Sync | MPOS',
+    description:
+      'MPOS built-in QR menu: guests scan to browse a live menu that syncs with your POS prices — view-only or scan-to-order setup, no PDF to update.',
+    keywords: [
+      'qr menu software nepal',
+      'qr code menu for restaurant',
+      'digital menu nepal',
+      'pos with qr menu',
+      'qr menu system',
+    ],
+    intro:
+      'A code on the table opens your live menu — the same items and prices the POS bills from. Guests can browse it, or send the order straight into MPOS, depending on how you set it up.',
+    sections: [
+      {
+        title: 'One menu, edited once',
+        body: 'The scanned menu is not a file someone uploaded — it reads from the same item and price list your cashiers bill from. A change made in MPOS is what guests see the next time they scan, which is the only reliable way to keep a menu and a bill in agreement.',
+        items: [
+          'Change a price in MPOS and the scanned menu shows it — nothing to upload',
+          'Add or remove an item in MPOS and the menu follows without a reprint',
+          'Categories and item names come from the list the cashiers already use',
+          'The bill and the menu cannot disagree, because there is one list',
+        ],
+      },
+      {
+        title: 'Two ways guests use it',
+        body: 'The same live menu can be served in two modes, and which one you choose depends on how your counter and floor already work. Start with view-only and move to scan-to-order when the floor is ready.',
+        items: [
+          'View only: the guest scans, browses, then orders with staff as usual',
+          'Scan to order: the guest picks dishes and sends the order from the phone',
+          'Orders sent from a phone join the same order book as waiter orders',
+          'A table can mix phone orders and staff-taken orders without conflict',
+        ],
+      },
+      {
+        title: 'Codes where service happens',
+        body: 'The code is the only physical part of the feature. Print it where decisions happen — every table, the counter, the takeaway bag — and keep it big enough to scan in the lighting of the room.',
+        items: [
+          'Every table, the counter, takeaway bags and delivery packaging',
+          'Printed codes point at the live menu; reprinting is only needed if the code itself changes',
+          'Test the scan at the actual table before printing a batch',
+          'Keep a printed menu for guests without a smartphone or with a dead battery',
+        ],
+      },
+      {
+        title: 'What stays connected',
+        body: 'A menu order is still an MPOS order. It reaches the kitchen, moves stock and lands in the same reports as everything else sold that day.',
+        items: [
+          'Order lines drive the KOT to the kitchen, same as waiter orders',
+          'Sales from phone orders appear in the same sales-by-item report',
+          'Stock movement is recorded against what was sold',
+          'Discounts and offers apply the same way as at the counter',
+        ],
+      },
+    ],
+    table: {
+      caption: 'QR menu modes',
+      head: ['Mode', 'What the guest does', 'Where the order lands'],
+      rows: [
+        ['View only', 'Scans, browses the live menu, then orders with staff as usual', 'Counter or waiter order, exactly as today'],
+        ['Scan to order', 'Scans, picks dishes and sends the order from the phone', 'The same order book — KOT, table and bill follow'],
+      ],
+    },
+    faq: [
+      {
+        q: 'Do guests need an app to open the MPOS QR menu?',
+        a: 'No. Any phone camera opens it — no app, no download, no sign-in. Nothing is installed on the guest’s phone.',
+      },
+      {
+        q: 'Does the QR menu update when I change prices in MPOS?',
+        a: 'Yes. The menu reads from the same item and price list the POS bills from, so a price changed in MPOS is what the next scan shows. There is no separate file to upload.',
+      },
+      {
+        q: 'Can guests order directly from the QR menu?',
+        a: 'Yes — scan-to-order setups send the order straight into MPOS, where it joins the normal order flow. View-only setups let guests browse and order with staff. Both read the same live menu.',
+      },
+      {
+        q: 'What happens when a dish runs out?',
+        a: 'Remove or stop the item in MPOS and it disappears from the scanned menu, so guests are not ordering something the kitchen cannot serve.',
+      },
+      {
+        q: 'Is the QR menu a separate product?',
+        a: 'No. It is built into MPOS and works from the menu data already in the system — there is no second menu to maintain.',
+      },
+    ],
+    links: [
+      { href: '/features/order-management/', label: 'Order Management' },
+      { href: '/features/kot-kitchen/', label: 'KOT & Kitchen Display' },
+      { href: '/blog/qr-code-menu-restaurant/', label: 'QR Menu Setup Guide' },
+      { href: '/use-cases/restaurants-cafes/', label: 'For Restaurants & Cafés' },
+      { href: '/products/masterpos/', label: 'MPOS Restaurant' },
+    ],
+  },
 ];
 
 export const FEATURE_SLUGS = FEATURES.map((f) => f.slug);

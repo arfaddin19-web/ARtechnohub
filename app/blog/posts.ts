@@ -2239,6 +2239,7 @@ export const POSTS: Post[] = [
     { type: 'p', text: 'The same system records what actually sells, which tells you whether the dishes promoted on the scanned menu are the ones worth promoting. If you are still choosing a POS, the restaurant POS page shows the full flow from menu to order to bill; the pricing page shows what a single-outlet setup includes.' },
   ],
   links: [
+    { href: '/features/qr-menu/', label: 'MPOS QR Menu Feature' },
     { href: '/restaurant-pos-software/', label: 'Restaurant POS Software' },
     { href: '/blog/how-to-set-up-pos-system/', label: 'POS Setup Guide' },
     { href: '/pos-software-nepal/', label: 'POS Software in Nepal' },

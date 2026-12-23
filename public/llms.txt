@@ -49,6 +49,7 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [Sales reports and analytics](https://mpossoftware.com.np/features/sales-reports/)
 - [Attendance, leave and payroll](https://mpossoftware.com.np/features/hr-payroll/)
 - [Customers, members and offers](https://mpossoftware.com.np/features/customers-loyalty/)
+- [QR menu with live menu sync](https://mpossoftware.com.np/features/qr-menu/)
 
 ## By Business Type
 
