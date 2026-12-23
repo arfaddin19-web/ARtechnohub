@@ -16,7 +16,7 @@
 //   Query / Queries, Clicks, Impressions, Position / Average Position
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { SEO_DIR, readJson, writeJson, today, header } from './lib.mjs';
+import { SEO_DIR, readJson, writeJson, today, header, parseCsv, findCol } from './lib.mjs';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const file = args[0];
@@ -30,45 +30,6 @@ function flagValue(name, fallback) {
 }
 const MIN_IMPRESSIONS = flagValue('--min-impressions', 5);
 const DRY_GSC = process.argv.includes('--dry-run');
-
-/** Minimal RFC-4180 CSV parser: quoted fields, embedded commas and newlines. */
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else quoted = false;
-      } else field += c;
-      continue;
-    }
-    if (c === '"') quoted = true;
-    else if (c === ',') {
-      row.push(field);
-      field = '';
-    } else if (c === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (c !== '\r') field += c;
-  }
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows.filter((r) => r.some((c) => c.trim() !== ''));
-}
-
-function findCol(headers, patterns) {
-  return headers.findIndex((h) => patterns.some((p) => h.trim().toLowerCase().includes(p)));
-}
 
 const raw = await readFile(file, 'utf8');
 const rows = parseCsv(raw);

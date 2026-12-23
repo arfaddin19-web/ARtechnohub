@@ -1,0 +1,298 @@
+{
+  "$comment": "The questions a buyer actually asks before purchasing, grouped by topic. scripts/seo/question-regex.mjs turns these into Google Search Console regex filters: 'questions' are phrased the way a person would type them, 'terms' are the short anchors that survive alternation inside a 4096-char RE2 pattern. Edit freely; the script self-tests that every question still matches.",
+  "market": "Nepal",
+  "target": "mpossoftware.com.np",
+  "topics": [
+    {
+      "id": "price",
+      "label": "Price & cost",
+      "questions": [
+        "how much does pos software cost in nepal",
+        "what is the price of restaurant pos software",
+        "how much does a pos system cost in pokhara",
+        "is there a free pos software in nepal",
+        "how much does a thermal printer cost in nepal",
+        "does pos have monthly subscription or one time payment",
+        "what is included in the pos price",
+        "how much does cafe pos software cost",
+        "pos software price in nepal for small restaurant",
+        "how much does it cost to put pos in a restaurant",
+        "is pos affordable for a small cafe",
+        "what do i pay per month after buying pos"
+      ],
+      "terms": [
+        "how much",
+        "price",
+        "cost",
+        "expensive",
+        "cheap",
+        "free",
+        "subscription",
+        "monthly",
+        "one time",
+        "budget",
+        "affordable",
+        "rate",
+        "kati",
+        "payment plan"
+      ]
+    },
+    {
+      "id": "ird",
+      "label": "IRD / VAT compliance",
+      "questions": [
+        "is mpos ird approved",
+        "how to get ird approval for billing software in nepal",
+        "what is ird approved billing software",
+        "which billing software is ird approved in nepal",
+        "how to do vat billing in nepal with pos",
+        "what is cbms in nepal",
+        "does pos print vat bill",
+        "how to print ird receipt from pos",
+        "is cbms mandatory in nepal",
+        "how to register for vat billing software",
+        "does the bill show pan number",
+        "what is mofaga and do i need it"
+      ],
+      "terms": [
+        "ird",
+        "vat",
+        "cbms",
+        "mofaga",
+        "fiscal receipt",
+        "tax invoice",
+        "pan number",
+        "vat bill",
+        "ird approved",
+        "approval",
+        "fiscal"
+      ]
+    },
+    {
+      "id": "choose",
+      "label": "Comparison & decision",
+      "questions": [
+        "which pos is best for restaurant in nepal",
+        "what is the difference between billing software and pos",
+        "pos vs manual billing which is better",
+        "cloud pos vs offline pos which one should i use",
+        "should i buy pos or use excel for billing",
+        "which pos software is best for a cafe in pokhara",
+        "what should i check before buying pos software",
+        "is pos necessary for a small restaurant",
+        "what is the best pos system in nepal",
+        "is mpos better than other billing software",
+        "why do restaurants switch to pos",
+        "which is better thermal billing or pos"
+      ],
+      "terms": [
+        "vs",
+        "versus",
+        "difference",
+        "better",
+        "which",
+        "compare",
+        "comparison",
+        "recommend",
+        "should i",
+        "before buying",
+        "review",
+        "alternative",
+        "best"
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "Setup & daily use",
+      "questions": [
+        "how to install pos in restaurant",
+        "how to setup menu in pos software",
+        "does pos need internet to work",
+        "can pos work without internet",
+        "how to connect thermal printer to pos",
+        "how long does it take to set up pos",
+        "does pos work on mobile phone",
+        "can i use pos on laptop",
+        "how to update price in pos software",
+        "how to train staff on pos",
+        "can i import my menu from excel",
+        "what happens to my data if pos crashes"
+      ],
+      "terms": [
+        "install",
+        "setup",
+        "set up",
+        "configure",
+        "internet",
+        "offline",
+        "connect",
+        "training",
+        "implement",
+        "migration",
+        "import menu",
+        "start using",
+        "how to"
+      ]
+    },
+    {
+      "id": "industries",
+      "label": "Industries & locations",
+      "questions": [
+        "who sells pos software in pokhara",
+        "is there pos software for hotels in nepal",
+        "which pos do cafes in pokhara use",
+        "is there billing software for salons in nepal",
+        "does banquet software handle table booking",
+        "is there pos software for grocery shops in nepal",
+        "who provides restaurant management software in pokhara",
+        "is there pos software for bars in nepal"
+      ],
+      "terms": [
+        "cafe",
+        "restaurant",
+        "hotel",
+        "salon",
+        "spa",
+        "banquet",
+        "bar",
+        "grocery",
+        "retail",
+        "pokhara",
+        "kathmandu",
+        "chitwan",
+        "lalitpur",
+        "butwal",
+        "biratnagar"
+      ]
+    },
+    {
+      "id": "features",
+      "label": "Features",
+      "questions": [
+        "does pos have qr menu",
+        "can pos do table management",
+        "does pos track inventory automatically",
+        "can i see sales report on my phone",
+        "does pos support loyalty program",
+        "what is kot billing in pos",
+        "can pos split bill by table",
+        "can pos track udhara or credit customers",
+        "does pos integrate with food delivery apps",
+        "can pos send bill on whatsapp",
+        "does pos track staff attendance",
+        "can pos run multiple outlets"
+      ],
+      "terms": [
+        "qr menu",
+        "table",
+        "inventory",
+        "report",
+        "loyalty",
+        "kot",
+        "split bill",
+        "whatsapp",
+        "delivery",
+        "udhara",
+        "credit",
+        "discount",
+        "outlet",
+        "branch",
+        "shift",
+        "attendance"
+      ]
+    },
+    {
+      "id": "trust",
+      "label": "Support & trust",
+      "questions": [
+        "is mpos a nepali company",
+        "where is mpos office",
+        "does mpos provide support in nepali",
+        "how is support after installation",
+        "who provides pos software in pokhara",
+        "is there pos software training in nepal",
+        "what do restaurants say about mpos",
+        "is mpos safe for daily billing",
+        "can i get a demo before buying",
+        "how do i contact mpos support",
+        "how many restaurants use mpos",
+        "is there on site support in pokhara"
+      ],
+      "terms": [
+        "support",
+        "training",
+        "office",
+        "contact",
+        "demo",
+        "trial",
+        "review",
+        "rating",
+        "nepali company",
+        "who provides",
+        "call",
+        "phone number",
+        "on site"
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Restaurant operations (informational)",
+      "questions": [
+        "what is kot in restaurant",
+        "how to calculate food cost percentage",
+        "how to reduce food waste in restaurant",
+        "what is menu engineering",
+        "how to start restaurant business in nepal",
+        "how to start cafe business in pokhara",
+        "how to increase restaurant profit",
+        "what is the profit margin in restaurant in nepal",
+        "how to do inventory count in restaurant",
+        "how to reduce theft in restaurant kitchen",
+        "how to reduce food cost in nepal",
+        "why is my restaurant not making profit"
+      ],
+      "terms": [
+        "food cost",
+        "food waste",
+        "menu engineering",
+        "profit margin",
+        "how to start",
+        "theft",
+        "inventory count",
+        "waste",
+        "kitchen",
+        "profit",
+        "reduce cost",
+        "shrinkage"
+      ]
+    },
+    {
+      "id": "nepali",
+      "label": "Nepali-language queries",
+      "questions": [
+        "kun pos ramro cha nepal ma",
+        "pos kinne kati parcha",
+        "nepal ma pos kaha kinne",
+        "ird approved billing software k ho",
+        "pos le vat bill hanna sakcha",
+        "kasto pos use garnu parcha",
+        "kina pos use garnu parcha",
+        "pos ko price kati ho",
+        "kaha bata pos kinne",
+        "mpos k ho"
+      ],
+      "terms": [
+        "kun",
+        "kasto",
+        "kaha",
+        "kasari",
+        "kina",
+        "kati",
+        "kinne",
+        "ramro",
+        "garnu",
+        "parcha"
+      ]
+    }
+  ]
+}

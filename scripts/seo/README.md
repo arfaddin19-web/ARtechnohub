@@ -15,6 +15,8 @@ directly from Google.
 
 1. Go to <https://search.google.com/search-console> → *Add property* →
    *URL prefix* → `https://mpossoftware.com.np/`
+   (A **Domain** property — DNS verification — also works and covers every
+   subdomain and protocol in one property, but URL prefix is simpler here.)
 2. Choose **HTML tag** verification and copy the `content` value.
 3. Paste it into `app/layout.tsx` inside `<head>`:
    ```tsx
@@ -44,6 +46,44 @@ directly from Google.
 
 Filter with `--min-impressions 20` once volume grows, so noise does not crowd
 out real opportunities. Use `--dry-run` to preview without recording history.
+
+### The question filter — what buyers actually ask
+
+GSC lists queries; it does not group them. The custom (regex) filter does, and
+every *question* a buyer types — "how much does pos cost", "ird approved k ho"
+— is a page that does not exist yet. `seo/questions.json` holds those questions
+(102 across 9 topics: price, IRD/VAT, comparison, setup, industries, features,
+trust, operations, Nepali-language), and `question-regex.mjs` turns them into
+paste-ready RE2 patterns.
+
+1. `npm run seo:questions` prints the patterns. Start with `question`
+   (question-shaped queries) or `all` (questions plus every topic term);
+   `--name price` prints a single topic filter.
+2. GSC → *Performance* → *Search results* → **+ Add filter** → *Queries* →
+   *Custom (regex)* → *Matches regex* → paste → **Apply**.
+3. Set the range to the last 28 days. Rows that appear are real people asking
+   real questions; sorted by impressions they are your content queue.
+4. Take a row with impressions and no ranking page:
+   `npm run seo:brief -- "<that query>"`.
+
+Check a pattern before trusting it — `npm run seo:questions -- --test "how
+much does pos cost"` shows which filters catch a query — or apply one straight
+to an export with `--csv export.csv` to get the matched questions with
+impressions and positions.
+
+Three rules that bite otherwise:
+
+- Search Console runs **RE2**: no lookahead, no backreferences. The generated
+  patterns only use the shared subset, so anything added to `questions.json`
+  is checked for these on every run.
+- Matching is **case-insensitive** unless the pattern starts with `(?-i)`;
+  patterns cap at **4096 characters**.
+- A **malformed regex shows no error** — it returns zero rows, exactly like a
+  valid pattern with no matches. If a filter comes back empty, run `--test`
+  first.
+
+The self-test at the bottom of every run fails loudly if a question was added
+that no filter would catch, which is the one way this quietly stops working.
 
 ### How the CTR check works
 
@@ -98,6 +138,7 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | `keyword-discovery.mjs` | Pulls Google Autocomplete for each seed, reports suggestions never seen before, and separates covered from uncovered demand. |
 | `content-brief.mjs` | Generates a brief: coverage check, title options with character counts, meta, H2 outline, subtopics, FAQ seeds, internal links. |
 | `gsc-import.mjs` | Turns a Google Search Console CSV export into a prioritised opportunity list, leading with the queries sitting on page 2. |
+| `question-regex.mjs` | Builds GSC regex filters from `seo/questions.json` — question-intent and per-topic patterns — with a self-test, a `--test` probe and a `--csv` mode that applies a filter to an export. |
 | `publish.mjs` | Inserts a TODO template into `app/blog/posts.ts`, typechecks it, and restores the file byte-for-byte if the check fails. |
 
 ## Data files
@@ -106,6 +147,7 @@ npx tsc --noEmit && npm run build && git add -A && git commit
 | --- | --- | --- |
 | `seo/queries.json` | yes | The tracked query set. Edit freely. |
 | `seo/seeds.json` | yes | Autocomplete seeds. |
+| `seo/questions.json` | yes | The buyer questions behind the GSC regex filters. Edit freely — the script self-tests that every question is still caught. |
 | `seo/serp-history.json` | **yes** | Position history — **positions only**. The value is week-over-week movement. |
 | `seo/serp-detail.json` | **no, gitignored** | Same runs plus the top-10 hostnames. Competitor domains must not reach the public repo, so this stays local. The tracker reads both: movement and gaps come from the sanitized file, the "who owns the top 3" report from this one. |
 | `seo/serp-collected.json` | **no, gitignored** | A pre-collected snapshot fed in with `--input`. Also holds hostnames. |

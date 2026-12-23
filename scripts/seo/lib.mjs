@@ -183,3 +183,43 @@ export function header(title) {
   const line = '─'.repeat(Math.max(0, 60 - title.length));
   return `\n\x1b[1m${title}\x1b[0m ${line}`;
 }
+
+/** Minimal RFC-4180 CSV parser: quoted fields, embedded commas and newlines. */
+export function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else quoted = false;
+      } else field += c;
+      continue;
+    }
+    if (c === '"') quoted = true;
+    else if (c === ',') {
+      row.push(field);
+      field = '';
+    } else if (c === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (c !== '\r') field += c;
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.filter((r) => r.some((c) => c.trim() !== ''));
+}
+
+/** Index of the first header containing any of the given substrings, else -1. */
+export function findCol(headers, patterns) {
+  return headers.findIndex((h) => patterns.some((p) => h.trim().toLowerCase().includes(p)));
+}
