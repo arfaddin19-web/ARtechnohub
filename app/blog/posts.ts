@@ -2206,7 +2206,7 @@ export const POSTS: Post[] = [
     { type: 'table', caption: 'QR menu options compared', head: ['Option', 'Typical cost', 'Best for'], rows: [
       ['Free QR generator + your own PDF', 'Free; printing only', 'Small cafés with a short, stable menu'],
       ['Menu-builder tool (hosted)', 'Free tier to a few hundred rupees a month', 'Design-conscious restaurants that change prices often'],
-      ['Menu from your POS data', 'Usually part of the software package', 'Any outlet that already bills on a POS system'],
+      ['POS-linked menu (built into MPOS)', 'Usually part of the software package', 'Any outlet that already bills on a POS system'],
     ] },
     { type: 'p', text: 'Printing is the same in all three cases: a local print shop will produce laminated table cards or tent cards for very little. The cost difference is entirely in who keeps the menu updated after the first week — which is the part that matters.' },
     { type: 'h', text: 'How to set one up: step by step' },
@@ -2235,8 +2235,8 @@ export const POSTS: Post[] = [
     { type: 'h', text: 'When a QR menu is not the answer' },
     { type: 'p', text: 'Honest limits: if most of your guests are older regulars who already know the menu, a printed menu and a spoken daily special may serve them better — keep the QR code as an option, not the only route. In venues with weak mobile signal, test the load time before committing. And for a café with eight items, laminated cards update faster than any system. QR menus earn their keep where menus are long, change often, or reach guests beyond the table — delivery and takeaway above all.' },
     { type: 'h', text: 'How MPOS fits in' },
-    { type: 'p', text: 'MPOS holds your menu, prices and stock on a server in your premises, so it is the natural source of truth a QR menu should follow: one price list, edited once, reflected wherever guests read it. MPOS also records what actually sells, which tells you whether the dishes promoted on the scanned menu are the ones worth promoting.' },
-    { type: 'p', text: 'If you are still choosing a POS, the restaurant POS page shows the full flow from menu to order to bill; the pricing page shows what a single-outlet setup includes.' },
+    { type: 'p', text: 'MPOS includes a built-in QR menu. Guests scan the code on the table or the takeaway bag and see the same menu your staff bills from — items, prices and categories live in one place, so a price changed at the counter is the price on the scanned menu. There is no separate PDF to upload and no code to reprint when the menu changes.' },
+    { type: 'p', text: 'The same system records what actually sells, which tells you whether the dishes promoted on the scanned menu are the ones worth promoting. If you are still choosing a POS, the restaurant POS page shows the full flow from menu to order to bill; the pricing page shows what a single-outlet setup includes.' },
   ],
   links: [
     { href: '/restaurant-pos-software/', label: 'Restaurant POS Software' },
@@ -2253,6 +2253,7 @@ export const POSTS: Post[] = [
     { q: 'Do guests need an app to scan a QR menu?', a: 'No. Any modern phone camera, Google Lens or WhatsApp’s scanner opens the code. Nothing is installed and no data beyond opening the page is required.' },
     { q: 'Should I remove my printed menu completely?', a: 'No. Keep printed menus as a fallback for guests without a smartphone, dead batteries, or poor signal in your dining room — and test that your QR menu loads fast on mobile data before relying on it during a rush.' },
     { q: 'How do I update prices on a QR menu?', a: 'With a dynamic code or a linked menu page you edit the destination once and nothing is reprinted. With a static PDF you must upload a new file and reprint any code that changed — which is why most restaurants choose dynamic codes from the start.' },
+    { q: 'Does MPOS have a built-in QR menu?', a: 'Yes. MPOS includes a built-in QR menu that reads from the same menu and price list your staff bills with — change an item or a price once and the scanned menu reflects it, with no separate file to upload and no codes to reprint.' },
   ],
   },
 ];
