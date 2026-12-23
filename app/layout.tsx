@@ -5,12 +5,12 @@ import MobileCta from "./components/MobileCta";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mpossoftware.com.np"),
   title: {
-    default: "MPOS Software – Business Software & Hardware in Nepal",
+    default: "MPOS – POS System & Billing Software Nepal",
     // No %s template: every page sets its own absolute <title>, and a template
     // would append the site name to pages that already end in it.
     template: "%s",
   },
-  description: "MPOS Software builds MPOS business management software for restaurants, hotels, banquets, spas, salons and growing businesses in Nepal — and supplies the PCs, thermal printers and POS hardware that run it.",
+  description: "MPOS builds IRD-approved POS and billing software for restaurants, hotels, spas and retail in Nepal, and supplies the PCs and thermal printers that run it.",
   applicationName: "MPOS Software",
   keywords: ["MPOS Software", "business management software Nepal", "restaurant management software", "restaurant POS system Nepal", "hotel management software", "spa salon software", "banquet event management software", "HR payroll software", "inventory management software", "billing software", "KOT software", "thermal printer supplier Nepal", "thermal rolls Nepal"],
   authors: [{ name: "MPOS Software", url: "https://mpossoftware.com.np" }],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://mpossoftware.com.np",
     siteName: "MPOS Software",
-    title: "MPOS Software – Business Software & Hardware in Nepal",
+    title: "MPOS – POS System & Billing Software Nepal",
     description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by MPOS Software in Nepal.",
     images: [
       { url: "https://mpossoftware.com.np/og-image.png", width: 1200, height: 630, alt: "MPOS Software business software and hardware" },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MPOS Software – Business Software & Hardware in Nepal",
+    title: "MPOS – POS System & Billing Software Nepal",
     description: "MPOS business software and the PCs, thermal printers and POS hardware that run it — supplied and supported by MPOS Software in Nepal.",
     images: ["https://mpossoftware.com.np/og-image.png"],
   },

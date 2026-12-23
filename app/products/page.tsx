@@ -4,10 +4,15 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import { PRODUCT_LIST } from './data';
 
+/* Was 66 chars and began with a bare "Products |" — it truncated in the SERP
+   and gave no reason to click at position 4.8 (5 impressions, zero clicks). */
+const TITLE = 'MPOS Products – Restaurant, Hotel, Spa & Retail Software';
+const DESC =
+  'Six MPOS products for Nepali businesses: restaurant POS, hotel, spa & salon, banquet, retail billing and HR payroll — all with IRD-approved billing.';
+
 export const metadata: Metadata = {
-  title: 'Products | MPOS Restaurant, Hotel, Spa, Banquet & Retail Software',
-  description:
-    'Explore software from MPOS Software — MPOS restaurant management software, hotel management software, spa and salon software, banquet and event software, retail and general store software, and HR & payroll software for businesses in Nepal.',
+  title: TITLE,
+  description: DESC,
   keywords: [
     'mpos products',
     'restaurant management software nepal',

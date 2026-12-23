@@ -3,9 +3,11 @@ import Link from 'next/link';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 
-const TITLE = 'About MPOS Software — Software & Hardware | MPOS';
+/* Position 10.25 with zero clicks, and no page targeted the query that
+   brought the traffic: "software company in pokhara". */
+const TITLE = 'About MPOS – Software Company in Pokhara, Nepal';
 const DESC =
-  'MPOS Software builds MPOS business management software and supplies business hardware including PCs and thermal printers. Learn about the company behind MPOS.';
+  'MPOS is a Pokhara-based software and hardware company building business management software for Nepal. Meet the team and see how we work.';
 
 export const metadata: Metadata = {
   title: TITLE,

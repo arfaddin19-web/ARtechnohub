@@ -8,9 +8,12 @@ import Testimonials from './components/Testimonials';
 import PosDemo from './components/PosDemo';
 import { PRODUCT_LIST } from './products/data';
 
-const TITLE = 'MPOS Software — Software, Hardware & Technology in Pokhara, Nepal';
+/* Title front-loads the query the homepage actually ranks for ("pos system",
+   position 6.5 with zero clicks before this rewrite) and keeps brand + city
+   for "software company in pokhara". <=60 chars so nothing truncates. */
+const TITLE = 'POS System & Billing Software Nepal | MPOS Pokhara';
 const DESC =
-  'MPOS Software is a Pokhara-based technology company. We build MPOS business management software and supply the PCs, thermal printers and POS hardware that run it.';
+  'MPOS is an IRD-approved POS system for restaurants, hotels, spas and retail in Nepal — billing, KOT, inventory and VAT reports, with free demo and local support.';
 
 export const metadata: Metadata = {
   title: TITLE,

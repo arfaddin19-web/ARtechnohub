@@ -5,9 +5,11 @@ import SiteFooter from '../components/SiteFooter';
 import ContactForm from './ContactForm';
 
 const EMAIL = 'sales@mpossoftware.com.np';
-const TITLE = 'Contact — Request an MPOS Demo';
+/* This page sat at position 2.75 with zero clicks — the snippet gave no
+   reason to choose it over the result above. Name the city and the actions. */
+const TITLE = 'Contact MPOS – Free Demo, Pricing & WhatsApp, Pokhara';
 const DESC =
-  'Request a free MPOS demo for your restaurant, hotel, spa, salon, banquet or HR operation. WhatsApp +977 9869093168. We reply within one business day.';
+  'Request a free MPOS demo for your restaurant, hotel, spa or banquet. WhatsApp +977 9869093168 or visit our Pokhara office — we reply within one business day.';
 
 const FAQ = [
   {

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const h = bySlug(slug);
   if (!h) return {};
-  const title = `${h.name} — Supplied by MPOS Software | MPOS`;
+  const title = `${h.name} Nepal – Supplied & Supported by MPOS`;
   const description = h.seoDescription ?? `${h.short} Supplied, installed and tested alongside MPOS Software. Request a quote.`;
   return {
     title,
