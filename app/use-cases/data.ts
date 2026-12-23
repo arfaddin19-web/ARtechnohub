@@ -46,6 +46,7 @@ export const USE_CASES: UseCase[] = [
           'Transfer an order mid-service',
           'Hold and resume an order',
           'Dine-in, takeaway and counter orders',
+          'Guest QR menu synced with the POS menu — view-only or scan-to-order',
         ],
       },
       {
