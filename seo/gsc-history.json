@@ -48,6 +48,77 @@
           "expectedClicks": 0
         }
       }
+    },
+    {
+      "date": "2026-12-23",
+      "queries": {
+        "mpos software": {
+          "q": "mpos software",
+          "position": 9.5,
+          "impressions": 13,
+          "clicks": 1,
+          "zone": "page1-low",
+          "ctrRatio": null,
+          "actualCtr": 0.077,
+          "expectedCtr": 0.012,
+          "expectedClicks": 0
+        },
+        "pos system": {
+          "q": "pos system",
+          "position": 6.5,
+          "impressions": 2,
+          "clicks": 0,
+          "zone": "page1-low",
+          "ctrRatio": null,
+          "actualCtr": 0,
+          "expectedCtr": 0.022,
+          "expectedClicks": 0
+        },
+        "software company in pokhara": {
+          "q": "software company in pokhara",
+          "position": 21,
+          "impressions": 1,
+          "clicks": 1,
+          "zone": "long-tail",
+          "ctrRatio": null,
+          "actualCtr": 1,
+          "expectedCtr": 0.003,
+          "expectedClicks": 0
+        },
+        "miscreant functionality near me": {
+          "q": "miscreant functionality near me",
+          "position": 2,
+          "impressions": 1,
+          "clicks": 0,
+          "zone": "winner",
+          "ctrRatio": null,
+          "actualCtr": 0,
+          "expectedCtr": 0.1,
+          "expectedClicks": 0
+        },
+        "mpos": {
+          "q": "mpos",
+          "position": 2,
+          "impressions": 1,
+          "clicks": 0,
+          "zone": "winner",
+          "ctrRatio": null,
+          "actualCtr": 0,
+          "expectedCtr": 0.1,
+          "expectedClicks": 0
+        },
+        "pos machine": {
+          "q": "pos machine",
+          "position": 3,
+          "impressions": 1,
+          "clicks": 0,
+          "zone": "winner",
+          "ctrRatio": null,
+          "actualCtr": 0,
+          "expectedCtr": 0.07,
+          "expectedClicks": 0
+        }
+      }
     }
   ]
 }

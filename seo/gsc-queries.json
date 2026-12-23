@@ -1,15 +1,15 @@
 {
-  "imported": "2026-12-22",
+  "imported": "2026-12-23",
   "queries": [
     {
       "q": "mpos software",
-      "position": 8.2,
-      "impressions": 12,
+      "position": 9.5,
+      "impressions": 13,
       "clicks": 1,
       "zone": "page1-low",
       "ctrRatio": null,
-      "actualCtr": 0.083,
-      "expectedCtr": 0.018,
+      "actualCtr": 0.077,
+      "expectedCtr": 0.012,
       "expectedClicks": 0
     },
     {
@@ -24,7 +24,29 @@
       "expectedClicks": 0
     },
     {
+      "q": "software company in pokhara",
+      "position": 21,
+      "impressions": 1,
+      "clicks": 1,
+      "zone": "long-tail",
+      "ctrRatio": null,
+      "actualCtr": 1,
+      "expectedCtr": 0.003,
+      "expectedClicks": 0
+    },
+    {
       "q": "miscreant functionality near me",
+      "position": 2,
+      "impressions": 1,
+      "clicks": 0,
+      "zone": "winner",
+      "ctrRatio": null,
+      "actualCtr": 0,
+      "expectedCtr": 0.1,
+      "expectedClicks": 0
+    },
+    {
+      "q": "mpos",
       "position": 2,
       "impressions": 1,
       "clicks": 0,
@@ -46,5 +68,5 @@
       "expectedClicks": 0
     }
   ],
-  "source": "C:\\Users\\Arfad's\\AppData\\Local\\Temp\\gsc-export\\Queries.csv"
+  "source": "C:\\Users\\Arfad's\\AppData\\Local\\Temp\\opencode\\gsc-export\\Queries.csv"
 }
