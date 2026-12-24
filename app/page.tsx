@@ -108,6 +108,15 @@ type ProductCard = {
   cta: string;
   shot?: string;
   alt?: string;
+  /* Intrinsic size of `shot`. The CSS box crops with object-fit:cover, but the
+     width/height attributes still have to match the real file so the browser
+     reserves the right ratio before the image loads. */
+  w?: number;
+  h?: number;
+  /* How `shot` fills the fixed-height media box. Portrait or full-UI photos use
+     'contain' so the whole picture stays visible; the box letterboxes them
+     against the cream backdrop instead of cropping. */
+  fit?: 'cover' | 'contain';
   photo?: string;
 };
 
@@ -120,8 +129,11 @@ const PRODUCTS: ProductCard[] = [
     desc: 'Our own software brand for restaurants, hotels, spas, salons, banquets and payroll. Orders, billing, inventory, staff and reports run on one connected platform.',
     points: ['Restaurant POS, KOT & billing', 'Hotel, spa and banquet operations', 'HR, payroll and inventory', 'Implemented and supported locally'],
     cta: 'Explore MPOS',
-    shot: '/product/pos-tables.webp',
-    alt: 'MPOS table floor screen',
+    shot: '/product/pos-billing-screen.webp',
+    alt: 'MPOS POS billing screen: product menu on the left, current order for table G-3 on the right',
+    w: 1400,
+    h: 665,
+    fit: 'contain',
   },
   {
     href: '/hardware',
@@ -131,7 +143,11 @@ const PRODUCTS: ProductCard[] = [
     desc: 'PCs and POS terminals, thermal receipt and kitchen printers, thermal rolls, scanners, cash drawers and the accessories a billing counter needs.',
     points: ['PCs, laptops & POS terminals', 'Thermal printers & paper rolls', 'Scanners, drawers & displays', 'Installed and tested with MPOS'],
     cta: 'Explore Hardware',
-    photo: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85',
+    shot: '/hardware/pos-cash-drawer.webp',
+    alt: 'MPOS POS terminal and thermal printer above an open cash drawer holding Nepali rupee notes',
+    w: 1000,
+    h: 1398,
+    fit: 'contain',
   },
 ];
 
@@ -401,7 +417,13 @@ export default function Home() {
               <Link className="company-product-card" href={p.href} key={p.name}>
                 <div className="company-product-media">
                   {p.shot ? (
-                    <Image src={p.shot} alt={p.alt || `${p.name} screen`} width={1400} height={875} />
+                    <Image
+                      src={p.shot}
+                      alt={p.alt || `${p.name} screen`}
+                      width={p.w || 1400}
+                      height={p.h || 875}
+                      style={{ objectFit: p.fit || 'cover', objectPosition: p.fit === 'contain' ? 'center' : 'top left' }}
+                    />
                   ) : (
                     <div className="company-product-photo" style={{ backgroundImage: `url(${p.photo})` }} />
                   )}

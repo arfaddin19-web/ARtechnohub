@@ -266,7 +266,7 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .company-product-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
 .company-product-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.2s}
 .company-product-card:hover{transform:translateY(-5px);box-shadow:0 22px 45px #76561912;border-color:#ddc477}
-.company-product-media{position:relative;height:270px;background:#f4f0e4;overflow:hidden;border-bottom:1px solid var(--line)}
+.company-product-media{position:relative;height:420px;background:#f4f0e4;overflow:hidden;border-bottom:1px solid var(--line)}
 .company-product-media img,.company-product-photo{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 .company-product-kicker{position:absolute;top:16px;left:16px;background:#ecd9b5;color:#6f5110;font-size:13px;letter-spacing:.2em;font-weight:700;padding:7px 11px;border-radius:20px}
 .company-product-body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
@@ -290,7 +290,7 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
    breathing room above its divider rather than the old 20px. */
 .company-process{padding-top:70px}
 @media(max-width:900px){.company-products{padding-top:70px}.company-product-grid{grid-template-columns:1fr}.company-modules{padding-bottom:70px}}
-@media(max-width:560px){.company-product-media{height:200px}.company-product-body{padding:24px 22px}.company-product-body ul{grid-template-columns:1fr}.company-module-grid{grid-template-columns:1fr}.company-module{min-height:0;padding:18px 16px}.company-modules{padding:10px 20px 70px}.company-process{padding-top:40px}}
+@media(max-width:560px){.company-product-media{height:340px}.company-product-body{padding:24px 22px}.company-product-body ul{grid-template-columns:1fr}.company-module-grid{grid-template-columns:1fr}.company-module{min-height:0;padding:18px 16px}.company-modules{padding:10px 20px 70px}.company-process{padding-top:40px}}
 
 /* ---------------------------------------------------------------------------
    MPOS Software company landing page — hero, story, services and capability
