@@ -206,7 +206,7 @@ export const POSTS: Post[] = [
   {
     slug: 'what-is-kot-restaurant',
     title: 'What Is KOT (Kitchen Order Ticket) in a Restaurant? KOT Billing Explained',
-    metaTitle: 'What Is KOT in Restaurant? KOT Billing, Machine & Software Explained',
+    metaTitle: 'What Is KOT in Restaurant? KOT Billing & Software Explained',
     description:
       'KOT stands for Kitchen Order Ticket. How KOT billing works, the difference between KOT and a bill, paper vs digital KOT, KOT machines and printers, and what KOT software should do.',
     date: '2026-10-04',
@@ -1741,7 +1741,7 @@ export const POSTS: Post[] = [
   {
     slug: 'lodge-billing-software-nepal',
     title: 'Billing Software for Lodges, Teahouses and Trekking Businesses in Nepal',
-    metaTitle: 'Lodge Billing Software Nepal | Rooms, Restaurant & Shop on One Bill',
+    metaTitle: 'Lodge Billing Software Nepal | Rooms, Restaurant & Shop',
     description:
       'Billing software for lodges, teahouses and trekking businesses in Nepal — room charges, restaurant orders and shop sales on one guest bill, offline-first for Mustang, Manang, Gorkha and beyond.',
     date: '2026-12-18',
@@ -1878,7 +1878,7 @@ export const POSTS: Post[] = [
   {
     slug: 'pharmacy-pos-software-nepal',
     title: 'Pharmacy POS Software in Nepal: Expiry, Batch and Strip Billing',
-    metaTitle: 'Pharmacy POS Software Nepal | Expiry & Batch Tracking for Chemists',
+    metaTitle: 'Pharmacy POS Software Nepal | Expiry & Batch Tracking',
     description:
       'Pharmacy POS software for chemists in Nepal — expiry and batch tracking, strip and piece billing, credit records and VAT-ready bills, with examples from Gandaki pharmacies.',
     date: '2026-12-18',
@@ -1937,7 +1937,7 @@ export const POSTS: Post[] = [
   {
     slug: 'hardware-store-billing-software',
     title: 'Billing Software for Hardware and Paint Shops in Nepal',
-    metaTitle: 'Hardware Store Billing Software Nepal | Paint, Fittings & Tools POS',
+    metaTitle: 'Hardware Store Billing Software Nepal | Paint, Tools, Fittings',
     description:
       'Billing and inventory software for hardware, paint and fittings shops in Nepal — cut-to-length sales, contractor quotes, brand-wise stock and unit conversions, with Gandaki examples.',
     date: '2026-12-18',

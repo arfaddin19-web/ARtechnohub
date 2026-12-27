@@ -303,7 +303,7 @@ export default function PosDemo() {
           <section className="mpos-card">
             <header className="mpos-card-head">
               <div className="mpos-card-title">
-                <h3>Floor Overview</h3>
+                <h2>Floor Overview</h2>
                 <p>Tap a table to open it</p>
               </div>
               <button type="button" className="mpos-refresh" aria-label="Refresh floor"
@@ -372,7 +372,7 @@ export default function PosDemo() {
           <section className="mpos-card">
             <header className="mpos-card-head">
               <div className="mpos-card-title">
-                <h3>Open Bills</h3>
+                <h2>Open Bills</h2>
                 <p>Close a bill to free the table</p>
               </div>
               <ul className="mpos-legend">
@@ -476,7 +476,7 @@ export default function PosDemo() {
             </div>
 
             <aside className="mpos-ticket">
-              <h3>Current Order</h3>
+              <h2>Current Order</h2>
               <div className="mpos-ticket-body">
                 {detailed.length === 0 ? (
                   <p className="mpos-empty">No order started — tap a product to begin</p>

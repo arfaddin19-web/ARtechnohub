@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoLandingPage from "../components/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Loyalty Program Software in Nepal | Points, Stamps & Rewards | MPOS",
+  title: "Loyalty Program Software Nepal | Points, Stamps & Rewards",
   description:
     "MPOS loyalty software for Nepali businesses: customer members, points earned and redeemed, visit history at the counter, and configurable discount offers.",
   keywords: [

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoLandingPage from "../components/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "IRD Approved Billing Software in Nepal | CBMS & VAT Invoices | MPOS",
+  title: "IRD Approved Billing Software in Nepal | CBMS & VAT | MPOS",
   description:
     "What IRD approved billing software means in Nepal, how the Central Billing Monitoring System (CBMS) works, what your bill must show, and what to check before you buy.",
   keywords: [

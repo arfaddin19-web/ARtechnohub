@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter';
 import { USE_CASES } from './data';
 
 export const metadata: Metadata = {
-  title: 'MPOS for Your Business | Restaurants, Hotels, Spas, Banquets & Retail',
+  title: 'MPOS for Your Business | Restaurants, Hotels, Spas & Retail',
   description:
     'See MPOS working in your own business type: restaurants and cafés, hotels, spas and salons, banquet venues, retail shops, and bakeries or juice shops in Nepal.',
   keywords: [

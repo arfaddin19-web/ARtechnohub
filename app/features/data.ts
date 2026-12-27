@@ -202,7 +202,7 @@ export const FEATURES: FeaturePage[] = [
     slug: 'billing-payments',
     eyebrow: 'MPOS FEATURE · BILLING',
     h1: 'Billing, Payments and Cash Control',
-    metaTitle: 'Restaurant Billing Software with POS Sessions & QR Payments | MPOS',
+    metaTitle: 'Restaurant Billing Software with POS Sessions & QR | MPOS',
     description:
       'MPOS handles billing sessions, partial and advance payments, multi-mode splits, FonePay dynamic QR, sales returns and end-of-day cash reconciliation.',
     keywords: [
