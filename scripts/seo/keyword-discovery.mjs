@@ -68,7 +68,7 @@ for (const seed of seeds.seeds) {
 
 // ── Report ────────────────────────────────────────────────────────────────
 const uncovered = fresh.filter((f) => !f.covered);
-const covered = fresh.filter((f) => f.covered);
+const alreadyCovered = fresh.filter((f) => f.covered);
 
 console.log(header(`NEW DEMAND — ${fresh.length} terms never seen before`));
 
@@ -82,9 +82,9 @@ if (SHOW_ALL) {
   uncovered.forEach(({ term, seed }) =>
     console.log(`  \x1b[31m✗ uncovered\x1b[0m  ${term}   ← ${seed}`),
   );
-  if (covered.length) {
-    console.log(`\n  Already covered (${covered.length}):`);
-    covered.forEach(({ term }) => console.log(`    · ${term}`));
+  if (alreadyCovered.length) {
+    console.log(`\n  Already covered (${alreadyCovered.length}):`);
+    alreadyCovered.forEach(({ term }) => console.log(`    · ${term}`));
   }
 }
 

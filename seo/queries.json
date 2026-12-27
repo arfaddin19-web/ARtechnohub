@@ -13,6 +13,7 @@
     { "q": "cafe pos software nepal", "intent": "commercial" },
     { "q": "restaurant billing software nepal", "intent": "commercial" },
     { "q": "best pos software nepal", "intent": "commercial" },
+    { "q": "best restaurant management software in nepal", "intent": "commercial" },
     { "q": "retail pos software nepal", "intent": "commercial" },
     { "q": "grocery billing software nepal", "intent": "commercial" },
     { "q": "hotel management software nepal", "intent": "commercial" },
