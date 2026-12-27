@@ -119,6 +119,22 @@
           "expectedClicks": 0
         }
       }
+    },
+    {
+      "date": "2026-12-27",
+      "queries": {
+        "mpos software": {
+          "q": "mpos software",
+          "position": 9.5,
+          "impressions": 13,
+          "clicks": 1,
+          "zone": "page1-low",
+          "ctrRatio": null,
+          "actualCtr": 0.077,
+          "expectedCtr": 0.012,
+          "expectedClicks": 0
+        }
+      }
     }
   ]
 }
