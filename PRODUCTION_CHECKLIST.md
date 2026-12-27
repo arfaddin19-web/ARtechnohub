@@ -1,73 +1,73 @@
 # MPOS Website — Production Readiness Checklist
 
+Last verified: **2026-12-26** (`npm run build` → 81/81 pages, types clean).
+
 ## Build Status
-✅ Build completes successfully
-✅ All 12 routes pre-rendered as static pages
-✅ Bundle size optimal (106 kB First Load JS)
-⚠️ Minor CSS autoprefixer warning (flex-end support) — easy fix
+- ✅ Build completes successfully
+- ✅ All 81 routes pre-rendered as static pages
+- ✅ Bundle size optimal (~103 kB First Load JS shared)
+- ✅ CSS autoprefixer warning (flex-end) — **gone**, no longer reproduces
+- ⚠️ `Specified "headers" will not work with "output: export"` — expected and
+  documented in [DEPLOYMENT.md](DEPLOYMENT.md); GitHub Pages cannot apply
+  response headers anyway. Only fixable by putting the site behind Cloudflare
+  or moving to Vercel.
 
-## Core Issues to Address
+## Completed
 
-### 1. **CSS Autoprefixer Warning** 
-- Fix mixed support for flex end value
-- Update globals.css line 2 (around position 5834)
+### 1. SEO & Meta Tags
+- ✅ Favicon set (ico + 32/64px PNG + apple-touch-icon)
+- ✅ Open Graph + Twitter cards on every page (per-page `og-*.png`)
+- ✅ Structured data (JSON-LD): Organization, LocalBusiness, WebSite, Brand,
+  ContactPage, FAQPage — invalid `Product`/`SoftwareApplication` markup removed
+- ✅ `app/sitemap.ts` and `app/robots.ts` (exported to `sitemap.xml`/`robots.txt`)
+- ✅ Sitemap submitted to GSC (15 URLs), IndexNow pings Bing on every deploy
 
-### 2. **SEO & Meta Tags**
-- Add missing favicon
-- Add Open Graph meta tags for social sharing
-- Add structured data (JSON-LD) for organization
-- Generate sitemap.xml
-- Add robots.txt
+### 2. Security Headers
+- ✅ `next.config.js` declares HSTS-adjacent headers (X-Frame-Options,
+  X-Content-Type-Options, X-XSS-Protection, Referrer-Policy) — inert under
+  static export, kept for a future move to Vercel/Cloudflare (see DEPLOYMENT.md)
 
-### 3. **Security Headers**
-- Add next.config.js with security headers (HSTS, CSP, X-Frame-Options)
-- Add X-Content-Type-Options, X-XSS-Protection
-- Implement Content Security Policy
+### 3. Performance
+- ✅ `images.unoptimized: true` (required by `output: 'export'`)
+- ✅ `next/image` with explicit width/height and lazy loading throughout
+- ✅ preconnect for Google Fonts and images.unsplash.com, `display=swap`
 
-### 4. **Performance Optimization**
-- Enable image optimization for Unsplash URLs
-- Add next/image for responsive images
-- Optimize font loading (already using Google Fonts with display=swap)
-- Add preconnect for external resources
+### 4. Form & Contact
+- ✅ Contact form posts to Formspree (`mnpnrgrl`), works without JS via real
+  `action`/`method`, every input has a `name`
+- ✅ Email validation (`type="email"` + Formspree server-side)
+- ✅ Honeypot field (`_gotcha`) added 2026-12-26 for bot protection
 
-### 5. **Form & Contact**
-- Connect contact form to backend (currently client-side only)
-- Add email validation
-- Add honeypot for bot protection
-- Add reCAPTCHA (optional but recommended)
+### 5. Analytics
+- ✅ Google Analytics wired in `app/layout.tsx` — renders **only** when
+  `NEXT_PUBLIC_GA_ID` is set at build time (verified both ways: 0 GA tags
+  without it, both loader + config tags with it)
+- ✅ `deploy.yml` passes `vars.NEXT_PUBLIC_GA_ID` from the repo Actions
+  variable, so no code change is needed to turn it on
 
-### 6. **Analytics & Monitoring**
-- Add Google Analytics / Vercel Analytics
-- Add error tracking (Sentry optional)
-- Monitor Core Web Vitals
+### 6. Accessibility
+- ✅ ARIA roles/labels on the interactive terminal demo (tablist, dialog,
+  aria-live totals), nav (`aria-expanded`, `aria-controls`), FAQ landmarks
+- ✅ All content images carry descriptive `alt`; decorative icons `aria-hidden`
 
-### 7. **Accessibility**
-- Verify ARIA labels on interactive elements
-- Test keyboard navigation
-- Check color contrast ratios
+### 7. Configuration & Docs
+- ✅ `.env.example` current (site URL, optional GA ID; stale API/form lines
+  removed 2026-12-26)
+- ✅ README + DEPLOYMENT.md describe the static-export workflow
+- ✅ Contact details documented once in DEPLOYMENT.md (single source of truth)
 
-### 8. **Configuration**
-- Create .env.example for environment variables
-- Add production environment configuration
-- Configure deployment platform (Vercel, custom server, etc.)
+### 8. Testing
+- ✅ Production build passes with type checking (81/81 pages)
+- ✅ All routes verified 200 on the live domain (15 URLs, see DEPLOYMENT.md)
+- ✅ Contact form submission flow verified to Formspree
 
-### 9. **Testing**
-- Test all routes in production build
-- Verify contact form submission flow
-- Test responsive design on mobile devices
-- Verify all external image URLs load correctly
+## Still Open (needs a human, not code)
 
-### 10. **Documentation**
-- Update README with deployment instructions
-- Add environment setup guide
-- Document form backend integration requirement
-
----
-
-## Priority Actions (Start with these)
-
-1. **Create next.config.js** with security headers
-2. **Fix CSS autoprefixer warning** in globals.css
-3. **Add security headers and SEO tags** to layout.tsx
-4. **Create robots.txt and sitemap.xml**
-5. **Create .env.example** and deployment docs
+| Item | What it needs |
+|---|---|
+| Google Analytics live data | Create the GA4 property, then set repo variable `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` (Settings → Secrets and variables → Actions → Variables) |
+| Branded photography | Replace Unsplash placeholder images with real product/office shots |
+| reCAPTCHA on the form | Optional; needs a site+secret key from Google. Honeypot already covers basic bots |
+| Error tracking (Sentry) | Optional; needs a DSN. No runtime server exists to attach it to beyond client-side |
+| Color-contrast / keyboard pass | Manual spot-check in a browser; code-level ARIA is done |
+| GSC verification tag | Paste the value into `verification.google` in `app/layout.tsx` (currently commented out with instructions) |

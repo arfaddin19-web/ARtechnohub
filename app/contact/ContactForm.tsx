@@ -81,6 +81,17 @@ export default function ContactForm() {
         <>
           {error && <div className="form-error">{error}</div>}
           <input type="hidden" name="_subject" value="New MPOS demo request" />
+          {/* Formspree honeypot: bots fill every visible-and-hidden text
+              field, humans do not. Formspree discards the submission if this
+              is filled, so no server-side code is needed under static export. */}
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: 'none' }}
+          />
           <label>
             Name<input required name="name" placeholder="Your name" />
           </label>

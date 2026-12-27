@@ -34,6 +34,10 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://mpossoftware.com.np
+          # Optional repo variable (Settings → Secrets and variables →
+          # Actions → Variables): NEXT_PUBLIC_GA_ID = G-XXXXXXXXXX.
+          # Empty/unset renders no GA script at all (see app/layout.tsx).
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
 
       - name: Prepare artifact
         shell: pwsh

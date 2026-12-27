@@ -2,6 +2,13 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import MobileCta from "./components/MobileCta";
 
+/* Google Analytics, read at BUILD time (static export has no runtime server).
+   NEXT_PUBLIC_* inlines into the bundle, so with the variable unset no GA
+   markup is emitted at all — local builds and PRs ship zero analytics.
+   Set NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX in .env.local or in the deploy
+   workflow to turn it on. */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mpossoftware.com.np"),
   title: {
@@ -198,6 +205,20 @@ export default function RootLayout({children}:{children:React.ReactNode}){
             parentOrganization: { "@type": "Organization", name: "MPOS Software", url: "https://mpossoftware.com.np" },
           })}
         </script>
+        {GA_ID && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}" +
+                  "gtag('js',new Date());gtag('config','" +
+                  GA_ID +
+                  "');",
+              }}
+            />
+          </>
+        )}
       </head>
       <body>
         {children}
