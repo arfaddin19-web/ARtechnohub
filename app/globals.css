@@ -114,6 +114,13 @@ figure{margin:0}.shot-win{background:#fff;border:1px solid #ddd4c2;border-radius
 .about-steps b{display:block;font-size:14px;margin-bottom:8px}
 .about-steps p{font-size:14px;margin:0}
 .about-founder{background:linear-gradient(135deg,#f5ead2,#efe1c4);color:var(--ink);border-top:1px solid var(--line);padding:90px max(5%,calc((100% - 1200px)/2));display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-loc .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.loc-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px}
+.loc-card b{display:block;font-size:12px;letter-spacing:.16em;color:#7f5c11;margin-bottom:10px}
+.loc-card p{margin:0;font-size:14px;line-height:1.8}
+.loc-card a{color:var(--emerald);font-weight:600;text-decoration:none}
+.loc-card a:hover{text-decoration:underline}
+@media(max-width:900px){.about-loc .loc-grid{grid-template-columns:1fr}}
 .about-founder h2{color:var(--ink)}
 .about-founder p{color:var(--muted);font-size:14px;max-width:460px;margin-bottom:26px}
 

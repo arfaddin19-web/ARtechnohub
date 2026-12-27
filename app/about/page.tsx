@@ -7,12 +7,12 @@ import SiteFooter from '../components/SiteFooter';
    brought the traffic: "software company in pokhara". */
 const TITLE = 'About MPOS – Software Company in Pokhara, Nepal';
 const DESC =
-  'MPOS is a Pokhara-based software and hardware company building business management software for Nepal. Meet the team and see how we work.';
+  'MPOS is a software company in Pokhara, Nepal: business management software built in-house and the hardware it runs on, from Indramarga-10, Pokhara 33700.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  keywords: ['MPOS Software', 'MPOS Software Nepal', 'MPOS developer', 'business software and hardware Nepal', 'thermal printer supplier Nepal', 'thermal rolls Nepal'],
+  keywords: ['MPOS Software', 'MPOS Software Nepal', 'software company in Pokhara', 'MPOS developer', 'business software and hardware Nepal', 'thermal printer supplier Nepal', 'thermal rolls Nepal'],
   alternates: { canonical: '/about/' },
   openGraph: {
     type: 'website',
@@ -27,6 +27,11 @@ export const metadata: Metadata = {
 /* Set the founder's name here and it appears on the page and in the schema. */
 const FOUNDER = { name: 'Mohammad Arfad Din', role: 'Founder' };
 
+/* Same listing URL the footer uses, so the directions link and the GBP
+   point at one place. */
+const MAP_LINK =
+  'https://www.google.com/maps/search/?api=1&query=MPOS%20Software%2C%20Pokhara%2C%20Nepal';
+
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
@@ -40,9 +45,60 @@ const orgLd = {
     url: 'https://mpossoftware.com.np',
     description: 'MPOS Software develops the MPOS business management software suite and supplies business hardware including PCs, thermal printers and thermal rolls.',
     slogan: 'Software and hardware for better business.',
+    /* NAP kept byte-identical to the Google Business Profile so Google can
+       merge the two entities without a mismatch to resolve. */
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Indramarga-10',
+      addressLocality: 'Pokhara',
+      postalCode: '33700',
+      addressRegion: 'Gandaki Province',
+      addressCountry: 'NP',
+    },
+    telephone: '+977-9869093168',
+    geo: { '@type': 'GeoCoordinates', latitude: 28.2036031, longitude: 83.9931471 },
+    hasMap: MAP_LINK,
+    areaServed: ['Pokhara', 'Gandaki Province', 'Nepal'],
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '08:00',
+      closes: '22:00',
+    },
     knowsAbout: ['Business management software', 'Restaurant POS', 'Hotel management software', 'Spa and salon software', 'Banquet and event software', 'HR and payroll software', 'Business computers', 'Thermal printers', 'Thermal paper rolls', 'POS peripherals'],
     ...(FOUNDER.name ? { founder: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.role } } : {}),
   },
+};
+
+/* Local buyer questions — the same three a visitor asks before making the
+   trip, and the same ones seeded in the GBP Q&A section. */
+const localFaqs = [
+  {
+    q: 'Where is MPOS Software located?',
+    a: 'Our office is at Indramarga-10, Pokhara 33700, Gandaki Province, Nepal. Call +977 9869093168 or walk in — we are open daily from 8am to 10pm, and demonstrations take place on site.',
+  },
+  {
+    q: 'Do you provide installation and training in Pokhara?',
+    a: 'Yes. We install the server, connect your printers and terminals, and train your team at your premises in English or Nepali. Support after handover comes from our Pokhara office.',
+  },
+  {
+    q: 'Which areas does MPOS Software serve?',
+    a: 'Pokhara and Gandaki Province primarily — Kaski, Syangja, Tanahun, Lamjung, Baglung, Gorkha and nearby districts — plus businesses elsewhere in Nepal, supported remotely.',
+  },
+  {
+    q: 'Do you supply the hardware as well as the software?',
+    a: 'Yes — PCs and POS terminals, thermal receipt and kitchen printers, paper rolls and POS peripherals, specified and tested with MPOS before handover.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: localFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
 const pillars = [
@@ -75,13 +131,17 @@ export default function AboutPage() {
       <script type="application/ld+json" suppressHydrationWarning>
         {JSON.stringify(orgLd)}
       </script>
+      <script type="application/ld+json" suppressHydrationWarning>
+        {JSON.stringify(faqLd)}
+      </script>
       <SiteHeader />
       <main>
         <section className="about-hero">
           <div className="eyebrow">ABOUT THE COMPANY</div>
           <h1>
-            MPOS Software builds the software<br />
-            <em>and supplies the hardware.</em>
+            MPOS Software, a Pokhara
+            <br />
+            <em>software company.</em>
           </h1>
           <p>
             MPOS Software is a technology business focused on one problem: making it
@@ -182,6 +242,68 @@ export default function AboutPage() {
                 <strong>{n}</strong>
                 <b>{t}</b>
                 <p>{b}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-loc section">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">WHERE WE ARE</div>
+              <h2>
+                A software company in Pokhara
+                <br />
+                <em>you can walk into.</em>
+              </h2>
+            </div>
+            <p>
+              MPOS Software works from Indramarga-10 in Pokhara, Gandaki Province
+              — not a reseller or a call centre somewhere else. Installation,
+              printer setup and staff training happen at your counter, in English
+              or Nepali, and support afterwards comes from the same office.
+            </p>
+          </div>
+          <div className="loc-grid">
+            <div className="loc-card">
+              <b>OFFICE</b>
+              <p>
+                Indramarga-10, Pokhara 33700
+                <br />
+                Gandaki Province, Nepal
+                <br />
+                <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">Get directions →</a>
+              </p>
+            </div>
+            <div className="loc-card">
+              <b>CONTACT</b>
+              <p>
+                <a href="tel:+9779869093168">+977 9869093168</a>
+                <br />
+                Open daily, 8am – 10pm
+                <br />
+                <Link href="/contact/">Request a demo →</Link>
+              </p>
+            </div>
+            <div className="loc-card">
+              <b>WHERE WE WORK</b>
+              <p>
+                On-site across Pokhara and Gandaki — Kaski, Syangja, Tanahun,
+                Lamjung, Baglung and Gorkha — and businesses elsewhere in Nepal,
+                supported remotely.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section" aria-label="About MPOS questions">
+          <div className="eyebrow">BEFORE YOU VISIT</div>
+          <h2>Questions from local buyers</h2>
+          <div className="faq-grid" style={{ marginTop: 26 }}>
+            {localFaqs.map((f) => (
+              <div className="faq-item" key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
               </div>
             ))}
           </div>

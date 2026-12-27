@@ -426,6 +426,12 @@ export default function RestaurantSoftwarePokhara() {
               </article>
             ))}
           </div>
+          <p style={{ maxWidth: 680, marginTop: 26 }}>
+            Behind the feature list is the team: MPOS is built and supported by a{' '}
+            <Link href="/about/">software company in Pokhara</Link> you can call,
+            visit and hold accountable — one office for the software, the hardware
+            and the training.
+          </p>
         </section>
 
         <section className="intro section">

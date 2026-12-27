@@ -257,9 +257,9 @@ export default function PosSoftwareGandaki() {
           <div className="intro-body">
             <p>
               Selling software outside Pokhara is easy; supporting it afterwards is not. MPOS Software
-              works differently — our team is based in Pokhara, close enough to visit the highway
-              districts for setup and training, and structured to support the far districts remotely
-              whenever you need help.
+              works differently — we are a <Link href="/about/">software company in Pokhara</Link>,
+              close enough to visit the highway districts for setup and training, and structured to
+              support the far districts remotely whenever you need help.
             </p>
             <p>
               The system itself is built for how business actually works in the province: it runs on
