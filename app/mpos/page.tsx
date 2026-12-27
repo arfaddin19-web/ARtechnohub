@@ -43,8 +43,47 @@ const industries = [
   ['Banquets & Events','Plan venues, packages, menus and event billing together.','banquet','https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=85'],
 ];
 
+/* Restaurant-shaped questions behind the GSC query "mpos in restaurants"
+   (position 28 at the 2026-12-27 import) plus the buyer questions the
+   landing pages already answer — same FAQPage schema pattern as /about/. */
+const restaurantFaqs = [
+  {
+    q: 'How is MPOS used in restaurants?',
+    a: 'MPOS in restaurants covers the whole service loop: waiters take table or counter orders on the terminal, the order fires to the kitchen as a KOT, the bill is printed with VAT and PAN details, stock reduces with every item sold, and the day closes with sales reports by item, staff and payment type — all on the same system.',
+  },
+  {
+    q: 'Does MPOS work for cafés and bars as well as full-service restaurants?',
+    a: 'Yes. Counter-service cafés mostly use fast billing, takeaway flow and item shortcuts, while full-service restaurants use table status, course handling and split bills — both run on the same MPOS restaurant product, configured around how your team actually works.',
+  },
+  {
+    q: 'Can MPOS handle KOT and kitchen printing?',
+    a: 'Yes — kitchen order tickets print or display the moment an order is placed, with item-level edits when a guest changes something mid-order. See the KOT and kitchen display feature for the full workflow.',
+  },
+  {
+    q: 'What happens if the internet drops during service?',
+    a: 'MPOS runs on your own server and local network, so orders, kitchen printing and billing continue when the internet drops. Connectivity problems do not stop service, and records stay consistent once the connection returns.',
+  },
+  {
+    q: 'How much does MPOS cost for a restaurant?',
+    a: 'MPOS Full Module is Rs 25,000 for the first year and Rs 15,000 per year after that, covering billing, orders and KOT, inventory, accounts and VAT reporting, sales reports and payroll. Hardware — terminals, thermal receipt and kitchen printers, scanners and rolls — is quoted separately for your counter layout.',
+  },
+];
+
+const restaurantFaqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: restaurantFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
 export default function MposHome(){
  return <>
+  <script type="application/ld+json" suppressHydrationWarning>
+    {JSON.stringify(restaurantFaqLd)}
+  </script>
   <SiteHeader/>
   <main>
 <section className="hero"><div className="hero-copy"><div className="eyebrow">RESTAURANT MANAGEMENT SOFTWARE &amp; POS</div><h1>Restaurant management software<br/><em>for Pokhara businesses.</em></h1><p>MPOS is built restaurant-first. It brings orders, tables, KOT, billing, inventory and reports into one connected system for restaurants, cafés and bars &mdash; and the same platform also powers hotels, spas, banquets and payroll.</p><div className="actions"><Link className="gold-btn" href="/products">Explore Products <span>→</span></Link><Link className="outline-btn" href="/contact">Book a Free Demo</Link></div><div className="trust"><span>✓ Local implementation</span><span>✓ Desktop & mobile</span><span>✓ Built to scale</span></div></div><div className="hero-shot"><div className="shot-win"><div className="shot-bar"><i/><i/><i/><span>MasterPOS &middot; Table Floor</span></div><Image src="/product/pos-tables.webp" alt="MasterPOS table floor screen showing every table with its order state and running total" width={1400} height={875} priority/></div><div className="shot-chip"><small>LIVE PRODUCT SCREEN</small><strong>Table floor, order status &amp; billing in one view</strong></div></div></section>
@@ -68,6 +107,18 @@ export default function MposHome(){
 
    <section className="section" aria-label="Software solutions"><div className="section-head"><div><div className="eyebrow">SOFTWARE SOLUTIONS</div><h2>Find the right <em>software.</em></h2></div></div><div className="actions"><Link className="outline-btn" href="/restaurant-pos-software/">Restaurant POS</Link><Link className="outline-btn" href="/restaurant-management-software-pokhara/">Restaurant Software Pokhara</Link><Link className="outline-btn" href="/restaurant-software-gandaki/">Restaurant Software Gandaki</Link><Link className="outline-btn" href="/billing-software-nepal/">Billing Software</Link><Link className="outline-btn" href="/pos-software-nepal/">POS Software</Link><Link className="outline-btn" href="/hotel-management-software/">Hotel Management</Link><Link className="outline-btn" href="/banquet-management-software/">Banquet Software</Link><Link className="outline-btn" href="/spa-salon-software/">Spa & Salon</Link><Link className="outline-btn" href="/payroll-software-nepal/">Payroll</Link><Link className="outline-btn" href="/inventory-management-software/">Inventory</Link></div></section>
    <Testimonials heading="Businesses that run on MPOS" />
+   <section className="faq-section" aria-label="MPOS restaurant questions">
+    <div className="eyebrow">MPOS IN RESTAURANTS</div>
+    <h2>Questions restaurant owners ask</h2>
+    <div className="faq-grid" style={{ marginTop: 26 }}>
+     {restaurantFaqs.map((f) => (
+      <div className="faq-item" key={f.q}>
+       <h3>{f.q}</h3>
+       <p>{f.a}</p>
+      </div>
+     ))}
+    </div>
+   </section>
    <section className="cta"><div><div className="eyebrow light">READY WHEN YOU ARE</div><h2>Let's build a better<br/><em>way to run your business.</em></h2></div><div><p>Tell us what you operate and we'll show you the MPOS workflow that fits.</p><Link href="/contact" className="gold-btn">Request a Demo →</Link></div></section>
   </main>
  <SiteFooter/>
