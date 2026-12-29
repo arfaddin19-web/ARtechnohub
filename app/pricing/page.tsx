@@ -26,13 +26,15 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const offerLive = TODAY >= OFFER.start && TODAY <= OFFER.end;
 
 export const metadata: Metadata = {
-  title: 'Pricing — MPOS from Rs 25,000 First Year | MPOS',
+  title: 'MPOS Price & Pricing in Nepal | From Rs 25,000 First Year',
   description:
     'Transparent MPOS pricing: Full Module Rs 25,000 first year (Rs 15,000/year after), Full + E-commerce Rs 40,000 (Rs 20,000/year after). Billing, payroll, attendance, leave, advances and kitchen display included. Local or cloud at the same price.' +
     (offerLive ? ` ${OFFER.discount}% off during ${OFFER.label}.` : ''),
   alternates: { canonical: '/pricing/' },
   keywords: [
     'mpos pricing',
+    'mpos price',
+    'mpos price in nepal',
     'payroll software price nepal',
     'restaurant pos system price nepal',
     'billing software cost nepal',
