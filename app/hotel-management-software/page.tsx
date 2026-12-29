@@ -16,6 +16,7 @@ const sections = [
 
 const links = [
   { href: "/hotel-pos-software/", label: "Hotel POS Software" },
+  { href: "/booking-software-nepal/", label: "Booking & Trekking Software" },
   { href: "/products/hotel/", label: "MPOS Hotel" },
   { href: "/contact/", label: "Request a Demo" },
 ];

@@ -1586,6 +1586,7 @@ export const POSTS: Post[] = [
       { type: 'p', text: 'MPOS Software is based in Indramarga-10, Pokhara and sets up MPOS for retail and general stores with hardware, printer configuration and staff training. Bring your item list to a demo and we will bill a real basket on it.' },
     ],
     links: [
+      { href: '/retail-billing-software-nepal/', label: 'Retail Billing Software' },
       { href: '/use-cases/retail-stores/', label: 'MPOS for Retail Shops' },
       { href: '/features/inventory-stock/', label: 'Inventory & Stock' },
       { href: '/ird-approved-billing-software-nepal/', label: 'IRD Approved Billing Software' },
@@ -1921,6 +1922,7 @@ export const POSTS: Post[] = [
       { type: 'p', text: 'MPOS Software sets up pharmacies and retail counters across Gandaki Province, with unit conversions, stock movement and reports configured during installation rather than discovered later. Bring your item list to a demo and we will bill a real prescription basket on it.' },
     ],
     links: [
+      { href: '/pharmacy-software-nepal/', label: 'Pharmacy Software in Nepal' },
       { href: '/blog/pos-software-baglung/', label: 'POS Software in Baglung' },
       { href: '/pos-software-gandaki/', label: 'POS Software in Gandaki Province' },
       { href: '/features/inventory-stock/', label: 'Inventory & Stock' },

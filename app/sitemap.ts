@@ -28,6 +28,10 @@ const LAST_TOUCHED: Record<string, string> = {
   "/faq/": "2026-12-11",
   "/customers/": "2026-12-11",
   "/pricing/": "2026-12-18",
+  "/pos-billing-software-pokhara/": "2026-12-29",
+  "/booking-software-nepal/": "2026-12-29",
+  "/retail-billing-software-nepal/": "2026-12-29",
+  "/pharmacy-software-nepal/": "2026-12-29",
 };
 
 /** Routes whose priority differs from the default. A lookup rather than the
@@ -72,6 +76,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pos-software-nepal/",
     "/restaurant-pos-software/",
     "/restaurant-management-software-pokhara/",
+    "/pos-billing-software-pokhara/",
+    "/booking-software-nepal/",
+    "/retail-billing-software-nepal/",
+    "/pharmacy-software-nepal/",
     "/restaurant-software-gandaki/",
     "/pos-software-gandaki/",
     "/products/masterpos/",

@@ -409,6 +409,7 @@ export default function RestaurantSoftwarePokhara() {
               Pokhara and Gandaki Province.
             </p>
             <div className="actions">
+              <Link className="outline-btn" href="/pos-billing-software-pokhara/">All POS &amp; billing software in Pokhara &rarr;</Link>
               <Link className="outline-btn" href="/restaurant-software-gandaki/">Software for nearby cities across Gandaki &rarr;</Link>
             </div>
           </div>

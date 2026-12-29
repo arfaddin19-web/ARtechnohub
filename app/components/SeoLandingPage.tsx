@@ -65,10 +65,22 @@ export default function SeoLandingPage({
           <h1>{h1}</h1>
           <p>{intro}</p>
           <div className="actions">
+            <a
+              className="wa-btn"
+              href={`https://wa.me/9779869093168?text=${encodeURIComponent(`Hi MPOS, I'd like a demo — I came from your ${h1.toLowerCase()} page.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp <span>→</span>
+            </a>
             <Link className="gold-btn" href="/contact/">Request a Demo <span>→</span></Link>
             <Link className="outline-btn" href="/products/">Explore MPOS</Link>
           </div>
         </section>
+        <div className="trust-line">
+          <span>✓ Trusted by restaurants, hotels, shops &amp; salons across Pokhara and Gandaki Province</span>
+          <Link href="/customers/">See who runs on MPOS →</Link>
+        </div>
         <section className="feature-section">
           <div className="detail-grid">
             {sections.map((section) => (
@@ -129,8 +141,18 @@ export default function SeoLandingPage({
         )}
         {links.length > 0 && <section className="section"><div className="section-head"><h2>Explore related MPOS solutions</h2></div><div className="actions">{links.map((link) => <Link key={link.href} className="outline-btn" href={link.href}>{link.label} →</Link>)}</div></section>}
         <section className="cta">
-          <div><span className="tag">MPOS SOFTWARE</span><h2>See MPOS in action.</h2><p>Talk to MPOS Software about a demonstration and configuration for your business.</p></div>
-          <Link className="gold-btn" href="/contact/">Request a Demo <span>→</span></Link>
+          <div><span className="tag">MPOS SOFTWARE</span><h2>See MPOS in action.</h2><p>Talk to MPOS Software about a demonstration and configuration for your business — English or Nepali, setup and training included.</p></div>
+          <div className="actions">
+            <a
+              className="wa-btn"
+              href={`https://wa.me/9779869093168?text=${encodeURIComponent(`Hi MPOS, I'd like a demo — I came from your ${h1.toLowerCase()} page.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp <span>→</span>
+            </a>
+            <Link className="gold-btn" href="/contact/">Request a Demo <span>→</span></Link>
+          </div>
         </section>
       </main>
       <SiteFooter />

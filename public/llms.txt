@@ -90,6 +90,10 @@ MPOS covers restaurant POS and KOT, table and order management, hotel front offi
 - [Menu engineering for restaurant profitability](https://mpossoftware.com.np/blog/menu-engineering-restaurant-profitability/)
 - [QR code menu for restaurants in Nepal](https://mpossoftware.com.np/blog/qr-code-menu-restaurant/)
 - [Best restaurant management software in Nepal](https://mpossoftware.com.np/blog/best-restaurant-management-software-in-nepal/)
+- [POS & billing software in Pokhara](https://mpossoftware.com.np/pos-billing-software-pokhara/)
+- [Booking software for trekking agencies](https://mpossoftware.com.np/booking-software-nepal/)
+- [Retail billing software in Nepal](https://mpossoftware.com.np/retail-billing-software-nepal/)
+- [Pharmacy software in Nepal](https://mpossoftware.com.np/pharmacy-software-nepal/)
 
 ## Company
 
