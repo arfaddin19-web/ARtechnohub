@@ -4,6 +4,7 @@ import Link from 'next/link';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import ScrollReveal from './components/ScrollReveal';
+import ScrollCamera from './components/ScrollCamera';
 import Testimonials from './components/Testimonials';
 import PosDemo from './components/PosDemo';
 import { PRODUCT_LIST } from './products/data';
@@ -159,6 +160,49 @@ const MODULES: [string, string, string][] = PRODUCT_LIST.map((p) => [
   p.blurb,
 ]);
 
+/* Exploded-view layers — real screenshots from the shipped product, stacked
+   top to bottom in the order the work happens: bill the table, fire the KOT,
+   restock, run payroll, file the VAT return. Each label matches a capability
+   already described elsewhere on this page or on /pricing; the images carry
+   their true intrinsic sizes so the browser reserves the right box. */
+const EXPLODED: { src: string; w: number; h: number; label: string; alt: string }[] = [
+  {
+    src: '/product/pos-billing-screen.webp',
+    w: 1400,
+    h: 665,
+    label: 'Billing & KOT',
+    alt: 'MPOS billing screen with the product menu on the left and the current order for table G-3 on the right',
+  },
+  {
+    src: '/product/kitchen.webp',
+    w: 1400,
+    h: 875,
+    label: 'Kitchen display',
+    alt: 'MPOS kitchen display showing open tickets and their preparation status',
+  },
+  {
+    src: '/product/purchase.webp',
+    w: 1400,
+    h: 875,
+    label: 'Inventory',
+    alt: 'MPOS purchase and inventory screen listing stock and supplier orders',
+  },
+  {
+    src: '/product/payroll-run.webp',
+    w: 1400,
+    h: 875,
+    label: 'Payroll',
+    alt: 'MPOS payroll run screen calculating salaries from attendance records',
+  },
+  {
+    src: '/product/reports.webp',
+    w: 1400,
+    h: 875,
+    label: 'VAT reports',
+    alt: 'MPOS daily sales and VAT report ready for filing',
+  },
+];
+
 const STEPS = [
   ['01', 'Tell us about the operation', 'Share how you run today, what is not working, and the hardware you already own.'],
   ['02', 'We recommend the setup', 'We suggest the MPOS modules and equipment that fit your volume and workflow.'],
@@ -257,8 +301,19 @@ export default function Home() {
     <>
       <SiteHeader />
       <ScrollReveal />
+      <ScrollCamera />
       <main>
-        <section className="hub-hero">
+        {/* Cinematic hero — the six-part treatment: full-bleed stage, low-key
+            warm lighting, oversized "MPOS" type layered behind the terminal
+            (the subject), foreground bokeh for depth of field, and a
+            scroll-linked camera push written by ScrollCamera via --cam. The
+            h1 and body copy are unchanged from the previous hero for SEO. */}
+        <section className="cine-hero" data-cam>
+          <div className="cine-dof" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
           <div className="hub-hero-inner">
             <div className="hub-hero-copy">
               <div className="hub-hero-lead">
@@ -286,13 +341,16 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="hub-hero-visual">
-              <div className="hub-hero-badge">
-                <i aria-hidden="true" />
-                Interactive &middot; try it yourself
+            <div className="cine-stage">
+              <span className="cine-type" aria-hidden="true">MPOS</span>
+              <div className="cine-frame">
+                <div className="hub-hero-badge">
+                  <i aria-hidden="true" />
+                  Interactive &middot; try it yourself
+                </div>
+                <PosDemo />
+                <div className="hub-hero-chip">Based in Pokhara &middot; Serving Nepal</div>
               </div>
-              <PosDemo />
-              <div className="hub-hero-chip">Based in Pokhara &middot; Serving Nepal</div>
             </div>
           </div>
         </section>
@@ -472,6 +530,47 @@ export default function Home() {
                 <span>Explore →</span>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* Exploded view — six-prompt skill 6: the licence separated into
+            vertical floating layers with thin callout lines, so a buyer sees
+            what "one system" is actually made of before the price panel. */}
+        <section className="cine-exploded" data-reveal>
+          <div className="cine-exploded-inner">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">INSIDE ONE LICENCE</div>
+                <h2>
+                  Open the system,<br />
+                  <em>see every layer.</em>
+                </h2>
+              </div>
+              <p className="cine-exploded-intro">
+                From the first tap on the floor to the VAT return at month end,
+                each layer runs on the one below it — inside a single licence,
+                from one accountable team.
+              </p>
+            </div>
+            <div className="cine-stack" data-reveal-group>
+              {EXPLODED.map((l) => (
+                <figure className="cine-layer" key={l.src}>
+                  <div className="cine-shot">
+                    <Image
+                      src={l.src}
+                      alt={l.alt}
+                      width={l.w}
+                      height={l.h}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="cine-callout">
+                    <i aria-hidden="true" />
+                    <span>{l.label}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
