@@ -36,9 +36,9 @@ unreachable). Everything below is from the on-screen content.
 | # | Video lesson | MPOS status |
 |---|---|---|
 | 1 | On-page audit (titles, meta, H1, schema) | ✅ **Done** — 81 pages scanned: unique titles ≤65, descriptions, canonicals, 1 H1 each, JSON-LD everywhere, Lighthouse SEO 100 |
-| 2 | Page indexing — why pages aren't indexed | ⏳ **Needs GSC sign-in** — run the Pages report and work every exclusion reason |
-| 3 | Settings: ownership / change of address / robots | ⚠️ Partial — ownership ✅, robots.txt ✅ (allow all + sitemap). **Change-of-address status for artechnohub → mpos needs verification** (Google already shows "site is moving" notice) |
-| 4 | Crawl stats | ⏳ Needs GSC sign-in (Settings → Crawl stats) |
+| 2 | Page indexing — why pages aren't indexed | ✅ **Run 31 Dec** — 61 indexed / 27 not: 11 legacy slashless redirects (self-resolving), 1 benign canonical, 15 blog posts in crawl queue (1 priority-requested), 0 crawled-not-indexed |
+| 3 | Settings: ownership / change of address / robots | ✅ **Verified** — "verified owner" · change of address: **"One or more of your other sites is moving to this site"** (artechnohub move formally registered) · robots.txt Valid |
+| 4 | Crawl stats | ✅ **779 requests/90 days, avg response 64 ms**, 91% OK(200) / 4% 404 / 3% unreachable / 2% 301 — ⚠️ "Host had problems in the past" to watch |
 | 5 | Core Web Vitals (CrUX) | ✅ **Lab perfect** (see PSI row). Field data: "No Data" — the site's traffic is below CrUX's collection threshold; growing into field data is itself a goal |
 | 6 | Performance report | ✅ **Done weekly** — GSC import loop running; Dec data: 88 impressions (+52% in 2 days), avg pos 8.2 |
 | 7 | PageSpeed Insights | ✅ **Run Dec 31 from Google's servers: Performance 98/100** (mobile) — FCP 1.8s, LCP 1.8s, TBT 0ms, CLS 0, Speed Index 1.9s. Also scored 100/100/100 on a11y/BP/SEO and 3/3 "Agentic Browsing" (AI-crawlability) |
@@ -47,11 +47,22 @@ unreachable). Everything below is from the on-screen content.
 
 ## Action queue from this video
 
-1. [ ] **Sign into GSC** → Pages report: work every "why pages aren't
-   indexed" row (the video's central lesson)
-2. [ ] **GSC → Settings → Change of address** — confirm the artechnohub move
-   is formally submitted, not just detected
-3. [ ] **Crawl stats + Core Web Vitals reports** in GSC
-4. [ ] Retry PageSpeed Insights when the network recovers
-5. [ ] GA4 + conversion tracking (Phase B) — the video's attribution section
+1. [x] **Page indexing report run (31 Dec evening)** — 61 indexed / 27 not:
+   - *Page with redirect (11)* — all **legacy slashless variants** (`/about`,
+     `/pricing` → `/about/`). Checked the cause: `trailingSlash: true` is set
+     and zero slashless links exist in built HTML — self-resolving, nothing to fix.
+   - *Alternative page with proper canonical (1)* — benign.
+   - *Discovered – not indexed (15)* — blog posts in Google's crawl queue;
+     priority-requested `/blog/lodge-billing-software-nepal/` as a sample.
+   - *Crawled – not indexed: 0* ✅ (no thin-content rejections)
+2. [x] **Settings verified** — ownership **verified owner** · change of address:
+   **"One or more of your other sites is moving to this site"** (artechnohub
+   migration formally registered) · robots.txt **Valid** · property added 17 Dec 2026
+3. [x] **Crawl stats** — 779 requests/90 days, **avg response 64 ms** (vs the
+   video's 255 ms example), 91% OK(200), 4% 404, 3% unreachable, 2% 301.
+   ⚠️ "Host had problems in the past" — the unreachable-host blips to watch.
+4. [x] **Core Web Vitals (CrUX)** — "Not enough usage data in last 90 days"
+   (updated 30/12/2026); lab is perfect, field data arrives with traffic.
+5. [x] Retry PageSpeed Insights — **done: score 98** (see table)
+6. [ ] GA4 + conversion tracking (Phase B) — the video's attribution section
    is impossible without it
