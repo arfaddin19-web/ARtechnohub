@@ -370,6 +370,17 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <div className="module-list" style={{ marginTop: 26 }}>
+              <b>POPULAR GUIDES</b>
+              <ul>
+                <li><Link href="/pos-software-nepal/">POS Software in Nepal</Link></li>
+                <li><Link href="/billing-software-nepal/">Billing Software in Nepal</Link></li>
+                <li><Link href="/ird-approved-billing-software-nepal/">IRD Approved Billing Software</Link></li>
+                <li><Link href="/blog/thermal-printer-price-nepal/">Thermal Printer Price in Nepal</Link></li>
+                <li><Link href="/blog/kot-billing-software/">KOT Billing Software</Link></li>
+                <li><Link href="/about/">Software Company in Pokhara</Link></li>
+              </ul>
+            </div>
             <Link className="text-btn" href="/about">More about MPOS Software →</Link>
           </div>
         </section>

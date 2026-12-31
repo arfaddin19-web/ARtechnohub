@@ -20,6 +20,8 @@ const HARDWARE = [
 const SOLUTIONS = [
   ['/features/', 'All Features'],
   ['/use-cases/', 'By Business Type'],
+  ['/pos-software-nepal/', 'POS Software Nepal'],
+  ['/billing-software-nepal/', 'Billing Software Nepal'],
   ['/pos-software-gandaki/', 'Gandaki Province'],
   ['/customers/', 'Customers'],
   ['/faq/', 'FAQ'],
